@@ -50,9 +50,12 @@ En el Mac, usa el LLVM de Homebrew y libomp (ver `README-B-CPU-ES.md`, sección 
 
 ## 5. Formato de salida (acuerdo común)
 
-- **stdout**: una fila por repetición medida, exactamente `rep,wall_ms,gpu_ms`.
+- **stdout**: una fila por repetición medida, exactamente `rep,t_ns,gpu_ms` (tres campos, sin cabecera).
+  - Segundo campo: tiempo entero en **nanosegundos**, sin decimales (según `PROTOCOLO.md`, fase 3).
   - En CPU, `gpu_ms` queda **vacío** (no se inventa un cero).
-- **stderr**: diagnósticos; en cada ejecución imprime `omp_threads=<valor real>`, que puede ser menor que el solicitado si la máquina tiene menos núcleos.
+- **stderr**: diagnósticos; imprime `threads_requested=<valor pedido>` y `omp_threads=<valor real>`. El valor real puede ser menor si la máquina tiene menos núcleos.
+
+**Frontera de medida**: el cronómetro cubre solo la multiplicación. La escritura de C ocurre una sola vez al final del bloque y la consumición antioptimización va después del cronómetro; los calentamientos no cuentan como muestras.
 
 ## 6. Notas para A
 
@@ -65,4 +68,6 @@ La interfaz y el formato de salida están fijos: `tools/run.py` puede invocar el
 - A = `[[1,2],[3,4]]`, B = `[[5,6],[7,8]]`
 - C esperada = `[[19,22],[43,50]]`
 
-Las tres implementaciones deben dar exactamente esos cuatro valores en ese orden.
+Las tres implementaciones deben dar exactamente esos cuatro valores en ese orden. El piloto ampliado (`investigacion_m5/piloto_cpu.py`) comprueba además N=17 con enteros pequeños de ambos signos: seis observaciones PASS entre dos tamaños y tres algoritmos.
+
+La interfaz de opciones sigue siendo `--impl`, `--n`, `--a`, `--b`, `--out`, `--warmups`, `--reps` y `--threads`. El cambio de ms a ns no altera el número de campos: el ejecutor y el verificador pueden seguir parseando tres columnas.
