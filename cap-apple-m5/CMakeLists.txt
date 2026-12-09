@@ -8,3 +8,6 @@ find_package(OpenMP REQUIRED COMPONENTS CXX)
 
 add_executable(cpu_bench src/cpu/cpu_bench.cpp)
 target_link_libraries(cpu_bench PRIVATE OpenMP::OpenMP_CXX)
+
+add_executable(gemv_bench src/cpu/gemv_bench.cpp)
+target_link_libraries(gemv_bench PRIVATE OpenMP::OpenMP_CXX)
