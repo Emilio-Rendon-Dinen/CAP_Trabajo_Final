@@ -1,6 +1,6 @@
 # CAP · Apple M5
 
-Proyecto de Emilio, Yide y el integrante C. Se compara la multiplicación de matrices FP32 en CPU y GPU. Esta base reúne los tres archivos enviados por Yide, más una comprobación del entorno Apple y una prueba de integración 2×2. Las implementaciones de Accelerate y MPS, el verificador de campaña y los resultados del M5 están pendientes.
+Proyecto de Emilio, Yide y Beatriz. Se compara la multiplicación de matrices FP32 en CPU y GPU. Esta base reúne los tres archivos enviados por Yide, más una comprobación del entorno Apple y una prueba de integración 2×2. Las implementaciones de Accelerate y MPS, el verificador de campaña y los resultados del M5 están pendientes.
 
 ## Primera sesión de Emilio
 
@@ -28,7 +28,7 @@ Si ya existe un repositorio, usar su clon como raíz e incorporar estos archivos
 | CMakeLists.txt | Raíz común; la ruta que requiere el fichero de Yide es src/cpu/cpu_bench.cpp. A añadirá el destino apple_blas dentro de if(APPLE). |
 | src/cpu/ y docs/ | Implementación portable de Yide y su explicación original. |
 | src/apple-blas/ y src/apple-gpu/ | Trabajo de Emilio. C++ con Accelerate y paquete Swift con Metal Performance Shaders. |
-| tools/ y tests/ | El integrante C integra aquí generador, verificador y ejecutor. Las utilidades iniciales sirven de prueba hasta integrar la campaña. |
+| tools/ y tests/ |Beatriz integra aquí generador, verificador y ejecutor. Las utilidades iniciales sirven de prueba hasta integrar la campaña. |
 | env/ y results/ | Ficha del equipo y observaciones de piloto/campaña. Identificar las sesiones con equipo y revisión del código. |
 
 Los cuatro métodos deben usar las mismas entradas y escribir matrices cuadradas FP32, contiguas por filas y little-endian. El código de Yide acepta --n, --a, --b, --out, --impl, --warmups y --reps; --threads sirve para OpenMP. Emite por stdout líneas de datos sin cabecera, con los campos rep,wall_ms,gpu_ms. CPU deja el tercer campo vacío. Los diagnósticos de hilos van a stderr. El ejecutor común puede escribir una sola cabecera al guardar su CSV final. Para las nuevas implementaciones se recomienda imprimir los milisegundos con más de tres decimales para poder distinguir tiempos muy pequeños; acordar con Yide el mismo formato antes de la campaña.
