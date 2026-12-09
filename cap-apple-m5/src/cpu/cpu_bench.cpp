@@ -1,7 +1,6 @@
 #include <chrono>
 #include <cstddef>
 #include <fstream>
-#include <iomanip>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -26,6 +25,14 @@ static void write_f32(const std::string& p, const std::vector<float>& v) {
     if (!f) throw std::runtime_error("cannot write " + p);
     f.write(reinterpret_cast<const char*>(v.data()),
             static_cast<std::streamsize>(v.size() * sizeof(float)));
+}
+
+// 反优化屏障：通过 volatile 读取，阻止编译器跨迭代消除矩阵计算。
+// 块末的 write_f32 负责消费完整 C，这里只需读取两个角即可。
+static volatile float g_sink = 0.0f;
+static void consume(const std::vector<float>& C) {
+    if (C.empty()) return;
+    g_sink = C.front() + C.back();   // volatile 写入，避免被优化掉
 }
 
 // ijk：C[i,j] 逐格累加；B[k*n+j] 每次跳 N 个 float → cache 不友好
@@ -94,10 +101,11 @@ int main(int argc, char** argv) {
 #ifdef _OPENMP
     omp_set_dynamic(0);              // 关动态调节，否则实际线程数会漂
     omp_set_num_threads(threads);
+    std::cerr << "threads_requested=" << threads << "\n";   // 请求值
     #pragma omp parallel
     {
       #pragma omp single
-      std::cerr << "omp_threads=" << omp_get_num_threads() << "\n";
+      std::cerr << "omp_threads=" << omp_get_num_threads() << "\n";  // 实测值
     }
 #endif
 
@@ -108,14 +116,21 @@ int main(int argc, char** argv) {
         else throw std::runtime_error("unsupported impl: " + impl);
     };
 
-    for (int i = 0; i < warmups; ++i) run();       // 预热不计时
+    // 预热：每次消费一次输出，避免编译器跨迭代消除计算；不计入任何样本。
+    for (int i = 0; i < warmups; ++i) {
+        run();
+        consume(C);
+    }
+
+    // 计时边界只包含 run()。写文件与消费都放在边界之外。
     for (int r = 1; r <= reps; ++r) {
         const auto t0 = Clock::now();
         run();
         const auto t1 = Clock::now();
-        write_f32(out, C);                         // 写文件在计时外
-        const double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
-        std::cout << r << "," << std::fixed << std::setprecision(3) << ms << ",\n";
+        consume(C);                                // 每迭代的输出消费，在计时边界外
+        const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count();
+        std::cout << r << "," << ns << ",\n";      // 三段格式不变；第二段改为 ns 整数
     }
+    write_f32(out, C);                             // 块末写一次 C，计时之外
     return 0;
 }
