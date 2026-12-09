@@ -1,6 +1,8 @@
 # CAP · Apple M5
 
-Proyecto de Emilio, Yide y Beatriz. Se compara la multiplicación de matrices FP32 en CPU y GPU. Esta base reúne los tres archivos enviados por Yide, más una comprobación del entorno Apple y una prueba de integración 2×2. Las implementaciones de Accelerate y MPS, el verificador de campaña y los resultados del M5 están pendientes.
+Guía de compilación y prueba inicial del trabajo de Emilio, Yide y Beatriz. El estudio compara rutas de multiplicación de matrices en la CPU, la GPU y los aceleradores especializados del M5. La descripción académica está en la [portada del repositorio](../README.md) y las preguntas, hipótesis y contribuciones están en la [definición del proyecto](investigacion_m5/CONTEXTO_DEL_PROYECTO.md#definición-del-proyecto).
+
+Emilio ya obtuvo la matriz esperada en el ejemplo CPU de 2×2 con `ijk`, `ikj` y OpenMP. Los pasos siguientes permiten reproducir esa comprobación en el Mac.
 
 ## Primera sesión de Emilio
 
@@ -21,7 +23,7 @@ La prueba crea sus archivos en una carpeta temporal. Esperad tres líneas PASS y
 
 ## Cómo integrar el trabajo
 
-Si ya existe un repositorio, usar su clon como raíz e incorporar estos archivos por módulo. Comprobar diferencias antes de combinar un README o un CMakeLists ya existentes. Si el equipo aún no tiene uno, esta carpeta sirve de base para un repositorio Git compartido. Usad una rama por contribución y revisad el cambio antes de integrarlo.
+Usad una rama por contribución y revisad los cambios antes de integrarlos en `main`. El piloto común y su documentación van en `investigacion_m5/`.
 
 | Ruta | Responsable y uso |
 |---|---|
@@ -31,13 +33,8 @@ Si ya existe un repositorio, usar su clon como raíz e incorporar estos archivos
 | tools/ y tests/ |Beatriz integra aquí generador, verificador y ejecutor. Las utilidades iniciales sirven de prueba hasta integrar la campaña. |
 | env/ y results/ | Ficha del equipo y observaciones de piloto/campaña. Identificar las sesiones con equipo y revisión del código. |
 
-Los cuatro métodos deben usar las mismas entradas y escribir matrices cuadradas FP32, contiguas por filas y little-endian. El código de Yide acepta --n, --a, --b, --out, --impl, --warmups y --reps; --threads sirve para OpenMP. Emite por stdout líneas de datos sin cabecera, con los campos rep,wall_ms,gpu_ms. CPU deja el tercer campo vacío. Los diagnósticos de hilos van a stderr. El ejecutor común puede escribir una sola cabecera al guardar su CSV final. Para las nuevas implementaciones se recomienda imprimir los milisegundos con más de tres decimales para poder distinguir tiempos muy pequeños; acordar con Yide el mismo formato antes de la campaña.
+El piloto CPU FP32 usa matrices cuadradas contiguas por filas y en formato little-endian. Cada serie comparativa fija las mismas entradas y el mismo contrato numérico para las rutas que participan. El código de Yide acepta --n, --a, --b, --out, --impl, --warmups y --reps; --threads sirve para OpenMP. Emite por stdout líneas de datos sin cabecera, con los campos rep,wall_ms,gpu_ms. CPU deja el tercer campo vacío. Los diagnósticos de hilos van a stderr. El ejecutor común puede escribir una sola cabecera al guardar su CSV final. Para las nuevas implementaciones se recomienda imprimir los milisegundos con más de tres decimales para poder distinguir tiempos muy pequeños; acordar con Yide el mismo formato antes de la campaña.
 
-## Siguientes hitos de Emilio
+## Continuar el trabajo experimental
 
-- [ ] A1: anotar equipo y herramientas, compilar el ejemplo Swift y obtener el nombre de la GPU.
-- [ ] A2: integrar apple_blas, cargar las matrices de C, llamar a cblas_sgemm y validar 2×2 y N=17.
-- [ ] A3: implementar apple_mps con la misma interfaz. Crear buffers compartidos, respetar el espaciado de filas y medir hasta que el resultado esté listo.
-- [ ] A4: ejecutar con los tres integrantes el piloto en el M5 para 2, 17 y 256.
-- [ ] A5: ejecutar la campaña con los mismos datos, calentamientos y repeticiones, y conservar CSV y metadatos.
-- [ ] A6: interpretar tiempos, tamaños y dispersión y preparar la explicación CPU/GPU.
+Las instrucciones del piloto ampliado incluyen los casos CPU de 2×2 y 17×17 y la comprobación del modelo Core ML. Las listas compartidas asignan responsables para Accelerate, GPU, BLIS, AMX, Core ML y análisis. [Pilotos](investigacion_m5/LEEME.md) · [Checklists del equipo](investigacion_m5/CHECKLISTS.md) · [Protocolo experimental](investigacion_m5/PROTOCOLO.md)
