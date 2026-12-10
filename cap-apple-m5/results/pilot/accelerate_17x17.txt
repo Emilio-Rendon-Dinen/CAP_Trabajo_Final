@@ -1,0 +1,1 @@
+Accelerate FP32 17x17: PASS (289 valores verificados)
