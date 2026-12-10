@@ -1,0 +1,12 @@
+{
+  "operacion": "SGEMM",
+  "precision": "FP32",
+  "n": 1024,
+  "warmups": 3,
+  "reps": 4000,
+  "plantilla": "Time Profiler",
+  "politica_hilos": "predeterminada de Accelerate; sin l\u00edmite solicitado",
+  "sha256_binario": "87e6e53870b6bb4978e3c48d100770373072dc43fd93b956ff46ba03009639ca",
+  "sha256_A": "84730b251ee728ff414589722b2e4dfd123df101305ba6b45613ec3147f0abf2",
+  "sha256_B": "c2f94967f4fd422a7305124aeb104a989baee4f155642a1672f696c60014dadf"
+}

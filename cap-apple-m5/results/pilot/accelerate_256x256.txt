@@ -1,0 +1,1 @@
+Accelerate FP32 256x256: PASS (65536 valores verificados)

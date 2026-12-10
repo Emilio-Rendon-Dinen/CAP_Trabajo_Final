@@ -1,0 +1,23 @@
+Test project /Users/emiliorendon/Documents/CAP_Trabajo_Final/cap-apple-m5/build-m5
+    Start 1: accelerate_fp32_2x2
+1/9 Test #1: accelerate_fp32_2x2 ..............   Passed    0.01 sec
+    Start 2: accelerate_fp32_17x17
+2/9 Test #2: accelerate_fp32_17x17 ............   Passed    0.01 sec
+    Start 3: accelerate_fp32_256x256
+3/9 Test #3: accelerate_fp32_256x256 ..........   Passed    0.02 sec
+    Start 4: accelerate_cli_fp32_2x2
+4/9 Test #4: accelerate_cli_fp32_2x2 ..........   Passed    0.12 sec
+    Start 5: accelerate_cli_fp32_17x17
+5/9 Test #5: accelerate_cli_fp32_17x17 ........   Passed    0.04 sec
+    Start 6: accelerate_cli_fp32_256x256
+6/9 Test #6: accelerate_cli_fp32_256x256 ......   Passed    0.27 sec
+    Start 7: accelerate_cli_fp64_2x2
+7/9 Test #7: accelerate_cli_fp64_2x2 ..........   Passed    0.05 sec
+    Start 8: accelerate_cli_fp64_17x17
+8/9 Test #8: accelerate_cli_fp64_17x17 ........   Passed    0.04 sec
+    Start 9: accelerate_cli_fp64_256x256
+9/9 Test #9: accelerate_cli_fp64_256x256 ......   Passed    0.27 sec
+
+100% tests passed out of 9
+
+Total Test time (real) =   0.82 sec
