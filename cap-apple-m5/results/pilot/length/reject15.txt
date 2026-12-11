@@ -1,0 +1,2 @@
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  short read results/pilot/length/A_trunc15.f32
