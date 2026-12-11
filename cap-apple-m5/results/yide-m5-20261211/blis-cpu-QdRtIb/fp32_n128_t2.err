@@ -1,0 +1,3 @@
+threads_requested=2
+blis_threads_env=2
+kernel_contract=BLIS_CPU_CONVENTIONAL_NO_ACCELERATE

@@ -1,0 +1,22 @@
+breakpoint set --file bli_gemm_aaplmx_mac_d32x16.c --line 105
+run
+thread backtrace -c 4
+register read pc
+memory read --format x --size 4 --count 1 $pc
+thread step-inst
+register read pc
+memory read --format x --size 4 --count 1 $pc
+thread step-inst
+register read pc
+memory read --format x --size 4 --count 1 $pc
+thread step-inst
+register read pc
+memory read --format x --size 4 --count 1 $pc
+thread step-inst
+register read pc
+memory read --format x --size 4 --count 1 $pc
+thread step-inst
+register read pc
+memory read --format x --size 4 --count 1 $pc
+thread step-inst
+register read pc

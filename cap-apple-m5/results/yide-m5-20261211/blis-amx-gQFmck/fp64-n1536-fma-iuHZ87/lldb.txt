@@ -1,0 +1,134 @@
+(lldb) target create "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/blis_bench"
+Current executable set to '/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/blis_bench' (arm64).
+(lldb) settings set -- target.run-args  "--impl" "blis_dgemm" "--n" "1536" "--a" "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/entradas/E1/aleatorio/n1536/fp64/lote1/A.bin" "--b" "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/entradas/E1/aleatorio/n1536/fp64/lote1/B.bin" "--out" "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/C_diagnostico_fp64.bin" "--warmups" "0" "--reps" "1"
+(lldb) command source -s 0 '/Users/emiliorendon/Documents/CAP-M5-hhjOvS/entrega/blis-amx-gQFmck/fp64-n1536-fma-iuHZ87/pasos.lldb'
+Executing commands in '/Users/emiliorendon/Documents/CAP-M5-hhjOvS/entrega/blis-amx-gQFmck/fp64-n1536-fma-iuHZ87/pasos.lldb'.
+(lldb) breakpoint set --file bli_gemm_aaplmx_mac_d32x16.c --line 105
+Breakpoint 1: where = blis_bench`bli_dgemm_aaplmx_mac_32x16 + 604 at bli_gemm_aaplmx_mac_d32x16.c:105:9, address = 0x0000000100005f88
+(lldb) run
+blis_threads_env=1
+kernel_contract=BLIS_CPU_CONVENTIONAL_NO_ACCELERATE
+warning: blis_bench was compiled with optimization - stepping may behave oddly; variables may not be available.
+Process 10294 launched: '/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/blis_bench' (arm64)
+Process 10294 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+       frame #0: 0x0000000100005f88 blis_bench`bli_dgemm_aaplmx_mac_32x16(k=1536, alpha=<unavailable>, a=<unavailable>, b=<unavailable>, beta=<unavailable>, c=0x000000724ac0c000, rs_c=<unavailable>, cs_c=1536, data=0x000000016fdf9b88, cntx=0x000000010074d650) at bli_gemm_aaplmx_mac_d32x16.c:105:9 [opt]
+   102 	        AMX_MEM( LDX, a + 32 * 3 + 0, 6 ); // A first half column 3.
+   103 	        AMX_MEM( LDX, a + 32 * 3 + 8, 7 );
+   104 	
+-> 105 	        AMX_FMA64_COMMON_REGALIGNED( 0, 0, 0 ); // Block (0, 0)
+    	        ^
+   106 	        AMX_FMA64_COMMON_REGALIGNED( 1, 0, 1 ); // Block (1, 0)
+   107 	        AMX_FMA64_COMMON_REGALIGNED( 0, 1, 4 ); // Block (0, 1)
+   108 	        AMX_FMA64_COMMON_REGALIGNED( 1, 1, 5 ); // Block (1, 1)
+Target 0: (blis_bench) stopped.
+(lldb) thread backtrace -c 4
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+   * frame #0: 0x0000000100005f88 blis_bench`bli_dgemm_aaplmx_mac_32x16(k=1536, alpha=<unavailable>, a=<unavailable>, b=<unavailable>, beta=<unavailable>, c=0x000000724ac0c000, rs_c=<unavailable>, cs_c=1536, data=0x000000016fdf9b88, cntx=0x000000010074d650) at bli_gemm_aaplmx_mac_d32x16.c:105:9 [opt]
+     frame #1: 0x00000001000d426c blis_bench`bli_dgemm_ker_var2(schema_a=<unavailable>, schema_b=<unavailable>, m=<unavailable>, n=<unavailable>, k=1536, alpha=0x000000016fdfadc8, a=0x0000007254415000, cs_a=<unavailable>, is_a=1, pd_a=32, ps_a=49152, b=0x000000724c011000, rs_b=<unavailable>, is_b=1, pd_b=16, ps_b=24576, beta=0x000000016fdfb010, c=0x000000724ac0c000, rs_c=1, cs_c=1536, cntx=0x000000010074d650, rntm=<unavailable>, thread=0x00000076d2c08080) at bli_gemm_ker_var2.c:412:1 [opt]
+     frame #2: 0x00000001000d384c blis_bench`bli_gemm_ker_var2(a=0x000000016fdfb0f0, b=0x000000016fdfb050, c=0x000000016fdfafb0, cntx=<unavailable>, rntm=<unavailable>, cntl=<unavailable>, thread=<unavailable>) at bli_gemm_ker_var2.c:173:2 [opt]
+     frame #3: 0x00000001000cc748 blis_bench`bli_gemm_int(alpha=0x00000001001280b8, a=0x000000016fdfb200, b=0x000000016fdfb380, beta=0x00000001001280b8, c=0x000000016fdfb2e0, cntx=0x000000010074d650, rntm=0x000000016fdfc690, cntl=0x000000010074fa20, thread=0x00000076d2c08080) at bli_gemm_int.c:127:2 [opt]
+(lldb) register read pc
+      pc = 0x0000000100005f88  blis_bench`bli_dgemm_aaplmx_mac_32x16 + 604 at bli_gemm_aaplmx_mac_d32x16.c:105:9
+(lldb) memory read --format x --size 4 --count 1 $pc
+0x100005f88: 0x00201158
+(lldb) thread step-inst
+Process 10294 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = instruction step into
+       frame #0: 0x0000000100005f8c blis_bench`bli_dgemm_aaplmx_mac_32x16(k=1536, alpha=<unavailable>, a=<unavailable>, b=<unavailable>, beta=<unavailable>, c=0x000000724ac0c000, rs_c=<unavailable>, cs_c=1536, data=0x000000016fdf9b88, cntx=0x000000010074d650) at bli_gemm_aaplmx_mac_d32x16.c:106:9 [opt]
+   103 	        AMX_MEM( LDX, a + 32 * 3 + 8, 7 );
+   104 	
+   105 	        AMX_FMA64_COMMON_REGALIGNED( 0, 0, 0 ); // Block (0, 0)
+-> 106 	        AMX_FMA64_COMMON_REGALIGNED( 1, 0, 1 ); // Block (1, 0)
+    	        ^
+   107 	        AMX_FMA64_COMMON_REGALIGNED( 0, 1, 4 ); // Block (0, 1)
+   108 	        AMX_FMA64_COMMON_REGALIGNED( 1, 1, 5 ); // Block (1, 1)
+   109 	
+Target 0: (blis_bench) stopped.
+(lldb) register read pc
+      pc = 0x0000000100005f8c  blis_bench`bli_dgemm_aaplmx_mac_32x16 + 608 at bli_gemm_aaplmx_mac_d32x16.c:106:9
+(lldb) memory read --format x --size 4 --count 1 $pc
+0x100005f8c: 0x52a0023a
+(lldb) thread step-inst
+Process 10294 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = instruction step into
+       frame #0: 0x0000000100005f90 blis_bench`bli_dgemm_aaplmx_mac_32x16(k=1536, alpha=<unavailable>, a=<unavailable>, b=<unavailable>, beta=<unavailable>, c=0x000000724ac0c000, rs_c=<unavailable>, cs_c=1536, data=0x000000016fdf9b88, cntx=0x000000010074d650) at bli_gemm_aaplmx_mac_d32x16.c:106:9 [opt]
+   103 	        AMX_MEM( LDX, a + 32 * 3 + 8, 7 );
+   104 	
+   105 	        AMX_FMA64_COMMON_REGALIGNED( 0, 0, 0 ); // Block (0, 0)
+-> 106 	        AMX_FMA64_COMMON_REGALIGNED( 1, 0, 1 ); // Block (1, 0)
+    	        ^
+   107 	        AMX_FMA64_COMMON_REGALIGNED( 0, 1, 4 ); // Block (0, 1)
+   108 	        AMX_FMA64_COMMON_REGALIGNED( 1, 1, 5 ); // Block (1, 1)
+   109 	
+Target 0: (blis_bench) stopped.
+(lldb) register read pc
+      pc = 0x0000000100005f90  blis_bench`bli_dgemm_aaplmx_mac_32x16 + 612 at bli_gemm_aaplmx_mac_d32x16.c:106:9
+(lldb) memory read --format x --size 4 --count 1 $pc
+0x100005f90: 0x0020115a
+(lldb) thread step-inst
+Process 10294 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = instruction step into
+       frame #0: 0x0000000100005f94 blis_bench`bli_dgemm_aaplmx_mac_32x16(k=1536, alpha=<unavailable>, a=<unavailable>, b=<unavailable>, beta=<unavailable>, c=0x000000724ac0c000, rs_c=<unavailable>, cs_c=1536, data=0x000000016fdf9b88, cntx=0x000000010074d650) at bli_gemm_aaplmx_mac_d32x16.c:107:9 [opt]
+   104 	
+   105 	        AMX_FMA64_COMMON_REGALIGNED( 0, 0, 0 ); // Block (0, 0)
+   106 	        AMX_FMA64_COMMON_REGALIGNED( 1, 0, 1 ); // Block (1, 0)
+-> 107 	        AMX_FMA64_COMMON_REGALIGNED( 0, 1, 4 ); // Block (0, 1)
+    	        ^
+   108 	        AMX_FMA64_COMMON_REGALIGNED( 1, 1, 5 ); // Block (1, 1)
+   109 	
+   110 	        AMX_FMA64_COMMON_REGALIGNED( 2, 2, 0 );
+Target 0: (blis_bench) stopped.
+(lldb) register read pc
+      pc = 0x0000000100005f94  blis_bench`bli_dgemm_aaplmx_mac_32x16 + 616 at bli_gemm_aaplmx_mac_d32x16.c:107:9
+(lldb) memory read --format x --size 4 --count 1 $pc
+0x100005f94: 0x320a83fa
+(lldb) thread step-inst
+Process 10294 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = instruction step into
+       frame #0: 0x0000000100005f98 blis_bench`bli_dgemm_aaplmx_mac_32x16(k=1536, alpha=<unavailable>, a=<unavailable>, b=<unavailable>, beta=<unavailable>, c=0x000000724ac0c000, rs_c=<unavailable>, cs_c=1536, data=0x000000016fdf9b88, cntx=0x000000010074d650) at bli_gemm_aaplmx_mac_d32x16.c:107:9 [opt]
+   104 	
+   105 	        AMX_FMA64_COMMON_REGALIGNED( 0, 0, 0 ); // Block (0, 0)
+   106 	        AMX_FMA64_COMMON_REGALIGNED( 1, 0, 1 ); // Block (1, 0)
+-> 107 	        AMX_FMA64_COMMON_REGALIGNED( 0, 1, 4 ); // Block (0, 1)
+    	        ^
+   108 	        AMX_FMA64_COMMON_REGALIGNED( 1, 1, 5 ); // Block (1, 1)
+   109 	
+   110 	        AMX_FMA64_COMMON_REGALIGNED( 2, 2, 0 );
+Target 0: (blis_bench) stopped.
+(lldb) register read pc
+      pc = 0x0000000100005f98  blis_bench`bli_dgemm_aaplmx_mac_32x16 + 620 at bli_gemm_aaplmx_mac_d32x16.c:107:9
+(lldb) memory read --format x --size 4 --count 1 $pc
+0x100005f98: 0x0020115a
+(lldb) thread step-inst
+Process 10294 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = instruction step into
+       frame #0: 0x0000000100005f9c blis_bench`bli_dgemm_aaplmx_mac_32x16(k=1536, alpha=<unavailable>, a=<unavailable>, b=<unavailable>, beta=<unavailable>, c=0x000000724ac0c000, rs_c=<unavailable>, cs_c=1536, data=0x000000016fdf9b88, cntx=0x000000010074d650) at bli_gemm_aaplmx_mac_d32x16.c:108:9 [opt]
+   105 	        AMX_FMA64_COMMON_REGALIGNED( 0, 0, 0 ); // Block (0, 0)
+   106 	        AMX_FMA64_COMMON_REGALIGNED( 1, 0, 1 ); // Block (1, 0)
+   107 	        AMX_FMA64_COMMON_REGALIGNED( 0, 1, 4 ); // Block (0, 1)
+-> 108 	        AMX_FMA64_COMMON_REGALIGNED( 1, 1, 5 ); // Block (1, 1)
+    	        ^
+   109 	
+   110 	        AMX_FMA64_COMMON_REGALIGNED( 2, 2, 0 );
+   111 	        AMX_FMA64_COMMON_REGALIGNED( 3, 2, 1 );
+Target 0: (blis_bench) stopped.
+(lldb) register read pc
+      pc = 0x0000000100005f9c  blis_bench`bli_dgemm_aaplmx_mac_32x16 + 624 at bli_gemm_aaplmx_mac_d32x16.c:108:9
+(lldb) memory read --format x --size 4 --count 1 $pc
+0x100005f9c: 0x5280081a
+(lldb) thread step-inst
+Process 10294 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = instruction step into
+       frame #0: 0x0000000100005fa0 blis_bench`bli_dgemm_aaplmx_mac_32x16(k=1536, alpha=<unavailable>, a=<unavailable>, b=<unavailable>, beta=<unavailable>, c=0x000000724ac0c000, rs_c=<unavailable>, cs_c=1536, data=0x000000016fdf9b88, cntx=0x000000010074d650) at bli_gemm_aaplmx_mac_d32x16.c:108:9 [opt]
+   105 	        AMX_FMA64_COMMON_REGALIGNED( 0, 0, 0 ); // Block (0, 0)
+   106 	        AMX_FMA64_COMMON_REGALIGNED( 1, 0, 1 ); // Block (1, 0)
+   107 	        AMX_FMA64_COMMON_REGALIGNED( 0, 1, 4 ); // Block (0, 1)
+-> 108 	        AMX_FMA64_COMMON_REGALIGNED( 1, 1, 5 ); // Block (1, 1)
+    	        ^
+   109 	
+   110 	        AMX_FMA64_COMMON_REGALIGNED( 2, 2, 0 );
+   111 	        AMX_FMA64_COMMON_REGALIGNED( 3, 2, 1 );
+Target 0: (blis_bench) stopped.
+(lldb) register read pc
+      pc = 0x0000000100005fa0  blis_bench`bli_dgemm_aaplmx_mac_32x16 + 628 at bli_gemm_aaplmx_mac_d32x16.c:108:9

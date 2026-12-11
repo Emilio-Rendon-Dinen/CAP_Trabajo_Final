@@ -1,0 +1,2 @@
+threads_requested=10
+omp_threads=10
