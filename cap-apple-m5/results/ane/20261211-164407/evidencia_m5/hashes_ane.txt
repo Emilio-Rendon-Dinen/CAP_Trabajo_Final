@@ -1,0 +1,9 @@
+ANE par_ane_1     n=128   fp16 lote=1 exacto=True
+ANE par_ane_2     n=128   fp16 lote=1 exacto=True
+ANE identidad     n=128   fp16 lote=1 exacto=True
+ANE permutacion   n=128   fp16 lote=1 exacto=True
+ANE cero          n=128   fp16 lote=1 exacto=True
+ANE ent_signo     n=128   fp16 lote=1 exacto=True
+ANE aleatorio     n=128   fp16 lote=1 exacto=False
+Manifiesto: data/entradas/manifiesto_ANE.json (7 entradas)
+OK: hashes idénticos a tests/entradas/manifiesto_ANE.json
