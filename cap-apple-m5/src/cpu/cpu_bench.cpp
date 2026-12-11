@@ -27,15 +27,12 @@ static void write_f32(const std::string& p, const std::vector<float>& v) {
             static_cast<std::streamsize>(v.size() * sizeof(float)));
 }
 
-// 反优化屏障：通过 volatile 读取，阻止编译器跨迭代消除矩阵计算。
-// 块末的 write_f32 负责消费完整 C，这里只需读取两个角即可。
 static volatile float g_sink = 0.0f;
 static void consume(const std::vector<float>& C) {
     if (C.empty()) return;
-    g_sink = C.front() + C.back();   // volatile 写入，避免被优化掉
+    g_sink = C.front() + C.back();
 }
 
-// ijk：C[i,j] 逐格累加；B[k*n+j] 每次跳 N 个 float → cache 不友好
 static void matmul_ijk(const float* A, const float* B, float* C, std::size_t n) {
     for (std::size_t i = 0; i < n; ++i)
         for (std::size_t j = 0; j < n; ++j) {
@@ -45,11 +42,10 @@ static void matmul_ijk(const float* A, const float* B, float* C, std::size_t n) 
         }
 }
 
-// ikj：k 固定时 B 的第 k 行、C 的第 i 行都连续 → 快
 static void matmul_ikj(const float* A, const float* B, float* C, std::size_t n) {
     for (std::size_t i = 0; i < n; ++i) {
         float* crow = C + i*n;
-        for (std::size_t j = 0; j < n; ++j) crow[j] = 0.0f;  // 不清零会重复累加
+        for (std::size_t j = 0; j < n; ++j) crow[j] = 0.0f;
         for (std::size_t k = 0; k < n; ++k) {
             const float a = A[i*n+k];
             const float* brow = B + k*n;
@@ -58,7 +54,6 @@ static void matmul_ikj(const float* A, const float* B, float* C, std::size_t n) 
     }
 }
 
-// omp：只切最外层 i；每个线程独占自己的 C 行，无需 critical
 static void matmul_omp(const float* A, const float* B, float* C, std::size_t n) {
     #pragma omp parallel for schedule(static)
     for (std::ptrdiff_t ii = 0; ii < static_cast<std::ptrdiff_t>(n); ++ii) {
@@ -99,13 +94,13 @@ int main(int argc, char** argv) {
     std::vector<float> C(n * n);
 
 #ifdef _OPENMP
-    omp_set_dynamic(0);              // 关动态调节，否则实际线程数会漂
+    omp_set_dynamic(0);
     omp_set_num_threads(threads);
-    std::cerr << "threads_requested=" << threads << "\n";   // 请求值
+    std::cerr << "threads_requested=" << threads << "\n";
     #pragma omp parallel
     {
       #pragma omp single
-      std::cerr << "omp_threads=" << omp_get_num_threads() << "\n";  // 实测值
+      std::cerr << "omp_threads=" << omp_get_num_threads() << "\n";
     }
 #endif
 
@@ -115,22 +110,20 @@ int main(int argc, char** argv) {
         else if (impl == "omp") matmul_omp(A.data(), B.data(), C.data(), n);
         else throw std::runtime_error("unsupported impl: " + impl);
     };
-
-    // 预热：每次消费一次输出，避免编译器跨迭代消除计算；不计入任何样本。
+    
     for (int i = 0; i < warmups; ++i) {
         run();
         consume(C);
     }
 
-    // 计时边界只包含 run()。写文件与消费都放在边界之外。
     for (int r = 1; r <= reps; ++r) {
         const auto t0 = Clock::now();
         run();
         const auto t1 = Clock::now();
-        consume(C);                                // 每迭代的输出消费，在计时边界外
+        consume(C);
         const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(t1 - t0).count();
-        std::cout << r << "," << ns << ",\n";      // 三段格式不变；第二段改为 ns 整数
+        std::cout << r << "," << ns << ",\n";
     }
-    write_f32(out, C);                             // 块末写一次 C，计时之外
+    write_f32(out, C);
     return 0;
 }
