@@ -12,10 +12,13 @@
 using Clock = std::chrono::steady_clock;
 
 static std::vector<float> read_f32(const std::string& p, std::size_t n) {
-    std::ifstream f(p, std::ios::binary);
+    std::ifstream f(p, std::ios::binary | std::ios::ate);
     if (!f) throw std::runtime_error("cannot open " + p);
+    const std::streamsize expect = static_cast<std::streamsize>(4 * n * n);
+    if (static_cast<std::streamoff>(f.tellg()) != expect) throw std::runtime_error("bad length" + p);
+    f.seekg(0, std::ios::beg);
     std::vector<float> v(n * n);
-    f.read(reinterpret_cast<char*>(v.data()), static_cast<std::streamsize>(4 * n * n));
+    f.read(reinterpret_cast<char*>(v.data()), expect);
     if (!f) throw std::runtime_error("short read " + p);
     return v;
 }
