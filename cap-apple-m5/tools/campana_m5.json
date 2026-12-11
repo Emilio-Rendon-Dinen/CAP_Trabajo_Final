@@ -1,0 +1,28 @@
+{
+ "nombre": "E1-fp32-fp64",
+ "maquina": "Mac17,2-M5",
+ "serie": "E1",
+ "caso": "aleatorio",
+ "tamanos": [32, 64, 128, 256, 512, 1024, 2048],
+ "bloques": 10,
+ "warmups": 3,
+ "reps": 5,
+ "semilla_orden": 20261210,
+ "timeout_s": 900,
+ "rutas": [
+  {"nombre": "cpu_ikj_1h", "ejecutable": ["build-m5/cpu_bench"], "impl": "ikj", "hilos": 1,
+   "dtype": "fp32", "acumulador": "fp32", "backend_solicitado": "CPU-C++", "backend_observado": "CPU", "nivel_evidencia": "codigo_propio"},
+  {"nombre": "cpu_omp_10h", "ejecutable": ["build-m5/cpu_bench"], "impl": "omp", "hilos": 10,
+   "dtype": "fp32", "acumulador": "fp32", "backend_solicitado": "CPU-OpenMP", "backend_observado": "CPU", "nivel_evidencia": "codigo_propio"},
+  {"nombre": "accelerate_sgemm", "ejecutable": ["build-m5/src/apple-blas/apple_blas"], "impl": "accelerate_sgemm",
+   "dtype": "fp32", "backend_solicitado": "Accelerate", "backend_observado": "Accelerate-backend-interno-desconocido", "nivel_evidencia": "llamada_publica"},
+  {"nombre": "accelerate_dgemm", "ejecutable": ["build-m5/src/apple-blas/apple_blas"], "impl": "accelerate_dgemm",
+   "dtype": "fp64", "backend_solicitado": "Accelerate", "backend_observado": "Accelerate-backend-interno-desconocido", "nivel_evidencia": "llamada_publica"}
+ ],
+ "_notas": [
+  "Plantilla: revisar rutas de los binarios y tamaños con Emilio y Yide antes de la campaña.",
+  "Añadir BLIS (blis_bench, impl blis_sgemm/blis_dgemm) cuando B3 esté validado, y GPU/Core ML cuando tengan la misma CLI.",
+  "Para el barrido de hilos (1, 2, 4, 10) duplicar la ruta OpenMP con otro nombre y 'hilos'.",
+  "La interfaz común es: --impl --n --a --b --out --warmups --reps [--threads]; stdout 'rep,t_ns,gpu_ns'."
+ ]
+}
