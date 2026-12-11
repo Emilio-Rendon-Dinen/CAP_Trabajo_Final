@@ -1,0 +1,9 @@
++ /opt/homebrew/opt/llvm/bin/clang++ --version
+Homebrew clang version 23.1.7
+Target: arm64-apple-darwin27.0.0
+Thread model: posix
+InstalledDir: /opt/homebrew/Cellar/llvm/23.1.7_1/bin
+++ xcrun --show-sdk-path
++ /opt/homebrew/opt/llvm/bin/clang++ -std=c++17 -O3 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -Wl,-rpath,/opt/homebrew/opt/libomp/lib src/cpu/cpu_bench.cpp -o build-m5/cpu_bench
++ xcrun clang++ -O3 -std=c++17 -DACCELERATE_NEW_LAPACK=1 src/apple-blas/apple_blas.cpp -framework Accelerate -o build-m5/apple_blas
++ xcrun swiftc -O src/apple-gpu/apple_mps.swift -framework Metal -framework MetalPerformanceShaders -o build-m5/apple_mps

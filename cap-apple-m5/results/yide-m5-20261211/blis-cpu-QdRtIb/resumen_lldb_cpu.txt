@@ -1,0 +1,24 @@
+
+fp32_n128-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+       frame #0: 0x00000001000046a0 blis_bench`bli_sgemm_armv8a_asm_12x8r(m=12, n=8, k=128, alpha=0x000000016fdfcac8, a=0x000000783c809000, b=0x0000007830405000, beta=0x000000016fdfce00, c=0x00000074f1420000, rs_c0=128, cs_c0=1, data=0x000000016fdfca10, cntx=0x000000010072d650) at bli_gemm_armv8a_asm_d8x6r.c:149:24 [opt]
+
+fp32_n1536-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+       frame #0: 0x00000001000046a0 blis_bench`bli_sgemm_armv8a_asm_12x8r(m=12, n=8, k=1536, alpha=0x000000016fdfcac8, a=0x0000007cd2c15000, b=0x0000007cc6811000, beta=0x000000016fdfce00, c=0x0000007cc5c0c000, rs_c0=1536, cs_c0=1, data=0x000000016fdfca10, cntx=0x0000000100705650) at bli_gemm_armv8a_asm_d8x6r.c:149:24 [opt]
+
+fp32_n17-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+       frame #0: 0x00000001000046a0 blis_bench`bli_sgemm_armv8a_asm_12x8r(m=12, n=8, k=17, alpha=0x000000016fdfcac8, a=0x0000007c24809000, b=0x0000007c18405000, beta=0x000000016fdfce00, c=0x0000000100709b50, rs_c0=17, cs_c0=1, data=0x000000016fdfca10, cntx=0x000000010070a050) at bli_gemm_armv8a_asm_d8x6r.c:149:24 [opt]
+
+fp64_n128-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.23
+       frame #0: 0x0000000100005b98 blis_bench`bli_dgemm_armv8a_asm_8x6r(m=8, n=6, k=128, alpha=0x000000016fdfcab8, a=0x0000007720809000, b=0x0000007714405000, beta=0x000000016fdfcdf0, c=0x0000007b29440000, rs_c0=128, cs_c0=1, data=0x000000016fdfca00, cntx=0x00000001006c1650) at bli_gemm_armv8a_asm_d8x6r.c:394:24 [opt]
+
+fp64_n1536-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.23
+       frame #0: 0x0000000100005b98 blis_bench`bli_dgemm_armv8a_asm_8x6r(m=8, n=6, k=1536, alpha=0x000000016fdfcab8, a=0x00000071e8415000, b=0x00000071dc011000, beta=0x000000016fdfcdf0, c=0x00000071dac0c000, rs_c0=1536, cs_c0=1, data=0x000000016fdfca00, cntx=0x000000010072d650) at bli_gemm_armv8a_asm_d8x6r.c:394:24 [opt]
+
+fp64_n17-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.4
+       frame #0: 0x000000010000c35c blis_bench`bli_dgemmsup_rv_armv8a_asm_6x8m(conja=BLIS_NO_CONJUGATE, conjb=BLIS_NO_CONJUGATE, m0=17, n0=8, k0=17, alpha=0x000000016fdfd910, a=0x000000010075a650, rs_a0=17, cs_a0=1, b=0x0000007b8ec00000, rs_b0=17, cs_b0=1, beta=0x000000016fdfd870, c=0x0000000100759650, rs_c0=17, cs_c0=1, data=0x000000016fdfd3f8, cntx=0x000000010075a050) at bli_gemmsup_rv_armv8a_asm_d6x8m.c:146:11 [opt]

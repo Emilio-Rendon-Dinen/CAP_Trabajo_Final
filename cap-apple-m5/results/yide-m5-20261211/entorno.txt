@@ -1,0 +1,12 @@
+viernes, 11 de diciembre de 2026, 16:40:13 CET
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+Apple M5
+Xcode 27.2
+Build version 27B52
+codigo=148ebc71e696bc0258960cf4af94ddf2f884c52f
+herramientas_C4_C6=1e93f5de456ac3f21ef6209cdb79045286ed2136
+88f5efd6bdead320fc937fed2015c8acc0b93804eec66e199d1558e82d8e06ac  /Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/tools/ejecutor.py
+162eea13dd20119ade11b2664207e2fe9592276d05814a5850e54ad959f389c2  /Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/tools/energia.py
+dec63f8de04b9275b59c81625cba71abf36e494f9414bb47634be0e82a1a3ccc  /Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/tools/analisis.py

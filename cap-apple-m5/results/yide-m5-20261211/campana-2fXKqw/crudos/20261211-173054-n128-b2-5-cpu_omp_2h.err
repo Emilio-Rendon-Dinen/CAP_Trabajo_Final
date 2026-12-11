@@ -1,0 +1,2 @@
+threads_requested=2
+omp_threads=2

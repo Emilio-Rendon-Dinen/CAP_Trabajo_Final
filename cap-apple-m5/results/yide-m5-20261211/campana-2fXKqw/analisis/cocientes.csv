@@ -1,0 +1,3 @@
+referencia,candidata,dtype,lote,b_fija,n,bloques_emparejados,cociente_mediana,ic95_bajo,ic95_alto,gana
+cpu_ikj_1h,metal_sgemm,fp32,1,0,128,3,0.3229798724112113,0.1384810585463114,0.3409069867123875,cpu_ikj_1h
+cpu_ikj_1h,metal_sgemm,fp32,1,0,256,3,2.4834975017087992,2.319080139372822,2.5853842143269383,metal_sgemm

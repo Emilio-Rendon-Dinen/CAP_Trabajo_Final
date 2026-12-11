@@ -1,0 +1,72 @@
+{
+ "contrato": "c1-v1",
+ "semilla_base": 20261210,
+ "generador": "tools/gen_entradas.py (SplitMix64, semilla = sha256(base:caso:n:matriz:indice)[:8] LE)",
+ "formato": "little-endian, por filas (row-major), sin relleno; lote = matrices consecutivas",
+ "operacion": "C = A·B, alpha=1, beta=0, sin transponer; C_ref en fp64 redondeado una vez",
+ "unidad_redondeo": {
+  "fp16": 0.00048828125,
+  "fp32": 5.960464477539063e-08,
+  "fp64": 1.1102230246251565e-16
+ },
+ "entradas": [
+  {
+   "serie": "E1",
+   "caso": "aleatorio",
+   "m": 128,
+   "n": 128,
+   "k": 128,
+   "dtype": "fp32",
+   "lote": 1,
+   "b_fija": false,
+   "exacto": false,
+   "A": {
+    "ruta": "E1/aleatorio/n128/fp32/lote1/A.bin",
+    "dtype": "fp32",
+    "bytes": 65536,
+    "sha256": "b2173e925474f7c5af34ba924cb3cf6fa4113f62f249dda7913bb738b6349f6f"
+   },
+   "B": {
+    "ruta": "E1/aleatorio/n128/fp32/lote1/B.bin",
+    "dtype": "fp32",
+    "bytes": 65536,
+    "sha256": "9b9bb6b8076d393cfdbec5a15e10090f95cde46e53e1610a15e7f091359a4f49"
+   },
+   "C_ref": {
+    "ruta": "E1/aleatorio/n128/fp32/lote1/C_ref.bin",
+    "dtype": "fp64",
+    "bytes": 131072,
+    "sha256": "1616a161cb0902503e3041d85c278665fb6659e48f9dc0c2546cb2fee176159b"
+   }
+  },
+  {
+   "serie": "E1",
+   "caso": "aleatorio",
+   "m": 256,
+   "n": 256,
+   "k": 256,
+   "dtype": "fp32",
+   "lote": 1,
+   "b_fija": false,
+   "exacto": false,
+   "A": {
+    "ruta": "E1/aleatorio/n256/fp32/lote1/A.bin",
+    "dtype": "fp32",
+    "bytes": 262144,
+    "sha256": "0ff2ba3c027b3c765364f050becea9040170c9011472b9d6351db21149d9db41"
+   },
+   "B": {
+    "ruta": "E1/aleatorio/n256/fp32/lote1/B.bin",
+    "dtype": "fp32",
+    "bytes": 262144,
+    "sha256": "4a2d55ff6f387ba352a180e7a11fd472ee6ee45a81ba792272460cf0add9c1c0"
+   },
+   "C_ref": {
+    "ruta": "E1/aleatorio/n256/fp32/lote1/C_ref.bin",
+    "dtype": "fp64",
+    "bytes": 524288,
+    "sha256": "1c02161bc51eaec950035849e4cd6deea87b4c857931eb03b18a97e4f94f9f1f"
+   }
+  }
+ ]
+}

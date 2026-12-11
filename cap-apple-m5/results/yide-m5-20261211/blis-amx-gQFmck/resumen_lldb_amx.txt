@@ -1,0 +1,30 @@
+
+fp32_n128-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.11
+       frame #0: 0x000000010000ad24 blis_bench`bli_sgemmsup_rv_aaplmx_mac_32x32mn
+->  0x10000ad24 <+68>:  ldp    x10, x13, [x12, #0x28]
+
+fp32_n1536-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.12
+       frame #0: 0x00000001000041e4 blis_bench`bli_sgemm_aaplmx_mac_32x32
+->  0x1000041e4 <+44>:  ccmp   x7, #0x1, #0x0, ne
+
+fp32_n17-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.11
+       frame #0: 0x000000010000ad24 blis_bench`bli_sgemmsup_rv_aaplmx_mac_32x32mn
+->  0x10000ad24 <+68>:  ldp    x10, x13, [x12, #0x28]
+
+fp64_n128-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+       frame #0: 0x0000000100008c20 blis_bench`bli_dgemmsup_rv_aaplmx_mac_16x32mn
+->  0x100008c20 <+76>:  ldp    x10, x13, [x12, #0x28]
+
+fp64_n1536-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.17
+       frame #0: 0x0000000100005d54 blis_bench`bli_dgemm_aaplmx_mac_32x16
+->  0x100005d54 <+40>:  cbz    x19, 0x100005d68          ; <+60> at bli_gemm_aaplmx_mac_d32x16.c:56:5
+
+fp64_n17-lldb.txt
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+       frame #0: 0x0000000100008c20 blis_bench`bli_dgemmsup_rv_aaplmx_mac_16x32mn
+->  0x100008c20 <+76>:  ldp    x10, x13, [x12, #0x28]
