@@ -1,0 +1,2 @@
+GPU Metal: Apple M5
+Metal/MPS FP32 2x2: PASS [[19.0, 22.0], [43.0, 50.0]]

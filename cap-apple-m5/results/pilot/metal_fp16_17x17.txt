@@ -1,0 +1,5 @@
+N=17 semilla=20261211 referencia=producto_entero_escalado
+backend=Metal/MPS gpu=Apple M5 n=17 rowBytes=80 dtype=fp32
+Metal/MPS FP32 17x17: PASS (289 valores verificados)
+backend=Metal/MPS gpu=Apple M5 n=17 rowBytes=48 dtype=fp16
+Metal/MPS FP16 17x17: PASS (289 valores verificados)
