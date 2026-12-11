@@ -1,0 +1,5 @@
+N=256 semilla=20261211 referencia=producto_entero_escalado
+backend=Metal/MPS gpu=Apple M5 n=256 rowBytes=1024 dtype=fp32
+Metal/MPS FP32 256x256: PASS (65536 valores verificados)
+backend=Metal/MPS gpu=Apple M5 n=256 rowBytes=512 dtype=fp16
+Metal/MPS FP16 256x256: PASS (65536 valores verificados)
