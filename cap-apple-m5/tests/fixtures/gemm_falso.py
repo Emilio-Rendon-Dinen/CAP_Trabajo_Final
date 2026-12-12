@@ -2,12 +2,14 @@
 
 --impl elige el comportamiento:
   bueno_fp32 / bueno_fp64   producto correcto (bucle ijk en Python)
+  blis_sgemm                correcto, con el diagnóstico de hilos de blis_bench
   transpuesto_fp32          escribe Cᵀ (debe salir FALLO en la validación)
   falla                     termina con código 3 sin escribir C
   formato                   imprime tiempos con formato incorrecto
 Sus tiempos son los de Python y NO representan ninguna ruta real.
 """
 import argparse
+import os
 import struct
 import sys
 import time
@@ -20,7 +22,10 @@ for opcion in ("--n", "--warmups", "--reps"):
 p.add_argument("--threads", type=int, default=1)
 args = p.parse_args()
 print(f"threads_requested={args.threads}", file=sys.stderr)
-print(f"omp_threads={args.threads}", file=sys.stderr)
+if args.impl.startswith("blis"):  # como blis_bench: solo repite la variable de entorno
+    print(f"blis_threads_env={os.environ.get('BLIS_NUM_THREADS', '')}", file=sys.stderr)
+else:
+    print(f"omp_threads={args.threads}", file=sys.stderr)
 
 if args.impl == "falla":
     print("error simulado", file=sys.stderr)

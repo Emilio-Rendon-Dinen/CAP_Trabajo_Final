@@ -1,0 +1,26 @@
+OK  + PASS            2×2 clásico, C exacta
+OK  + PASS            enteros con signo n=17, C exacta
+OK  + PASS            enteros con signo n=17, ijk acumulando en FP32
+OK  + PASS            permutación n=256 FP16, C exacta en FP16
+OK  + PASS            FP64 exacto que no cabe en FP32 (n=17)
+OK  + PASS            aleatorio n=128 FP32, ijk acumulando en FP32
+OK  + PASS            ídem, acumulador desconocido
+OK  + PASS            ídem, sin C_ref: referencia propia por muestreo
+OK  + PASS            aleatorio n=128 FP64, ijk en FP64
+OK  + PASS            ídem, sin C_ref: referencia propia (productos sin error)
+OK  + PASS            aleatorio n=128 FP64, C_ref desplazada 4 ulps
+OK  + PASS            aleatorio n=128 FP16, acumula FP32 y sale FP16
+OK  + PASS_ACUM_FP16  aleatorio n=128 FP16, acumula en FP16 (etiqueta aparte)  [incumple la cota FP32 pero cumple la de acumulación FP16]
+OK  − FALLO           C transpuesta (enteros con signo n=17)  [caso exacto: 272/289 elementos distintos de C_ref; todos coinciden con C_ref transpuesta: orientación equivocada]
+OK  − FALLO           A·Bᵀ en vez de A·B (permutación n=256)  [caso exacto: 52198/65536 elementos distintos de C_ref]
+OK  − FALLO           A·Bᵀ en vez de A·B (aleatorio n=128 FP32)  [16384/16384 elementos fuera de la cota (acumulación fp32)]
+OK  − FALLO           ídem, sin C_ref (muestreo)  [4097/4097 elementos fuera de la cota (acumulación fp32)]
+OK  − FALLO           un NaN en C (aleatorio n=128 FP32)  [1 valores NaN/Inf]
+OK  − FALLO           un +Inf en C (aleatorio n=128 FP32)  [1 valores NaN/Inf]
+OK  − FALLO           falta la última fila (forma)  [forma: 65024 bytes, esperados 65536 (1×128×128 fp32)]
+OK  − FALLO           C en FP32 declarada como FP64 (tipo)  [forma: 65536 bytes, esperados 131072 (1×128×128 fp64)]
+OK  − FALLO           FP64 calculado tras bajar las entradas a FP32  [caso exacto: 267/289 elementos distintos de C_ref]
+OK  − FALLO           beta≠0: C = A·0 + A (caso cero)  [caso exacto: 271/289 elementos distintos de C_ref]
+OK  − FALLO           un elemento desviado 1e-9 (aleatorio n=128 FP64)  [1/16384 elementos fuera de la cota (acumulación fp64)]
+OK  − FALLO           aleatorio FP16 acumulado en FP16 declarado como FP32  [12365/16384 elementos fuera de la cota (acumulación fp32)]
+25/25 controles con el veredicto esperado (13 positivos, 12 negativos)

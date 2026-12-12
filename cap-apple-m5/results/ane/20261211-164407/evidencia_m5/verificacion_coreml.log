@@ -1,0 +1,19 @@
+CPU_ONLY    PASS            ANE/par_ane_1/n128/fp16/lote1
+CPU_ONLY    PASS            ANE/par_ane_2/n128/fp16/lote1
+CPU_ONLY    PASS            ANE/identidad/n128/fp16/lote1
+CPU_ONLY    PASS            ANE/permutacion/n128/fp16/lote1
+CPU_ONLY    PASS            ANE/cero/n128/fp16/lote1
+CPU_ONLY    PASS            ANE/ent_signo/n128/fp16/lote1
+CPU_ONLY    PASS_ACUM_FP16  ANE/aleatorio/n128/fp16/lote1
+CPU_ONLY    PASS            cambiar B cambia C (misma A, B1 → B2 → B1)
+CPU_AND_NE  PASS            ANE/par_ane_1/n128/fp16/lote1
+CPU_AND_NE  PASS            ANE/par_ane_2/n128/fp16/lote1
+CPU_AND_NE  PASS            ANE/identidad/n128/fp16/lote1
+CPU_AND_NE  PASS            ANE/permutacion/n128/fp16/lote1
+CPU_AND_NE  PASS            ANE/cero/n128/fp16/lote1
+CPU_AND_NE  PASS            ANE/ent_signo/n128/fp16/lote1
+CPU_AND_NE  PASS_ACUM_FP16  ANE/aleatorio/n128/fp16/lote1
+CPU_AND_NE  PASS            cambiar B cambia C (misma A, B1 → B2 → B1)
+Tabla: /Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/results/ane/20261211-164407/tabla_ane.csv
+Sesión: /Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/results/ane/20261211-164407/sesion.json
+Rellenar hardware_observado, evidencia_xcode y evidencia_traza con el informe de Xcode y la traza.

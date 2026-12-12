@@ -10,7 +10,11 @@ tiempos, validación y evidencia, más los stdout/stderr crudos de cada ejecuci�
 Uso, desde cap-apple-m5:
   python tools/ejecutor.py --config tools/campana_m5.json
   python tools/ejecutor.py --config tests/fixtures/campana_fixture.json      # prueba sin Mac
-Para energía, "reps_por_n": {"512": 4000, ...} alarga cada proceso hasta 20–30 s.
+Para energía, "segundos_objetivo": 25 calibra cada ruta y tamaño con una ejecución corta y
+elige las repeticiones para que el proceso dure ese tiempo; "reposo_s" guarda en sesion.json
+una ventana de reposo entre la calibración y las medidas. En ese modo el CSV lleva una fila por
+proceso (t_ns = media, reps_agregadas = cuántas); los tiempos sueltos quedan en crudos/. Antes de empezar se comprueba que
+existen todos los ejecutables; --omitir-ausentes quita las rutas que falten.
 Las campañas marcadas "fixture": true se guardan en tests/fixtures/salidas/, nunca en results/.
 """
 import argparse
@@ -20,7 +24,9 @@ import json
 import os
 import platform
 import random
+import math
 import shutil
+import statistics
 import subprocess
 import sys
 import time
@@ -31,12 +37,12 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "tools"))
 from verificar import buscar_entrada, verificar  # noqa: E402
 
-VERSION_ESQUEMA = "c4-v1"
+VERSION_ESQUEMA = "c4-v2"
 COLUMNAS = [
     "esquema", "es_fixture", "maquina", "commit", "sesion", "run_id", "tamano_bloque", "bloque", "orden",
     "repeticion", "ruta", "operacion", "m", "n", "k", "lote", "b_fija", "dtype_a", "dtype_b", "dtype_acum",
     "dtype_c", "backend_solicitado", "backend_observado", "nivel_evidencia", "enlace_traza",
-    "hilos_solicitados", "hilos_observados", "modo_tiempo", "t_ns", "gpu_ns", "n_ops", "flops",
+    "hilos_solicitados", "hilos_observados", "modo_tiempo", "t_ns", "gpu_ns", "n_ops", "reps_agregadas", "flops",
     "validacion", "error_abs_max", "error_rel_frobenius", "codigo_salida", "error",
     "inicio_epoch_ns", "fin_epoch_ns", "entrada_id", "sha256_a", "sha256_b", "sha256_c", "comando",
 ]
@@ -130,10 +136,22 @@ def leer_diagnostico(stderr):
     return diag
 
 
-def ejecutar_ruta(ruta, entrada, datos, carpeta, run_id, config):
-    """Ejecuta una ruta una vez y devuelve (filas base, lista de tiempos, informe)."""
+def es_blis(ruta):
+    return ruta["impl"].startswith("blis")
+
+
+def hilos_solicitados(ruta):
+    """En BLIS la petición real es BLIS_NUM_THREADS; en las demás rutas, --threads."""
+    return ruta.get("hilos", ruta.get("entorno", {}).get("BLIS_NUM_THREADS", ""))
+
+
+def repeticiones(config, n):
+    return int(config.get("reps_por_n", {}).get(str(n), config["reps"]))
+
+
+def ejecutar_ruta(ruta, entrada, datos, carpeta, run_id, config, reps):
+    """Ejecuta una ruta una vez y devuelve (campos comunes, lista de tiempos)."""
     n = entrada["n"]
-    reps = int(config.get("reps_por_n", {}).get(str(n), config["reps"]))
     salida_c = carpeta / "tmp" / f"{run_id}.bin"
     salida_c.parent.mkdir(exist_ok=True)
     salida_c.unlink(missing_ok=True)
@@ -144,6 +162,8 @@ def ejecutar_ruta(ruta, entrada, datos, carpeta, run_id, config):
     if "hilos" in ruta:
         comando += ["--threads", str(ruta["hilos"])]
     entorno = {**os.environ, **{k: str(v) for k, v in ruta.get("entorno", {}).items()}}
+    if es_blis(ruta) and "hilos" in ruta:
+        entorno["BLIS_NUM_THREADS"] = str(ruta["hilos"])  # blis_bench solo imprime --threads
     inicio = time.time_ns()
     try:
         proc = subprocess.run(comando, cwd=RAIZ, capture_output=True, text=True, env=entorno,
@@ -179,14 +199,40 @@ def ejecutar_ruta(ruta, entrada, datos, carpeta, run_id, config):
     diag = leer_diagnostico(err)
     base = {
         "codigo_salida": codigo, "inicio_epoch_ns": inicio, "fin_epoch_ns": fin,
-        "hilos_solicitados": ruta.get("hilos", ""),
-        "hilos_observados": diag.get("omp_threads", diag.get("blis_threads_env", "")),
+        "hilos_solicitados": hilos_solicitados(ruta),
+        # Solo cuenta el equipo OpenMP medido por el programa. blis_threads_env es una petición.
+        "hilos_observados": "" if es_blis(ruta) else diag.get("omp_threads", ""),
         "validacion": informe["veredicto"], "error": "; ".join(informe.get("motivos", [])),
         "error_abs_max": informe.get("error_abs_max", ""),
         "error_rel_frobenius": informe.get("error_rel_frobenius", ""),
         "sha256_c": sha_c, "comando": " ".join(comando),
     }
-    return base, tiempos, diag
+    return base, tiempos
+
+
+def calibrar(config, manifiesto, datos, carpeta, sesion):
+    """Repeticiones por (ruta, n) para que cada proceso dure ~segundos_objetivo."""
+    reps = {}
+    for n in config["tamanos"]:
+        for ruta in config["rutas"]:
+            base, tiempos = ejecutar_ruta(ruta, entrada_de(config, manifiesto, n, ruta), datos, carpeta,
+                                          f"{sesion}-calibracion-n{n}-{ruta['nombre']}", config, config["reps"])
+            if not tiempos:
+                sys.exit(f"Falla la calibración de {ruta['nombre']} n={n}: {base['error']}")
+            pedidas = math.ceil(config["segundos_objetivo"] * 1e9 / statistics.median(tiempos_ns(tiempos)))
+            reps[ruta["nombre"], n] = min(pedidas, config.get("reps_max", 50000))
+            aviso = " (limitadas por reps_max: proceso más corto)" if reps[ruta["nombre"], n] < pedidas else ""
+            print(f"calibración n={n} {ruta['nombre']}: {reps[ruta['nombre'], n]} repeticiones{aviso}", flush=True)
+    return reps
+
+
+def tiempos_ns(tiempos):
+    return [t for t, _ in tiempos]
+
+
+def entrada_de(config, manifiesto, n, ruta):
+    return buscar_entrada(manifiesto, f"{config['serie']}/{config.get('caso', 'aleatorio')}"
+                                      f"/n{n}/{ruta['dtype']}/lote1")
 
 
 def main():
@@ -194,9 +240,16 @@ def main():
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--datos", type=Path, default=RAIZ / "data" / "entradas")
     p.add_argument("--salida", type=Path, help="carpeta de la sesión (por defecto se calcula)")
+    p.add_argument("--omitir-ausentes", action="store_true", help="seguir sin las rutas cuyo ejecutable no exista")
     args = p.parse_args()
 
     config = cargar_config(args.config)
+    ausentes = [r["nombre"] for r in config["rutas"] if resolver_ejecutable(r) is None]
+    if ausentes and not args.omitir_ausentes:
+        sys.exit(f"Faltan los ejecutables de: {', '.join(ausentes)}. Compilarlos o usar --omitir-ausentes.")
+    config["rutas"] = [r for r in config["rutas"] if r["nombre"] not in ausentes]
+    if not config["rutas"]:
+        sys.exit("No queda ninguna ruta que ejecutar")
     fixture = bool(config.get("fixture"))
     maquina = config.get("maquina") or platform.node() or "desconocida"
     sesion = datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -217,7 +270,7 @@ def main():
         "esquema": VERSION_ESQUEMA, "sesion": sesion, "es_fixture": fixture, "maquina": maquina,
         "commit": commit, "arbol_con_cambios": sucio, "python": platform.python_version(),
         "sistema": platform.platform(), "procesador": platform.machine(), "inicio": datetime.now().isoformat(),
-        "config": config, "config_sha256": sha256_fichero(args.config),
+        "config": config, "rutas_omitidas": ausentes, "config_sha256": sha256_fichero(args.config),
         "manifiesto": str(ruta_manifiesto), "manifiesto_sha256": sha256_fichero(ruta_manifiesto),
         "ejecutables": {r["nombre"]: ({"ruta": str(e), "sha256": sha256_fichero(e)} if (e := resolver_ejecutable(r))
                                       else "no encontrado") for r in rutas},
@@ -225,6 +278,16 @@ def main():
     }
     if sucio:
         print("AVISO: hay cambios sin commit; el commit anotado no identifica exactamente el código medido.")
+
+    reps_calibradas = {}
+    if "segundos_objetivo" in config:
+        reps_calibradas = calibrar(config, manifiesto, args.datos, carpeta, sesion)
+        sesion_info["reps_calibradas"] = {f"{r} n={n}": v for (r, n), v in reps_calibradas.items()}
+    if config.get("reposo_s"):
+        print(f"Reposo de {config['reposo_s']} s: no usar el equipo", flush=True)
+        desde = time.time()
+        time.sleep(config["reposo_s"])
+        sesion_info["reposo_epoch_s"] = [desde, time.time()]
 
     ruta_csv = carpeta / "mediciones.csv"
     resumen = {}
@@ -236,10 +299,10 @@ def main():
                 orden = list(rutas)
                 random.Random(f"{config.get('semilla_orden', 20261210)}:{n}:{bloque}").shuffle(orden)
                 for pos, ruta in enumerate(orden, start=1):
-                    entrada = buscar_entrada(manifiesto, f"{config['serie']}/{config.get('caso', 'aleatorio')}"
-                                                         f"/n{n}/{ruta['dtype']}/lote1")
+                    entrada = entrada_de(config, manifiesto, n, ruta)
                     run_id = f"{sesion}-n{n}-b{bloque}-{pos}-{ruta['nombre']}"
-                    base, tiempos, diag = ejecutar_ruta(ruta, entrada, args.datos, carpeta, run_id, config)
+                    reps = reps_calibradas.get((ruta["nombre"], n), repeticiones(config, n))
+                    base, tiempos = ejecutar_ruta(ruta, entrada, args.datos, carpeta, run_id, config, reps)
                     comun = {
                         "esquema": VERSION_ESQUEMA, "es_fixture": int(fixture), "maquina": maquina,
                         "commit": commit, "sesion": sesion, "run_id": run_id, "tamano_bloque": n,
@@ -253,9 +316,14 @@ def main():
                         "nivel_evidencia": ruta.get("nivel_evidencia", "ninguna"),
                         "enlace_traza": ruta.get("enlace_traza", ""),
                         "modo_tiempo": ruta.get("modo_tiempo", "peticion_caliente"),
-                        "n_ops": 1, "flops": 2 * n ** 3, "entrada_id": entrada["A"]["ruta"].rsplit("/", 1)[0],
+                        "n_ops": 1, "reps_agregadas": 1, "flops": 2 * n ** 3, "entrada_id": entrada["A"]["ruta"].rsplit("/", 1)[0],
                         "sha256_a": entrada["A"]["sha256"], "sha256_b": entrada["B"]["sha256"], **base,
                     }
+                    if reps_calibradas and tiempos:
+                        gpu = [int(g) for _, g in tiempos if g]
+                        comun["reps_agregadas"] = len(tiempos)
+                        tiempos = [(round(statistics.fmean(tiempos_ns(tiempos))),
+                                    round(statistics.fmean(gpu)) if gpu else "")]
                     filas = [{**comun, "repeticion": i, "t_ns": t, "gpu_ns": g}
                              for i, (t, g) in enumerate(tiempos, start=1)] or \
                             [{**comun, "repeticion": "", "t_ns": "NA", "gpu_ns": ""}]

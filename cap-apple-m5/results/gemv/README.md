@@ -1,0 +1,1 @@
+GEMV y=A*x (FP32, N=128/512/2048/4096). FLOPs=2N^2, bytes=4N^2+8N.

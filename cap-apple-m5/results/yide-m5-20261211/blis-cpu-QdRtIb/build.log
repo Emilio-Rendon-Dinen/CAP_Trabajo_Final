@@ -1,0 +1,919 @@
++ git init -q /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/src
++ git -C /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/src fetch -q --depth=1 https://github.com/flame/blis.git 190611518155446aea76e7306c98c999a1a5cfdd
++ git -C /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/src checkout -q --detach FETCH_HEAD
++ cd /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/src
++ git rev-parse HEAD
+190611518155446aea76e7306c98c999a1a5cfdd
+++ xcrun --find clang
++ CC=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
++ ./configure --prefix=/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado --disable-shared --enable-static --enable-debug=opt --enable-cblas --enable-threading=pthreads firestorm
+configure: detected Darwin kernel version 27.0.0.
+configure: python interpreter search list is: python python3 python2.
+configure: found 'python3'.
+configure: using 'python3' as python interpreter.
+configure: found python version 3.14.7 (maj: 3, min: 14, rev: 7).
+configure: python 3.14.7 appears to be supported.
+configure: user specified a C compiler via CC (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang).
+configure: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang exists and appears to work.
+configure: using '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang' as C compiler.
+configure: found clang version 21.0.0 (maj: 21, min: 0, rev: 0).
+configure: checking for blacklisted configurations due to /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang 21.0.0.
+configure: warning: clang 21.0.0 does not support 'knl'; adding to blacklist.
+configure: checking /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang 21.0.0 against known consequential version ranges.
+configure: found assembler ('as') version 21.0.0 (maj: 21, min: 0, rev: 0).
+configure: checking for blacklisted configurations due to as 21.0.0.
+configure: warning: assembler ('as' 21.0.0) does not support 'bulldozer'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'sandybridge'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'haswell'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'piledriver'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'steamroller'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'excavator'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'skx'; adding to blacklist.
+configure: warning: The operating system does not support building 'armsve'; adding to blacklist.
+configure: configuration blacklist:
+configure:   knl bulldozer sandybridge haswell piledriver steamroller excavator skx armsve
+configure: C++ compiler search list is: g++ clang++ c++.
+configure: found 'g++'.
+configure: using 'g++' as C++ compiler.
+configure: Fortran compiler search list is: gfortran ifort ifx nvfortran.
+configure: *** Could not find a Fortran compiler from the search list.
+configure: *** Note that a Fortran compiler will not be available.
+configure: library archiver search list is: ar.
+configure: found 'ar'.
+configure: using 'ar' as library archiver.
+configure: archive indexer search list is: ranlib.
+configure: found 'ranlib'.
+configure: using 'ranlib' as archive indexer.
+configure: reading configuration registry...done.
+configure: determining default version string.
+configure: found '.git' directory; assuming git clone.
+configure: executing: git describe --tags --exact-match.
+configure: using string from unmodified version file.
+configure: truncating to 3.0.
+configure: starting configuration of BLIS 3.0.
+configure: configuring with official version string.
+configure: found shared library .so version '4.0.0'.
+configure:   .so major version: 4
+configure:   .so minor.build version: 0.0
+configure: manual configuration requested; configuring with 'firestorm'.
+configure: checking configuration against contents of 'config_registry'.
+configure: configuration 'firestorm' is registered.
+configure: 'firestorm' is defined as having the following sub-configurations:
+configure:    firestorm
+configure: which collectively require the following kernels:
+configure:    armv8a
+configure: checking sub-configurations:
+configure:   'firestorm' is registered...and exists.
+configure: checking sub-configurations' requisite kernels:
+configure:   'armv8a' kernels...exist.
+configure: detected --prefix='/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado'.
+configure: no install exec_prefix option given; defaulting to PREFIX.
+configure: no install libdir option given; defaulting to EXECPREFIX/lib.
+configure: no install includedir option given; defaulting to PREFIX/include.
+configure: no install sharedir option given; defaulting to PREFIX/share.
+configure: final installation directories:
+configure:   prefix:      /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado
+configure:   exec_prefix: /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado
+configure:   libdir:      /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/lib
+configure:   includedir:  /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/include
+configure:   sharedir:    /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share
+configure: NOTE: the variables above can be overridden when running make.
+configure: detected preset CFLAGS; prepending:
+configure:   -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk
+configure: detected preset CXXFLAGS; prepending:
+configure:   -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk
+configure: detected preset LDFLAGS; prepending:
+configure:   -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk
+configure: disabling verbose make output. (enable with 'make V=1'.)
+configure: disabling ARG_MAX hack.
+configure: enabling debug symbols with optimizations.
+configure: AddressSanitizer support disabled.
+configure: building BLIS as a static library (shared library disabled).
+configure: LAPACK compatibility is disabled.
+configure: ScaLAPACK compatibility is disabled.
+configure: no symbols will be omitted.
+configure: enabling operating system support.
+configure: enabling thread-local storage (TLS) support.
+configure: enabling support for threading via pthreads.
+configure: enabling support for single-threading.
+configure: threading will default to pthreads.
+configure: requesting slab work partitioning in jr and/or ir loops.
+configure: internal memory pools for packing blocks are enabled.
+configure: internal memory pools for small blocks are enabled.
+configure: memory tracing output is disabled.
+configure: double-accumulated single-precision norms (snrm2, scnrm2) are enabled.
+configure: libmemkind not found; disabling.
+configure: compiler appears to support #pragma omp simd.
+configure: the BLAS compatibility layer is enabled.
+configure: the CBLAS compatibility layer is enabled.
+configure: sup (skinny/unpacked) matrix handling is enabled.
+configure: trsm diagonal element pre-inversion is enabled.
+configure: the BLIS API integer size is automatically determined.
+configure: the BLAS/CBLAS API integer size is 32-bit.
+configure: AMD-specific framework files will not be considered.
+configure: configuring with no addons.
+configure: configuring for conventional gemm implementation.
+configure: unable to determine Fortran compiler vendor!
+configure: configuring complex return type as "gnu".
+configure: creating ./config.mk from ./build/config.mk.in
+configure: creating ./bli_config.h from ./build/bli_config.h.in
+configure: creating ./bli_addon.h from ./build/bli_addon.h.in
+configure: creating ./obj/firestorm
+configure: creating ./obj/firestorm/config/firestorm
+configure: creating ./obj/firestorm/kernels/armv8a
+configure: creating ./obj/firestorm/ref_kernels/firestorm
+configure: creating ./obj/firestorm/frame
+configure: creating ./obj/firestorm/blastest
+configure: creating ./obj/firestorm/testsuite
+configure: creating ./lib/firestorm
+configure: creating ./include/firestorm
+configure: mirroring ./config/firestorm to ./obj/firestorm/config/firestorm
+configure: mirroring ./kernels/armv8a to ./obj/firestorm/kernels/armv8a
+configure: mirroring ./ref_kernels to ./obj/firestorm/ref_kernels
+configure: mirroring ./ref_kernels to ./obj/firestorm/ref_kernels/firestorm
+configure: mirroring ./frame to ./obj/firestorm/frame
+configure: creating makefile fragments in ./obj/firestorm/config/firestorm
+configure: creating makefile fragments in ./obj/firestorm/kernels/armv8a
+configure: creating makefile fragments in ./obj/firestorm/ref_kernels
+configure: creating makefile fragments in ./obj/firestorm/frame
+configure: configured to build within top-level directory of source distribution.
++ make -j4
+Generating monolithic blis.h.............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+Generated include/firestorm/blis.h
+Generating monolithic cblas.h........
+Generated include/firestorm/cblas.h
+Compiling obj/firestorm/config/firestorm/bli_cntx_init_firestorm.o ('firestorm' CFLAGS for config code)
+Compiling obj/firestorm/kernels/armv8a/1m/bli_packm_armv8a_int_d6x8.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/1m/bli_packm_armv8a_int_s8x12.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/bli_gemm_armv8a_asm_d6x8.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/bli_gemm_armv8a_asm_d8x6r.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/bli_gemmsup_rd_armv8a_asm_d6x8m.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/bli_gemmsup_rd_armv8a_asm_d6x8n.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/bli_gemmsup_rv_armv8a_asm_d4x8n.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/bli_gemmsup_rv_armv8a_asm_d5x8n.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/bli_gemmsup_rv_armv8a_asm_d6x5m.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/bli_gemmsup_rv_armv8a_asm_d6x6m.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/bli_gemmsup_rv_armv8a_asm_d6x7m.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/bli_gemmsup_rv_armv8a_asm_d6x8m.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/bli_gemmsup_rv_armv8a_asm_d6x8n.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/bli_gemmsup_rv_armv8a_asm_d8x4m.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_asm_d3x4.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_asm_d6x3.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_int_d2x8.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_int_d3x4.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/d6x4/bli_gemmsup_rv_armv8a_int_d3x8mn.o ('firestorm' CFLAGS for kernels)
+Compiling obj/firestorm/kernels/armv8a/3/sup/d6x4/bli_gemmsup_rv_armv8a_int_d6x4mn.o ('firestorm' CFLAGS for kernels)
+kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_int_d2x8.c:121:19: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+  121 |                   vb_0 = vld1q_f64( b_loc + cs_b * 0 );
+      |                   ^
+kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_int_d2x8.c:119:5: note: previous statement is here
+  119 |     if ( m0 > 1 ) va_1 = vld1q_f64( a_loc + rs_a * 1 );
+      |     ^
+kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_int_d2x8.c:181:19: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+  181 |                   vb_0 = vld1q_lane_f64( b_loc + cs_b * 0, vb_0, 0 );
+      |                   ^
+kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_int_d2x8.c:179:5: note: previous statement is here
+  179 |     if ( m0 > 1 ) va_1 = vld1q_lane_f64( a_loc + rs_a * 1, va_1, 0 );
+      |     ^
+kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_int_d3x4.c:130:19: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+  130 |                   vb_0 = vld1q_f64( b_loc + cs_b * 0 );
+      |                   ^
+kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_int_d3x4.c:128:5: note: previous statement is here
+  128 |     if ( m0 > 2 ) va_2 = vld1q_f64( a_loc + rs_a * 2 );
+      |     ^
+kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_int_d3x4.c:180:19: warning: misleading indentation; statement is not part of the previous 'if' [-Wmisleading-indentation]
+  180 |                   vb_0 = vld1q_lane_f64( b_loc + cs_b * 0, vb_0, 0 );
+      |                   ^
+kernels/armv8a/3/sup/d3x4/bli_gemmsup_rd_armv8a_int_d3x4.c:178:5: note: previous statement is here
+  178 |     if ( m0 > 2 ) va_2 = vld1q_lane_f64( a_loc + rs_a * 2, va_2, 0 );
+      |     ^
+2 warnings generated.
+Compiling obj/firestorm/ref_kernels/firestorm/bli_cntx_firestorm_ref.o ('firestorm' CFLAGS for ref. kernel init)
+2 warnings generated.
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_addv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_amaxv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_axpbyv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_axpyv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_copyv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_dotv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_dotxv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_invertv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_invscalv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_scal2v_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_scalv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_setv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_subv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_swapv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1/bli_xpbyv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1f/bli_axpy2v_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+ref_kernels/1/bli_swapv_ref.c:73:1: warning: variable 'ti' is uninitialized when used here [-Wuninitialized]
+   73 | INSERT_GENTFUNC_BASIC( swapv, BLIS_CNAME_INFIX, BLIS_REF_SUFFIX )
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./frame/include//bli_gentfunc_macro_defs.h:150:38: note: expanded from macro 'INSERT_GENTFUNC_BASIC'
+  150 | #define INSERT_GENTFUNC_BASIC( ... ) \
+      |                                      ^
+  151 | \
+      | ~
+  152 | GENTFUNC( float,    s, __VA_ARGS__ ) \
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ref_kernels/1/bli_swapv_ref.c:65:4: note: expanded from macro '\
+\
+GENTFUNC'
+   65 |                         bli_tswaps( ch,ch, *x, *y ); \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+./frame/include/level0//bli_tswaps.h:81:9: note: expanded from macro 'bli_tswaps'
+   81 |         bli_tswapims \
+      |         ^~~~~~~~~~~~~~
+   82 |         ( \
+      |         ~~~
+   83 |           PASTEMAC(chx,dom),  \
+      |           ~~~~~~~~~~~~~~~~~~~~~
+   84 |           PASTEMAC(chx,prec), \
+      |           ~~~~~~~~~~~~~~~~~~~~~
+   85 |           PASTEMAC(chx,real)(x), \
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~
+   86 |           PASTEMAC(chx,imag)(x), \
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~
+   87 |           PASTEMAC(chy,dom),  \
+      |           ~~~~~~~~~~~~~~~~~~~~~
+   88 |           PASTEMAC(chy,prec), \
+      |           ~~~~~~~~~~~~~~~~~~~~~
+   89 |           PASTEMAC(chy,real)(y), \
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~
+   90 |           PASTEMAC(chy,imag)(y) \
+      |           ~~~~~~~~~~~~~~~~~~~~~~~
+   91 |         )
+      |         ~
+./frame/include/level0//bli_tswaps.h:69:26: note: expanded from macro 'bli_tswapims'
+   69 |           PASTEMAC(py,px,tcast)(ti), \
+      |                                 ^~
+ref_kernels/1/bli_swapv_ref.c:73:1: note: variable 'ti' is declared here
+./frame/include//bli_gentfunc_macro_defs.h:150:38: note: expanded from macro 'INSERT_GENTFUNC_BASIC'
+  150 | #define INSERT_GENTFUNC_BASIC( ... ) \
+      |                                      ^
+ref_kernels/1/bli_swapv_ref.c:65:4: note: expanded from macro '\
+\
+GENTFUNC'
+   65 |                         bli_tswaps( ch,ch, *x, *y ); \
+      |                         ^
+./frame/include/level0//bli_tswaps.h:81:9: note: expanded from macro 'bli_tswaps'
+   81 |         bli_tswapims \
+      |         ^
+note: (skipping 12 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+./frame/include//bli_macro_defs.h:51:48: note: expanded from macro 'PASTEMAC1_'
+   51 | #define PASTEMAC1_(ch,op)                      bli_ ## ch  ## op
+      |                                                ^
+<scratch space>:175:1: note: expanded from here
+  175 | bli_sctype
+      | ^
+./frame/include//bli_misc_macro_defs.h:135:21: note: expanded from macro 'bli_sctype'
+  135 | #define bli_sctype  float
+      |                     ^
+ref_kernels/1/bli_swapv_ref.c:73:1: warning: variable 'ti' is uninitialized when used here [-Wuninitialized]
+   73 | INSERT_GENTFUNC_BASIC( swapv, BLIS_CNAME_INFIX, BLIS_REF_SUFFIX )
+      | ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./frame/include//bli_gentfunc_macro_defs.h:152:38: note: expanded from macro 'INSERT_GENTFUNC_BASIC'
+  152 | GENTFUNC( float,    s, __VA_ARGS__ ) \
+      |                                      ^
+  153 | GENTFUNC( double,   d, __VA_ARGS__ ) \
+      | ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ref_kernels/1/bli_swapv_ref.c:65:4: note: expanded from macro '\
+GENTFUNC'
+   65 |                         bli_tswaps( ch,ch, *x, *y ); \
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+./frame/include/level0//bli_tswaps.h:81:9: note: expanded from macro 'bli_tswaps'
+   81 |         bli_tswapims \
+      |         ^~~~~~~~~~~~~~
+   82 |         ( \
+      |         ~~~
+   83 |           PASTEMAC(chx,dom),  \
+      |           ~~~~~~~~~~~~~~~~~~~~~
+   84 |           PASTEMAC(chx,prec), \
+      |           ~~~~~~~~~~~~~~~~~~~~~
+   85 |           PASTEMAC(chx,real)(x), \
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~
+   86 |           PASTEMAC(chx,imag)(x), \
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~
+   87 |           PASTEMAC(chy,dom),  \
+      |           ~~~~~~~~~~~~~~~~~~~~~
+   88 |           PASTEMAC(chy,prec), \
+      |           ~~~~~~~~~~~~~~~~~~~~~
+   89 |           PASTEMAC(chy,real)(y), \
+      |           ~~~~~~~~~~~~~~~~~~~~~~~~
+   90 |           PASTEMAC(chy,imag)(y) \
+      |           ~~~~~~~~~~~~~~~~~~~~~~~
+   91 |         )
+      |         ~
+./frame/include/level0//bli_tswaps.h:69:26: note: expanded from macro 'bli_tswapims'
+   69 |           PASTEMAC(py,px,tcast)(ti), \
+      |                                 ^~
+ref_kernels/1/bli_swapv_ref.c:73:1: note: variable 'ti' is declared here
+./frame/include//bli_gentfunc_macro_defs.h:152:38: note: expanded from macro 'INSERT_GENTFUNC_BASIC'
+  152 | GENTFUNC( float,    s, __VA_ARGS__ ) \
+      |                                      ^
+ref_kernels/1/bli_swapv_ref.c:65:4: note: expanded from macro '\
+GENTFUNC'
+   65 |                         bli_tswaps( ch,ch, *x, *y ); \
+      |                         ^
+./frame/include/level0//bli_tswaps.h:81:9: note: expanded from macro 'bli_tswaps'
+   81 |         bli_tswapims \
+      |         ^
+note: (skipping 12 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+./frame/include//bli_macro_defs.h:51:48: note: expanded from macro 'PASTEMAC1_'
+   51 | #define PASTEMAC1_(ch,op)                      bli_ ## ch  ## op
+      |                                                ^
+<scratch space>:327:1: note: expanded from here
+  327 | bli_dctype
+      | ^
+./frame/include//bli_misc_macro_defs.h:136:21: note: expanded from macro 'bli_dctype'
+  136 | #define bli_dctype  double
+      |                     ^
+2 warnings generated.
+Compiling obj/firestorm/ref_kernels/firestorm/1f/bli_axpyf_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1f/bli_dotaxpyv_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1f/bli_dotxaxpyf_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1f/bli_dotxf_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1m/bli_packm_cxc_diag_1er_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1m/bli_packm_cxc_diag_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1m/bli_packm_cxc_diag_ro_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1m/bli_packm_cxk_1er_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1m/bli_packm_cxk_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1m/bli_packm_cxk_ro_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/1m/bli_unpackm_cxk_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/3/bli_gemm_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/3/bli_gemmsup_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/3/bli_gemmtrsm_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/3/bli_trsm_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/ind/bli_gemm_ccr_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/ind/bli_gemm_crr_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/ind/bli_gemm_rcc_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/ind/bli_gemm1m_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/ref_kernels/firestorm/ind/bli_gemmtrsm1m_firestorm_ref.o ('firestorm' CFLAGS for ref. kernels)
+Compiling obj/firestorm/frame/0/bli_l0_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/0/bli_l0_fpa.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/0/bli_l0_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/0/bli_l0_tapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/0/copysc/bli_copysc.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1/bli_l1v_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1/bli_l1v_fpa.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1/bli_l1v_oapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1/bli_l1v_oapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1/bli_l1v_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1/bli_l1v_tapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1/bli_l1v_tapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1/bli_l1v_tapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1d/bli_l1d_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1d/bli_l1d_fpa.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1d/bli_l1d_oapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1d/bli_l1d_oapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1d/bli_l1d_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1d/bli_l1d_tapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1d/bli_l1d_tapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1d/bli_l1d_tapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1f/bli_l1f_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1f/bli_l1f_fpa.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1f/bli_l1f_oapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1f/bli_l1f_oapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1f/bli_l1f_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1f/bli_l1f_tapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1f/bli_l1f_tapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1f/bli_l1f_tapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/bli_l1m_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/bli_l1m_fpa.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/bli_l1m_oapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/bli_l1m_oapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/bli_l1m_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/bli_l1m_tapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/bli_l1m_tapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/bli_l1m_tapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/bli_l1m_unb_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/packm/bli_packm_alloc.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/packm/bli_packm_blk_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/packm/bli_packm_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/packm/bli_packm_cntl.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/packm/bli_packm_init.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/packm/bli_packm_int.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/packm/bli_packm_scalar.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/packm/bli_packm_struc_cxk.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/unpackm/bli_unpackm_blk_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/unpackm/bli_unpackm_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/unpackm/bli_unpackm_cntl.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/1m/unpackm/bli_unpackm_int.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/bli_l2_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/bli_l2_fpa.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/bli_l2_oapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/bli_l2_oapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/bli_l2_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/bli_l2_tapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/bli_l2_tapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/bli_l2_tapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/gemv/bli_gemv_unb_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/gemv/bli_gemv_unb_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/gemv/bli_gemv_unf_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/gemv/bli_gemv_unf_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/gemv/bli_gemv_var_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/ger/bli_ger_unb_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/ger/bli_ger_unb_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/ger/bli_ger_var_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/hemv/bli_hemv_unb_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/hemv/bli_hemv_unb_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/hemv/bli_hemv_unb_var3.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/hemv/bli_hemv_unb_var4.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/hemv/bli_hemv_unf_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/hemv/bli_hemv_unf_var1a.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/hemv/bli_hemv_unf_var3.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/hemv/bli_hemv_unf_var3a.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/hemv/bli_hemv_var_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/her/bli_her_unb_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/her/bli_her_unb_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/her/bli_her_var_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/her2/bli_her2_unb_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/her2/bli_her2_unb_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/her2/bli_her2_unb_var3.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/her2/bli_her2_unb_var4.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/her2/bli_her2_unf_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/her2/bli_her2_unf_var4.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/her2/bli_her2_var_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/trmv/bli_trmv_unb_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/trmv/bli_trmv_unb_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/trmv/bli_trmv_unf_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/trmv/bli_trmv_unf_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/trmv/bli_trmv_var_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/trsv/bli_trsv_unb_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/trsv/bli_trsv_unb_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/trsv/bli_trsv_unf_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/trsv/bli_trsv_unf_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/2/trsv/bli_trsv_var_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_decor.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_ind.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_oapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_packab.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_prune.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_sup_decor.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_sup_int.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_sup_packm_var.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_sup_packm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_sup_ref.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_sup_var12.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_sup_var1n2m.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_sup.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_tapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_tapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_thrinfo.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_ukr_fpa.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_ukr_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_util.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/bli_l3_ukr_tapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/gemm/bli_gemm_blk_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/gemm/bli_gemm_blk_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/gemm/bli_gemm_blk_var3.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/gemm/bli_gemm_cntl.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/gemm/bli_gemm_ker_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/gemmt/bli_gemmt_l_ker_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/gemmt/bli_gemmt_l_ker_var2b.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/gemmt/bli_gemmt_u_ker_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/gemmt/bli_gemmt_u_ker_var2b.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trmm/bli_trmm_ll_ker_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trmm/bli_trmm_ll_ker_var2b.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trmm/bli_trmm_lu_ker_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trmm/bli_trmm_lu_ker_var2b.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trmm/bli_trmm_rl_ker_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trmm/bli_trmm_rl_ker_var2b.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trmm/bli_trmm_ru_ker_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trmm/bli_trmm_ru_ker_var2b.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trsm/bli_trsm_blk_var1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trsm/bli_trsm_blk_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trsm/bli_trsm_blk_var3.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trsm/bli_trsm_cntl.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trsm/bli_trsm_ll_ker_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trsm/bli_trsm_lu_ker_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trsm/bli_trsm_rl_ker_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/3/trsm/bli_trsm_ru_ker_var2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_apool.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_arch.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_array.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_blksz.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_clock.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_cntl.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_cntx.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_const.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_cpuid.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_env.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_error.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_func.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_getopt.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_gks.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_ind.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_info.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_init.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_machval.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_malloc.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_mbool.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_memsys.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_obj_scalar.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_obj.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_pack.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_param_map.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_part_cntl.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_part.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_pba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_pool.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_prune.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_query.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_rntm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_sba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_setgetijm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_setgetijv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_setri.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_stack.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_string.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/bli_winsys.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/cast/bli_castm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/cast/bli_castnzm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/cast/bli_castv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/check/bli_obj_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/check/bli_part_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/noopt/bli_dlamch.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/noopt/bli_lsame.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/noopt/bli_slamch.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/proj/bli_projm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/base/proj/bli_projv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_amax.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_asum.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_axpy.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_copy.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_dot.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_gemm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_gemv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_ger.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_hemm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_hemv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_her.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_her2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_her2k.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_herk.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_nrm2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_scal.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_swap.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_symm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_symv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_syr.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_syr2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_syr2k.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_syrk.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_trmm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_trmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_trsm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/bla_trsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/blis/thread/b77_thread.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/f77_sub/f77_amax_sub.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/f77_sub/f77_asum_sub.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/f77_sub/f77_dot_sub.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/f77_sub/f77_nrm2_sub.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_caxpy.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ccopy.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cdotc_sub.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cdotu_sub.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cgbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cgemm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cgemv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cgerc.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cgeru.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_chbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_chemm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_chemv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cher.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cher2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cher2k.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cherk.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_chpmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_chpr.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_chpr2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_crotg.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cscal.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_csrot.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_csscal.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_cswap.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_csymm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_csyr2k.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_csyrk.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ctbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ctbsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ctpmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ctpsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ctrmm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ctrmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ctrsm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ctrsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dasum.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_daxpy.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dcopy.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ddot.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dgbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dgemm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dgemv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dger.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dnrm2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_drot.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_drotg.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_drotm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_drotmg.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dsbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dscal.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dsdot.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dspmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dspr.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dspr2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dswap.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dsymm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dsymv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dsyr.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dsyr2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dsyr2k.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dsyrk.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dtbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dtbsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dtpmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dtpsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dtrmm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dtrmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dtrsm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dtrsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dzasum.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_dznrm2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_globals.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_icamax.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_idamax.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_isamax.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_izamax.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sasum.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_saxpy.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_scasum.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_scnrm2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_scopy.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sdot.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sdsdot.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sgbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sgemm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sgemv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sger.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_snrm2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_srot.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_srotg.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_srotm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_srotmg.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ssbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sscal.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sspmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sspr.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sspr2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_sswap.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ssymm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ssymv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ssyr.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ssyr2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ssyr2k.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ssyrk.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_stbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_stbsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_stpmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_stpsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_strmm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_strmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_strsm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_strsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_xerbla.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zaxpy.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zcopy.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zdotc_sub.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zdotu_sub.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zdrot.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zdscal.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zgbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zgemm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zgemv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zgerc.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zgeru.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zhbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zhemm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zhemv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zher.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zher2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zher2k.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zherk.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zhpmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zhpr.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zhpr2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zrotg.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zscal.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zswap.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zsymm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zsyr2k.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_zsyrk.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ztbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ztbsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ztpmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ztpsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ztrmm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ztrmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ztrsm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/cblas_ztrsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_caxpby.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_cgemm_batch.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_cgemm3m.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_cgemmt.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_daxpby.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_dgemm_batch.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_dgemmt.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_saxpby.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_sgemm_batch.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_sgemmt.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_zaxpby.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_zgemm_batch.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_zgemm3m.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/cblas/src/extra/cblas_zgemmt.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/extra/bla_axpby.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/extra/bla_gemm_batch.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/extra/bla_gemm3m.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/extra/bla_gemmt.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_cabs1.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_gbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_hbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_hpmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_hpr.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_hpr2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_lsame.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_rot.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_rotg.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_rotm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_rotmg.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_sbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_spmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_spr.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_spr2.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_tbmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_tbsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_tpmv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_tpsv.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_xerbla_array.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/bla_xerbla.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_c_abs.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_c_div.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_d_abs.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_d_cnjg.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_d_imag.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_d_sign.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_f__cabs.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_r_abs.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_r_cnjg.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_r_imag.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_r_sign.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_z_abs.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/compat/f2c/util/bla_z_div.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_pthread.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thrcomm_openmp.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thrcomm_pthreads.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thrcomm_single.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thrcomm.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thread_openmp.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thread_pthreads.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thread_range_slab_rr.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thread_range_tlb.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thread_range.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thread_single.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thread.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/thread/bli_thrinfo.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/util/bli_util_check.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/util/bli_util_fpa.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/util/bli_util_oapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/util/bli_util_oapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/util/bli_util_oapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/util/bli_util_tapi_ba.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/util/bli_util_tapi_ex.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/util/bli_util_tapi.o ('firestorm' CFLAGS for framework code)
+Compiling obj/firestorm/frame/util/bli_util_unb_var1.o ('firestorm' CFLAGS for framework code)
+Archiving lib/firestorm/libblis.a
++ make install
+Installing libblis.a into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/lib/
+Installing blis.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/include/blis//
+Installing cblas.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/include/blis//
+Installing blis.h helper header into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/include/
+Installing cblas.h helper header into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/include/
+Installing config.mk common.mk gen-make-frag.sh fragment.mk ignore_list special_list suffix_list flatten-headers.py mirror-tree.sh config_registry avx.s avx512dq.s avx512f.s fma3.s fma4.s into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/
+Installing bli_plugin_init_ref.c bli_plugin_init_zen3.c bli_plugin_register.c my_kernel_1_ref.c my_kernel_2_ref.c my_kernel_1_zen3.c bli_plugin.h.in config.mk.in Makefile into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/plugin/
+Installing ./configure into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/configure-plugin
+Installing config/x86_64/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/x86_64
+Installing config/x86_64/bli_kernel_defs_x86_64.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/x86_64
+install: config/x86_64/bli_kernel_defs_x86_64.h: No such file or directory
+Installing config/intel64/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/intel64
+Installing config/intel64/bli_kernel_defs_intel64.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/intel64
+install: config/intel64/bli_kernel_defs_intel64.h: No such file or directory
+Installing config/amd64_legacy/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/amd64_legacy
+Installing config/amd64_legacy/bli_kernel_defs_amd64_legacy.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/amd64_legacy
+install: config/amd64_legacy/bli_kernel_defs_amd64_legacy.h: No such file or directory
+Installing config/amd64/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/amd64
+Installing config/amd64/bli_kernel_defs_amd64.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/amd64
+install: config/amd64/bli_kernel_defs_amd64.h: No such file or directory
+Installing config/arm64/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/arm64
+Installing config/arm64/bli_kernel_defs_arm64.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/arm64
+install: config/arm64/bli_kernel_defs_arm64.h: No such file or directory
+Installing config/arm32/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/arm32
+Installing config/arm32/bli_kernel_defs_arm32.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/arm32
+install: config/arm32/bli_kernel_defs_arm32.h: No such file or directory
+Installing config/power/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/power
+Installing config/power/bli_kernel_defs_power.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/power
+install: config/power/bli_kernel_defs_power.h: No such file or directory
+Installing config/zarch/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/zarch
+Installing config/zarch/bli_kernel_defs_zarch.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/zarch
+install: config/zarch/bli_kernel_defs_zarch.h: No such file or directory
+Installing config/skx/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/skx
+Installing config/skx/bli_kernel_defs_skx.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/skx
+Installing config/knl/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/knl
+Installing config/knl/bli_kernel_defs_knl.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/knl
+Installing config/haswell/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/haswell
+Installing config/haswell/bli_kernel_defs_haswell.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/haswell
+Installing config/sandybridge/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/sandybridge
+Installing config/sandybridge/bli_kernel_defs_sandybridge.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/sandybridge
+Installing config/penryn/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/penryn
+Installing config/penryn/bli_kernel_defs_penryn.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/penryn
+Installing config/zen4/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/zen4
+Installing config/zen4/bli_kernel_defs_zen4.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/zen4
+Installing config/zen3/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/zen3
+Installing config/zen3/bli_kernel_defs_zen3.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/zen3
+Installing config/zen2/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/zen2
+Installing config/zen2/bli_kernel_defs_zen2.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/zen2
+Installing config/zen/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/zen
+Installing config/zen/bli_kernel_defs_zen.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/zen
+Installing config/excavator/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/excavator
+Installing config/excavator/bli_kernel_defs_excavator.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/excavator
+Installing config/steamroller/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/steamroller
+Installing config/steamroller/bli_kernel_defs_steamroller.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/steamroller
+Installing config/piledriver/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/piledriver
+Installing config/piledriver/bli_kernel_defs_piledriver.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/piledriver
+Installing config/bulldozer/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/bulldozer
+Installing config/bulldozer/bli_kernel_defs_bulldozer.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/bulldozer
+Installing config/armsve/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/armsve
+Installing config/armsve/bli_kernel_defs_armsve.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/armsve
+Installing config/a64fx/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/a64fx
+Installing config/a64fx/bli_kernel_defs_a64fx.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/a64fx
+Installing config/altramax/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/altramax
+Installing config/altramax/bli_kernel_defs_altramax.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/altramax
+Installing config/altra/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/altra
+Installing config/altra/bli_kernel_defs_altra.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/altra
+Installing config/firestorm/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/firestorm
+Installing config/firestorm/bli_kernel_defs_firestorm.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/firestorm
+Installing config/thunderx2/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/thunderx2
+Installing config/thunderx2/bli_kernel_defs_thunderx2.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/thunderx2
+Installing config/cortexa57/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/cortexa57
+Installing config/cortexa57/bli_kernel_defs_cortexa57.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/cortexa57
+Installing config/cortexa53/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/cortexa53
+Installing config/cortexa53/bli_kernel_defs_cortexa53.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/cortexa53
+Installing config/cortexa15/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/cortexa15
+Installing config/cortexa15/bli_kernel_defs_cortexa15.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/cortexa15
+Installing config/cortexa9/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/cortexa9
+Installing config/cortexa9/bli_kernel_defs_cortexa9.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/cortexa9
+Installing config/power10/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/power10
+Installing config/power10/bli_kernel_defs_power10.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/power10
+Installing config/power9/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/power9
+Installing config/power9/bli_kernel_defs_power9.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/power9
+Installing config/z15/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/z15
+Installing config/z15/bli_kernel_defs_z15.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/z15
+Installing config/bgq/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/bgq
+Installing config/bgq/bli_kernel_defs_bgq.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/bgq
+Installing config/rv32i/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/rv32i
+Installing config/rv32i/bli_kernel_defs_rv32i.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/rv32i
+Installing config/rv64i/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/rv64i
+Installing config/rv64i/bli_kernel_defs_rv64i.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/rv64i
+Installing config/rv32iv/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/rv32iv
+Installing config/rv32iv/bli_kernel_defs_rv32iv.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/rv32iv
+Installing config/rv64iv/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/rv64iv
+Installing config/rv64iv/bli_kernel_defs_rv64iv.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/rv64iv
+Installing config/sifive_rvv/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/sifive_rvv
+Installing config/sifive_rvv/bli_kernel_defs_sifive_rvv.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/sifive_rvv
+Installing config/sifive_x280/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/sifive_x280
+Installing config/sifive_x280/bli_kernel_defs_sifive_x280.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/sifive_x280
+Installing config/generic/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/generic
+Installing config/generic/bli_kernel_defs_generic.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/blis/config/generic
+Installing blis.pc into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/share/pkgconfig/
+++ find /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/include -name blis.h -print
+++ head -1
++ cab=/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/include/blis.h
+++ find /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado -name libblis.a -print
+++ head -1
++ lib=/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/lib/libblis.a
++ test -n /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/include/blis.h
++ test -n /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/lib/libblis.a
+++ dirname /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/include/blis.h
++ xcrun clang++ -O3 -g -std=c++17 -I/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/include -I/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/include /Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/src/cpu/blis_bench.cpp /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/lib/libblis.a -lpthread -o /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench
++ file /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench
+/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench: Mach-O 64-bit executable arm64
++ otool -L /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench
+/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.32.0)
++ shasum -a 256 /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/lib/libblis.a /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench
+bd4a499c6d7d0b760d1aa00a420bab951f4e6ed19e852ce6e388b478486be354  /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/instalado/lib/libblis.a
+637a792ae4738606b0293b6af57f8993eea7a21fde65f1416f52a9c51d773aa5  /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench

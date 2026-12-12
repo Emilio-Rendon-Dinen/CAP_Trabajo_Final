@@ -1,0 +1,1 @@
+{"pid": 73849, "politica": "CPU_ONLY", "entrada": "ANE/par_ane_1/n128/fp16/lote1", "repeticiones": 2000, "inicio": "2026-12-11T17:05:44.369", "fin": "2026-12-11T17:05:45.448", "duracion_ns": 1078737292, "modelo_sha256": "55582b7ee0948b3eb70f77c31cc0310da938d411a589e58a5b34d12df55face1", "aviso": "intervalo para localizar la traza; no es una medida de rendimiento"}

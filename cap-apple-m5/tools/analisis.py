@@ -32,6 +32,8 @@ from html import escape
 from itertools import combinations
 from pathlib import Path
 
+MIN_BLOQUES = 3   # con menos, no hay dispersión que justifique un ganador
+MIN_TAMANOS = 4   # un cruce estable necesita dos tamaños a cada lado
 VALIDOS = ("PASS", "PASS_ACUM_FP16")
 # Paleta categórica de referencia (orden fijo; el color sigue a la ruta, no a su posición).
 COLORES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
@@ -49,7 +51,7 @@ def leer_csv(rutas):
 def escribir_csv(ruta, filas, columnas=None):
     columnas = columnas or list(dict.fromkeys(k for f in filas for k in f))
     with open(ruta, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=columnas, restval="NA")
+        w = csv.DictWriter(f, fieldnames=columnas, restval="NA", lineterminator="\n")
         w.writeheader()
         w.writerows(filas)
 
@@ -105,7 +107,16 @@ def cobertura(filas):
     return salida
 
 
-def resumen(bloques, flops_por_grupo, energia):
+def gpu_por_grupo(filas):
+    """Mediana por ejecución de gpu_ns (intervalo del command buffer), si la ruta lo da."""
+    runs = {}
+    for f in filas:
+        if f["validacion"] in VALIDOS and f["gpu_ns"] not in ("", "NA"):
+            runs.setdefault(grupo(f), {}).setdefault(f["run_id"], []).append(int(f["gpu_ns"]))
+    return {g: statistics.median(statistics.median(v) for v in r.values()) for g, r in runs.items()}
+
+
+def resumen(bloques, flops_por_grupo, energia, gpu):
     filas = []
     for g in sorted(bloques):
         valores = list(bloques[g].values())
@@ -114,7 +125,8 @@ def resumen(bloques, flops_por_grupo, energia):
         flops = flops_por_grupo[g]
         fila = {"ruta": g[0], "dtype": g[1], "lote": g[2], "b_fija": g[3], "n": g[4], "bloques": len(valores),
                 "t_mediana_ns": med, "t_q1_ns": q1, "t_q3_ns": q3, "GFLOPs_mediana": flops / med,
-                "GFLOPs_q1": flops / q3, "GFLOPs_q3": flops / q1}
+                "GFLOPs_q1": flops / q3, "GFLOPs_q3": flops / q1,
+                "gpu_mediana_ns": gpu.get(g, "NA"), "fraccion_en_gpu": gpu[g] / med if g in gpu else "NA"}
         if energia is not None:
             e = [x for x in energia.get(g, []) if "motivo_ND" not in x or x["motivo_ND"] in ("", "NA")]
             fila["energia_bloques"] = len(e)
@@ -142,7 +154,9 @@ def comparar(bloques, ref, cand, margen, repeticiones):
             continue
         cocientes = [b_ref[b] / b_cand[b] for b in comunes]
         bajo, alto = bootstrap_mediana(cocientes, repeticiones, f"{ref}:{cand}:{n}")
-        if bajo > 1 + margen:
+        if len(comunes) < MIN_BLOQUES:
+            gana = "indeterminado"
+        elif bajo > 1 + margen:
             gana = cand[0]
         elif alto < 1 / (1 + margen):
             gana = ref[0]
@@ -174,6 +188,9 @@ def dictamen_cruce(filas, ref, cand):
         texto = f"sin cruce observado: {g} gana de forma sostenida y no cambia"
         if g == cand and filas and estables[0][1][0] == filas[0]["n"]:
             texto += " (censura inferior: la candidata ya gana en el primer tamaño)"
+    if len(filas) < MIN_TAMANOS:
+        texto = (f"solo {len(filas)} tamaños medidos (hacen falta al menos {MIN_TAMANOS}): "
+                 "no se puede establecer ni descartar un cruce")
     return {"referencia": ref, "candidata": cand, "dtype": filas[0]["dtype"] if filas else "",
             "tamanos": " ".join(str(f["n"]) for f in filas),
             "ganador_por_tamano": " ".join(f"{f['n']}:{f['gana']}" for f in filas), "dictamen": texto}
@@ -185,7 +202,8 @@ def figura(paneles, titulo, eje_y, archivo, colores, log_y=True, linea_1=False, 
     """paneles: [(título, {serie: [(x, y, y_bajo, y_alto, tooltip)]})]; eje x en log2."""
     ancho_p, alto_p, izq, der, arriba, abajo = 420, 280, 70, 120, 76, 54
     W = len(paneles) * (ancho_p + izq + der)
-    H = arriba + alto_p + abajo + 18 * math.ceil(len(colores) / 4) + 16
+    por_fila = max(1, (W - 16) // 200)  # entradas de leyenda que caben en el ancho
+    H = arriba + alto_p + abajo + 18 * math.ceil(len(colores) / por_fila) + 16
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
          f'font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">',
          f'<rect width="{W}" height="{H}" fill="{FONDO}"/>',
@@ -256,13 +274,13 @@ def figura(paneles, titulo, eje_y, archivo, colores, log_y=True, linea_1=False, 
     if len(leyenda) >= 2:
         ly = arriba + alto_p + abajo + 4
         for i, (nombre, color) in enumerate(leyenda):
-            lx = 16 + (i % 4) * 230
-            yy = ly + 18 * (i // 4)
+            lx = 16 + (i % por_fila) * 200
+            yy = ly + 18 * (i // por_fila)
             s.append(f'<line x1="{lx}" x2="{lx + 18}" y1="{yy - 4}" y2="{yy - 4}" stroke="{color}" stroke-width="2"/>'
                      f'<circle cx="{lx + 9}" cy="{yy - 4}" r="4" fill="{color}"/>'
                      f'<text x="{lx + 24}" y="{yy}" fill="{TEXTO}">{escape(nombre)}</text>')
     s.append("</svg>")
-    Path(archivo).write_text("\n".join(s) + "\n", encoding="utf-8")
+    Path(archivo).write_text("\n".join(s) + "\n", encoding="utf-8", newline="\n")
 
 
 def paneles_por_dtype(filas, campo, bajo, alto, formato):
@@ -285,14 +303,15 @@ def main():
     p.add_argument("--energia", type=Path, nargs="*")
     p.add_argument("--comparar", nargs=2, action="append", metavar=("REFERENCIA", "CANDIDATA"),
                    help="pareja de rutas; por defecto, todas las parejas con el mismo dtype, lote y B")
+    p.add_argument("--dtype", choices=("fp16", "fp32", "fp64"), help="analizar solo esa precisión")
     p.add_argument("--margen", type=float, default=0.05, help="ventaja mínima para declarar ganador (0.05 = 5 %%)")
     p.add_argument("--bootstrap", type=int, default=2000)
     p.add_argument("--salida", type=Path, required=True)
     args = p.parse_args()
 
-    filas = leer_csv(args.mediciones)
+    filas = [f for f in leer_csv(args.mediciones) if args.dtype in (None, f["dtype_a"])]
     if not filas:
-        sys.exit("Los CSV no tienen filas")
+        sys.exit("Los CSV no tienen filas (con ese --dtype)")
     tipos = {f.get("es_fixture", "0") for f in filas}
     if len(tipos) > 1:
         sys.exit("Se mezclan datos fixture y datos reales: analizarlos por separado")
@@ -317,7 +336,7 @@ def main():
     bloques = por_bloque(filas)
     flops = {grupo(f): float(f["flops"]) * int(f.get("n_ops") or 1) for f in filas}
     tabla_cobertura = cobertura(filas)
-    tabla_resumen = resumen(bloques, flops, energia)
+    tabla_resumen = resumen(bloques, flops, energia, gpu_por_grupo(filas))
     escribir_csv(args.salida / "cobertura.csv", tabla_cobertura)
     escribir_csv(args.salida / "resumen.csv", tabla_resumen)
 
@@ -363,7 +382,8 @@ def main():
         figura(sorted(paneles.items())[:4], "Cociente de tiempos (>1: la candidata es más rápida)",
                "T_ref / T_cand (log)", args.salida / "cocientes.svg", colores, linea_1=True,
                nota=nota.replace("barra = Q1–Q3", "barra = IC 95 % bootstrap por bloques"))
-    if energia is not None and any(f.get("J_por_op_mediana") not in (None, "NA") for f in visibles):
+    hay_energia = energia is not None and any(f.get("J_por_op_mediana") not in (None, "NA") for f in visibles)
+    if hay_energia:
         figura(paneles_por_dtype(visibles, "J_por_op_mediana", None, None,
                                  lambda f: f"{f['J_por_op_mediana']:.4g} J/producto"),
                f"Energía por producto · dominio {next(iter(dominios))}", "julios por producto (log)",
@@ -371,8 +391,8 @@ def main():
 
     validas = sum(t["validas"] for t in tabla_cobertura)
     total = sum(t["ejecuciones"] for t in tabla_cobertura)
-    lineas = [f"# Análisis {'(DATOS FIXTURE)' if es_fixture else ''}", "",
-              f"Entradas: {', '.join(str(m) for m in args.mediciones)}",
+    lineas = ["# Análisis" + (" (DATOS FIXTURE)" if es_fixture else ""), "",
+              f"Entradas: {', '.join(m.as_posix() for m in args.mediciones)}",
               f"Ejecuciones válidas: {validas} de {total}. Margen de ventaja: {args.margen:.0%}. "
               f"Bootstrap: {args.bootstrap} remuestreos por bloques, semilla fija.", "",
               "| Fichero | Contenido |", "|---|---|",
@@ -380,10 +400,26 @@ def main():
               "| resumen.csv | mediana y Q1–Q3 por bloques, GFLOP/s" + (", energía" if energia else "") + " |",
               "| cocientes.csv | T_ref/T_cand por tamaño con IC 95 % y ganador |",
               "| cruces.csv | dictamen de cruce por pareja |",
-              "| latencia.svg, gflops.svg, cocientes.svg" + (", energia.svg" if energia else "") + " | figuras |",
+              "| latencia.svg, gflops.svg, cocientes.svg" + (", energia.svg" if hay_energia else "") + " | figuras |",
               "", "## Cruces", ""] + [f"- **{c['referencia']} vs {c['candidata']}** ({c['dtype']}): {c['dictamen']}"
                                      for c in cruces]
-    (args.salida / "LEEME.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
+    lineas += ["", "## Evidencia de cada ruta", "", "| Ruta | N | Hardware observado | Evidencia |", "|---|---|---|---|"]
+    evidencia = {}
+    for t in tabla_cobertura:
+        evidencia.setdefault((t["ruta"], t["dtype"], t["backend_observado"], t["nivel_evidencia"]), []).append(str(t["n"]))
+    lineas += [f"| {r} ({d}) | {', '.join(ns)} | {obs} | {niv} |" for (r, d, obs, niv), ns in evidencia.items()]
+    lineas += ["", "## Energía", ""]
+    if energia is None:
+        lineas.append("Sin tabla de energía: N/D en todas las rutas.")
+    else:
+        todas = [x for e in energia.values() for x in e]
+        motivos = sorted({x["motivo_ND"] for x in todas if x.get("motivo_ND") not in (None, "", "NA")})
+        n_nd = sum(x.get("motivo_ND") not in (None, "", "NA") for x in todas)
+        lineas.append(f"Dominio {next(iter(dominios))}: {len(todas) - n_nd} de {len(todas)} ejecuciones con energía, {n_nd} N/D.")
+        lineas += [f"- N/D: {m}" for m in motivos[:5]]
+        if len(motivos) > 5:
+            lineas.append(f"- … y {len(motivos) - 5} motivos más en la tabla de energía")
+    (args.salida / "LEEME.md").write_text("\n".join(lineas) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(lineas[2:4]))
     for c in cruces:
         print(f"  {c['referencia']} vs {c['candidata']} ({c['dtype']}): {c['dictamen']}")

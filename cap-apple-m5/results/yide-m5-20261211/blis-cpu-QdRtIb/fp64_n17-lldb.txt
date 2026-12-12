@@ -1,0 +1,65 @@
+(lldb) target create "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench"
+Current executable set to '/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench' (arm64).
+(lldb) settings set -- target.run-args  "--impl" "blis_dgemm" "--n" "17" "--a" "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/entradas/E1/aleatorio/n17/fp64/lote1/A.bin" "--b" "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/entradas/E1/aleatorio/n17/fp64/lote1/B.bin" "--out" "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/C_diag.bin" "--warmups" "0" "--reps" "1"
+(lldb) breakpoint set -r '^bli_dgemm(sup)?_.*armv8a_asm.*'
+Breakpoint 1: 40 locations.
+(lldb) run
+blis_threads_env=1
+kernel_contract=BLIS_CPU_CONVENTIONAL_NO_ACCELERATE
+warning: blis_bench was compiled with optimization - stepping may behave oddly; variables may not be available.
+Process 94555 launched: '/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench' (arm64)
+Process 94555 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.4
+       frame #0: 0x000000010000c35c blis_bench`bli_dgemmsup_rv_armv8a_asm_6x8m(conja=BLIS_NO_CONJUGATE, conjb=BLIS_NO_CONJUGATE, m0=17, n0=8, k0=17, alpha=0x000000016fdfd910, a=0x000000010075a650, rs_a0=17, cs_a0=1, b=0x0000007b8ec00000, rs_b0=17, cs_b0=1, beta=0x000000016fdfd870, c=0x0000000100759650, rs_c0=17, cs_c0=1, data=0x000000016fdfd3f8, cntx=0x000000010075a050) at bli_gemmsup_rv_armv8a_asm_d6x8m.c:146:11 [opt]
+   143 	       const cntx_t*    cntx
+   144 	     )
+   145 	{
+-> 146 	  if ( n0 != 8 )
+    	          ^
+   147 	  {
+   148 	    assert( n0 <= 13 );
+   149 	
+Target 0: (blis_bench) stopped.
+(lldb) thread backtrace
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.4
+   * frame #0: 0x000000010000c35c blis_bench`bli_dgemmsup_rv_armv8a_asm_6x8m(conja=BLIS_NO_CONJUGATE, conjb=BLIS_NO_CONJUGATE, m0=17, n0=8, k0=17, alpha=0x000000016fdfd910, a=0x000000010075a650, rs_a0=17, cs_a0=1, b=0x0000007b8ec00000, rs_b0=17, cs_b0=1, beta=0x000000016fdfd870, c=0x0000000100759650, rs_c0=17, cs_c0=1, data=0x000000016fdfd3f8, cntx=0x000000010075a050) at bli_gemmsup_rv_armv8a_asm_d6x8m.c:146:11 [opt]
+     frame #1: 0x00000001000ae324 blis_bench`bli_gemmsup_ref_var2m(trans=<unavailable>, alpha=<unavailable>, a=0x000000016fdfe180, b=<unavailable>, beta=0x000000016fdfd810, c=0x000000016fdfdfa0, stor_id=<unavailable>, cntx=<unavailable>, rntm=0x000000016fdfd6f0, thread=0x000000010075e0f0) at bli_l3_sup_var1n2m.c:814:7 [opt]
+     frame #2: 0x00000001000abe40 blis_bench`bli_gemmsup_int(alpha=0x000000016fdfd8b0, a=0x000000016fdfe180, b=<unavailable>, beta=0x000000016fdfd810, c=0x000000016fdfdfa0, cntx=0x000000010075a050, rntm=0x000000016fdfd6f0, thread=0x000000010075e0f0) at bli_l3_sup_int.c:0:4 [opt]
+     frame #3: 0x00000001000abad8 blis_bench`bli_l3_sup_thread_decorator_entry(gl_comm=0x0000007b8f00c600, tid=<unavailable>, data_void=<unavailable>) at bli_l3_sup_decor.c:76:2 [opt]
+     frame #4: 0x00000001000c5270 blis_bench`bli_posix_thread_entry(data_void=0x0000000100759350) at bli_thread_pthreads.c:60:2 [opt] [inlined]
+     frame #5: 0x00000001000c5264 blis_bench`bli_thread_launch_pthreads(n_threads=1, func=(blis_bench`bli_l3_sup_thread_decorator_entry at bli_l3_sup_decor.c:54), params=0x000000016fdfd6a0) at bli_thread_pthreads.c:102:4 [opt]
+     frame #6: 0x00000001000aba18 blis_bench`bli_l3_sup_thread_decorator(func=(blis_bench`bli_gemmsup_int at bli_l3_sup_int.c:48), family=BLIS_GEMM, alpha=0x000000016fdfd8b0, a=0x000000016fdfe180, b=0x000000016fdfe0e0, beta=0x000000016fdfd810, c=0x000000016fdfdfa0, cntx=0x000000010075a050, rntm=0x000000016fdfd950) at bli_l3_sup_decor.c:175:2 [opt]
+     frame #7: 0x00000001000acdbc blis_bench`bli_gemmsup_ref(alpha=0x000000016fdfd8b0, a=0x000000016fdfe180, b=0x000000016fdfe0e0, beta=0x000000016fdfd810, c=0x000000016fdfdfa0, cntx=0x000000010075a050, rntm=0x000000016fdfd950) at bli_l3_sup_ref.c:85:2 [opt]
+     frame #8: 0x00000001000ae5e8 blis_bench`bli_gemmsup(alpha=0x000000016fdfe220, a=<unavailable>, b=0x000000016fdfe0e0, beta=0x000000016fdfe040, c=<unavailable>, cntx=0x000000010075a050, rntm=0x0000000000000000) at bli_l3_sup.c:125:2 [opt]
+     frame #9: 0x00000001000a937c blis_bench`bli_gemm_ex(alpha=0x000000016fdfe220, a=0x000000016fdfe180, b=0x000000016fdfe0e0, beta=0x000000016fdfe040, c=0x000000016fdfdfa0, cntx=0x0000000000000000, rntm=0x0000000000000000) at bli_l3_oapi_ex.c:76:7 [opt]
+     frame #10: 0x00000001000c3bbc blis_bench`dgemm_(transa="N", transb="NN", m=0x000000016fdfe388, n=0x000000016fdfe38c, k=0x000000016fdfe384, alpha=0x000000016fdfe378, a=0x0000007b8ec00000, lda=0x000000016fdfe3b8, b=0x000000010075a650, ldb=0x000000016fdfe374, beta=0x000000016fdfe368, c=0x0000000100759650, ldc=0x000000016fdfe3c8) at bla_gemm.c:264:1 [opt]
+     frame #11: 0x00000001000c4710 blis_bench`cblas_dgemm(Order=CblasRowMajor, TransA=CblasNoTrans, TransB=CblasNoTrans, M=17, N=17, K=17, alpha=1, A=0x000000010075a650, lda=17, B=0x0000007b8ec00000, ldb=17, beta=0, C=0x0000000100759650, ldc=17) at cblas_dgemm.c:104:7 [opt]
+     frame #12: 0x00000001000011e0 blis_bench`main::$_1::operator()(this=<unavailable>) const at blis_bench.cpp:112:13 [opt] [inlined]
+     frame #13: 0x00000001000011a4 blis_bench`main(argc=<unavailable>, argv=<unavailable>) at blis_bench.cpp:121:13 [opt]
+     frame #14: 0x000000019b7f7e80 dyld`start + 6688
+(lldb) disassemble --pc --count 24
+blis_bench`bli_dgemmsup_rv_armv8a_asm_6x8m:
+->  0x10000c35c <+72>:  cmp    x3, #0x8
+    0x10000c360 <+76>:  b.ne   0x10000c3c8               ; <+180> at bli_gemmsup_rv_armv8a_asm_d6x8m.c:148:5
+    0x10000c364 <+80>:  ldr    x8, [x28, #0x28]
+    0x10000c368 <+84>:  add    x9, x4, #0x3
+    0x10000c36c <+88>:  cmp    x4, #0x0
+    0x10000c370 <+92>:  csel   x9, x9, x4, lt
+    0x10000c374 <+96>:  asr    x10, x9, #2
+    0x10000c378 <+100>: stp    x10, x8, [x29, #-0xb8]
+    0x10000c37c <+104>: and    x9, x9, #0xfffffffffffffffc
+    0x10000c380 <+108>: sub    x9, x4, x9
+    0x10000c384 <+112>: stur   x9, [x29, #-0xc0]
+    0x10000c388 <+116>: mov    x9, #-0x5555555555555556  ; =-6148914691236517206 
+    0x10000c38c <+120>: eor    x9, x9, #0x8000000000000001
+    0x10000c390 <+124>: smulh  x9, x2, x9
+    0x10000c394 <+128>: add    x9, x9, x9, lsr #63
+    0x10000c398 <+132>: stp    x7, x9, [x29, #-0xd0]
+    0x10000c39c <+136>: stp    x13, x14, [x29, #-0xe0]
+    0x10000c3a0 <+140>: stp    x16, x24, [x29, #-0xf0]
+    0x10000c3a4 <+144>: cmp    x19, #0x1
+    0x10000c3a8 <+148>: b.ne   0x10000cfd8               ; <+3268> at bli_gemmsup_rv_armv8a_asm_d6x8m.c:237:3
+    0x10000c3ac <+152>: mov    w10, #0x6                 ; =6 
+    0x10000c3b0 <+156>: msub   x11, x9, x10, x2
+    0x10000c3b4 <+160>: add    x10, x2, #0x5
+    0x10000c3b8 <+164>: cmp    x10, #0xb

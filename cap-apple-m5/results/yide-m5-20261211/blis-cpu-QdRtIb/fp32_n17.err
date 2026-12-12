@@ -1,0 +1,2 @@
+blis_threads_env=1
+kernel_contract=BLIS_CPU_CONVENTIONAL_NO_ACCELERATE

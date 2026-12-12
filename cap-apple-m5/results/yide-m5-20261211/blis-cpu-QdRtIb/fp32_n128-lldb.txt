@@ -1,0 +1,73 @@
+(lldb) target create "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench"
+Current executable set to '/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench' (arm64).
+(lldb) settings set -- target.run-args  "--impl" "blis_sgemm" "--n" "128" "--a" "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/entradas/E1/aleatorio/n128/fp32/lote1/A.bin" "--b" "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/entradas/E1/aleatorio/n128/fp32/lote1/B.bin" "--out" "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/C_diag.bin" "--warmups" "0" "--reps" "1"
+(lldb) breakpoint set -r '^bli_sgemm(sup)?_.*armv8a_asm.*'
+Breakpoint 1: where = blis_bench`bli_sgemm_armv8a_asm_12x8r + 116 at bli_gemm_armv8a_asm_d8x6r.c:149:24, address = 0x00000001000046a0
+(lldb) run
+blis_threads_env=1
+kernel_contract=BLIS_CPU_CONVENTIONAL_NO_ACCELERATE
+warning: blis_bench was compiled with optimization - stepping may behave oddly; variables may not be available.
+Process 94533 launched: '/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-cpu-op2sKy/blis_bench' (arm64)
+Process 94533 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+       frame #0: 0x00000001000046a0 blis_bench`bli_sgemm_armv8a_asm_12x8r(m=12, n=8, k=128, alpha=0x000000016fdfcac8, a=0x000000783c809000, b=0x0000007830405000, beta=0x000000016fdfce00, c=0x00000074f1420000, rs_c0=128, cs_c0=1, data=0x000000016fdfca10, cntx=0x000000010072d650) at bli_gemm_armv8a_asm_d8x6r.c:149:24 [opt]
+   146 	       const cntx_t*    cntx
+   147 	     )
+   148 	{
+-> 149 	  const void* a_next = bli_auxinfo_next_a( data );
+    	                       ^
+   150 	  const void* b_next = bli_auxinfo_next_b( data );
+   151 	
+   152 	  // Typecast local copies of integers in case dim_t and inc_t are a
+Target 0: (blis_bench) stopped.
+(lldb) thread backtrace
+* thread #1, queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
+   * frame #0: 0x00000001000046a0 blis_bench`bli_sgemm_armv8a_asm_12x8r(m=12, n=8, k=128, alpha=0x000000016fdfcac8, a=0x000000783c809000, b=0x0000007830405000, beta=0x000000016fdfce00, c=0x00000074f1420000, rs_c0=128, cs_c0=1, data=0x000000016fdfca10, cntx=0x000000010072d650) at bli_gemm_armv8a_asm_d8x6r.c:149:24 [opt]
+     frame #1: 0x00000001000b105c blis_bench`bli_gemm_ker_var2(a=<unavailable>, b=<unavailable>, c=<unavailable>, cntx=0x000000010072d650, cntl=<unavailable>, thread_par=<unavailable>) at bli_gemm_ker_var2.c:258:4 [opt]
+     frame #2: 0x00000001000ab6a0 blis_bench`bli_l3_int(a=0x000000016fdfcc10, b=0x000000016fdfd080, c=0x000000016fdfcda0, cntx=0x000000010072d650, cntl=<unavailable>, thread=<unavailable>) at bli_l3_int.h:51:2 [opt] [inlined]
+     frame #3: 0x00000001000ab688 blis_bench`bli_l3_packa(a=<unavailable>, b=<unavailable>, c=<unavailable>, cntx=<unavailable>, cntl=<unavailable>, thread_par=<unavailable>) at bli_l3_packab.c:68:2 [opt]
+     frame #4: 0x00000001000af7ac blis_bench`bli_l3_int(a=0x000000016fdfce40, b=0x000000016fdfd080, c=0x000000016fdfcda0, cntx=0x000000010072d650, cntl=<unavailable>, thread=0x00000001007310f0) at bli_l3_int.h:51:2 [opt] [inlined]
+     frame #5: 0x00000001000af790 blis_bench`bli_gemm_blk_var1(a=<unavailable>, b=<unavailable>, c=<unavailable>, cntx=<unavailable>, cntl=<unavailable>, thread_par=<unavailable>) at bli_gemm_blk_var1.c:87:3 [opt]
+     frame #6: 0x00000001000ab834 blis_bench`bli_l3_int(a=0x000000016fdfd2a8, b=0x000000016fdfd080, c=0x000000016fdfd348, cntx=0x000000010072d650, cntl=<unavailable>, thread=<unavailable>) at bli_l3_int.h:51:2 [opt] [inlined]
+     frame #7: 0x00000001000ab81c blis_bench`bli_l3_packb(a=<unavailable>, b=<unavailable>, c=<unavailable>, cntx=<unavailable>, cntl=<unavailable>, thread_par=<unavailable>) at bli_l3_packab.c:118:2 [opt]
+     frame #8: 0x00000001000afbb0 blis_bench`bli_l3_int(a=0x000000016fdfd2a8, b=0x000000016fdfd208, c=0x000000016fdfd348, cntx=0x000000010072d650, cntl=<unavailable>, thread=0x0000000100730ef0) at bli_l3_int.h:51:2 [opt] [inlined]
+     frame #9: 0x00000001000afb94 blis_bench`bli_gemm_blk_var3(a=<unavailable>, b=<unavailable>, c=<unavailable>, cntx=<unavailable>, cntl=<unavailable>, thread_par=<unavailable>) at bli_gemm_blk_var3.c:80:3 [opt]
+     frame #10: 0x00000001000af960 blis_bench`bli_l3_int(a=0x000000016fdfde50, b=0x000000016fdfd640, c=0x000000016fdfd5a0, cntx=0x000000010072d650, cntl=<unavailable>, thread=0x0000000100730df0) at bli_l3_int.h:51:2 [opt] [inlined]
+     frame #11: 0x00000001000af944 blis_bench`bli_gemm_blk_var2(a=<unavailable>, b=<unavailable>, c=<unavailable>, cntx=<unavailable>, cntl=<unavailable>, thread_par=<unavailable>) at bli_gemm_blk_var2.c:87:3 [opt]
+     frame #12: 0x00000001000a8c54 blis_bench`bli_l3_int(a=0x000000016fdfde50, b=0x000000016fdfddb0, c=0x000000016fdfdd10, cntx=0x000000010072d650, cntl=0x000000016fdfda20, thread=0x0000000100730cf0) at bli_l3_int.h:51:2 [opt] [inlined]
+     frame #13: 0x00000001000a8c34 blis_bench`bli_l3_thread_decorator_entry(gl_comm=<unavailable>, tid=<unavailable>, data_void=<unavailable>) at bli_l3_decor.c:73:2 [opt]
+     frame #14: 0x00000001000c5270 blis_bench`bli_posix_thread_entry(data_void=0x000000010072d350) at bli_thread_pthreads.c:60:2 [opt] [inlined]
+     frame #15: 0x00000001000c5264 blis_bench`bli_thread_launch_pthreads(n_threads=1, func=(blis_bench`bli_l3_thread_decorator_entry at bli_l3_decor.c:55), params=0x000000016fdfd938) at bli_thread_pthreads.c:102:4 [opt]
+     frame #16: 0x00000001000a8b14 blis_bench`bli_l3_thread_decorator(a=0x000000016fdfde50, b=0x000000016fdfddb0, c=0x000000016fdfdd10, cntx=0x000000010072d650, cntl=0x000000016fdfda20, rntm=<unavailable>) at bli_l3_decor.c:179:2 [opt]
+     frame #17: 0x00000001000a9680 blis_bench`bli_gemm_ex(alpha=0x000000016fdfe230, a=0x000000016fdfe190, b=0x000000016fdfe0f0, beta=0x000000016fdfe050, c=0x000000016fdfdfb0, cntx=0x000000010072d650, rntm=0x0000000000000000) at bli_l3_oapi_ex.c:139:2 [opt]
+     frame #18: 0x00000001000c36b8 blis_bench`sgemm_(transa="N", transb="NN", m=0x000000016fdfe388, n=0x000000016fdfe38c, k=0x000000016fdfe384, alpha=0x000000016fdfe380, a=0x00000074f1410000, lda=0x000000016fdfe3b8, b=0x00000074f1400000, ldb=0x000000016fdfe37c, beta=0x000000016fdfe378, c=0x00000074f1420000, ldc=0x000000016fdfe3c8) at bla_gemm.c:264:1 [opt]
+     frame #19: 0x00000001000c4900 blis_bench`cblas_sgemm(Order=CblasRowMajor, TransA=CblasNoTrans, TransB=CblasNoTrans, M=128, N=128, K=128, alpha=1, A=0x00000074f1400000, lda=128, B=0x00000074f1410000, ldb=128, beta=0, C=0x00000074f1420000, ldc=128) at cblas_sgemm.c:108:7 [opt]
+     frame #20: 0x00000001000013d8 blis_bench`main::$_0::operator()(this=<unavailable>) const at blis_bench.cpp:91:13 [opt] [inlined]
+     frame #21: 0x000000010000139c blis_bench`main(argc=<unavailable>, argv=<unavailable>) at blis_bench.cpp:100:13 [opt]
+     frame #22: 0x000000019b7f7e80 dyld`start + 6688
+(lldb) disassemble --pc --count 24
+blis_bench`bli_sgemm_armv8a_asm_12x8r:
+->  0x1000046a0 <+116>: ldp    x9, x8, [x8, #0x8]
+    0x1000046a4 <+120>: stp    x9, x7, [sp, #0x28]
+    0x1000046a8 <+124>: str    x8, [sp, #0x20]
+    0x1000046ac <+128>: add    x8, x2, #0x3
+    0x1000046b0 <+132>: cmp    x2, #0x0
+    0x1000046b4 <+136>: csel   x8, x8, x2, lt
+    0x1000046b8 <+140>: asr    x9, x8, #2
+    0x1000046bc <+144>: and    x8, x8, #0xfffffffffffffffc
+    0x1000046c0 <+148>: sub    x8, x2, x8
+    0x1000046c4 <+152>: stp    x8, x9, [sp, #0x10]
+    0x1000046c8 <+156>: str    x14, [sp, #0x8]
+    0x1000046cc <+160>: str    wzr, [sp, #0x4]
+    0x1000046d0 <+164>: cmp    x1, #0x8
+    0x1000046d4 <+168>: b.ne   0x100004e0c               ; <+2016> at bli_gemm_armv8a_asm_d8x6r.c
+    0x1000046d8 <+172>: cmp    x12, #0xc
+    0x1000046dc <+176>: b.ne   0x100004e0c               ; <+2016> at bli_gemm_armv8a_asm_d8x6r.c
+    0x1000046e0 <+180>: cmp    x19, #0x1
+    0x1000046e4 <+184>: b.ne   0x100004e0c               ; <+2016> at bli_gemm_armv8a_asm_d8x6r.c
+    0x1000046e8 <+188>: mov    w10, #0x0                 ; =0 
+    0x1000046ec <+192>: add    x11, sp, #0x20
+    0x1000046f0 <+196>: add    x12, sp, #0x28
+    0x1000046f4 <+200>: add    x13, sp, #0x38
+    0x1000046f8 <+204>: add    x14, sp, #0x50
+    0x1000046fc <+208>: add    x15, sp, #0x10

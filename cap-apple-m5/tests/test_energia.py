@@ -9,7 +9,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "tools"))
-from energia import alinear, calcular, energia_julios, leer_powermetrics  # noqa: E402
+from energia import acotar, calcular, energia_julios, leer_powermetrics  # noqa: E402
 
 ZONA = timezone(timedelta(hours=1))
 T0 = 1_796_900_000  # segundo entero, como las cabeceras de powermetrics
@@ -61,10 +61,10 @@ for unidad, valor in (("mW", 2000), ("W", 2)):
 reposo = [(1.0, potencias(500))] * 10
 trabajo = [(1.0, potencias(1500, 400, 100))] * 30
 muestras = leer_powermetrics(log_sintetico(reposo + trabajo))
-u = alinear(muestras)
+acotar(muestras)
 medidas = fila("r1", T0 + 10, T0 + 40, t_ns=500_000_000)
-en_reposo = [s for s in muestras if s["fin"] <= T0 + 10 - u]
-f = calcular(medidas, muestras, u, "CPU+GPU+ANE", 0.0, 5, 0.5, en_reposo)[0]
+en_reposo = [s for s in muestras if s["fin"] <= T0 + 10]
+f = calcular(medidas, muestras, "CPU+GPU+ANE", 0.0, 5, 0.5, en_reposo)[0]
 comprobar("potencia media = 2 W", abs(f["P_media_W"] - 2.0) < 1e-12, f"{f['P_media_W']} W")
 comprobar("julios por producto = 2 W × 0,5 s = 1 J", abs(f["J_por_op"] - 1.0) < 1e-12, f"{f['J_por_op']} J")
 comprobar("GFLOP/s = 2e9 / 0,5 s = 4 y GFLOP/s/W = 2", abs(f["GFLOPs"] - 4) < 1e-9 and abs(f["GFLOPs_por_W"] - 2) < 1e-9)
@@ -72,34 +72,34 @@ comprobar("incremental sobre reposo = 1,5 W → 0,75 J", abs(f["J_por_op_increme
 comprobar("las muestras de reposo no se cuelan en la ventana", f["n_muestras"] >= 15 and
           all(abs(s["potencias"]["Combined"] - 0.5) < 1e-12 for s in en_reposo), f"{f['n_muestras']} muestras")
 comprobar("el dominio CPU solo es 1,5 W (no se suma al agregado)",
-          abs(calcular(medidas, muestras, u, "CPU", 0.0, 5, 0.5, [])[0]["P_media_W"] - 1.5) < 1e-12)
+          abs(calcular(medidas, muestras, "CPU", 0.0, 5, 0.5, [])[0]["P_media_W"] - 1.5) < 1e-12)
 
 # 3. Rechazos.
 sin_ane = leer_powermetrics(log_sintetico([(1.0, {"CPU": 2000, "Combined": 2000})] * 40))
-u2 = alinear(sin_ane)
-f = calcular(medidas, sin_ane, u2, "ANE", 0.0, 5, 0.5, [])[0]
+acotar(sin_ane)
+f = calcular(medidas, sin_ane, "ANE", 0.0, 5, 0.5, [])[0]
 comprobar("dominio ausente → N/D", "dominio" in f.get("motivo_ND", ""), f.get("motivo_ND"))
-f = calcular(fila("r2", T0 + 12, T0 + 15, 1000), muestras, u, "CPU+GPU+ANE", 0.0, 5, 0.5, [])[0]
+f = calcular(fila("r2", T0 + 12, T0 + 15, 1000), muestras, "CPU+GPU+ANE", 0.0, 5, 0.5, [])[0]
 comprobar("bloque demasiado corto → N/D sin cobertura", "sin cobertura" in f.get("motivo_ND", ""), f.get("motivo_ND"))
-f = calcular(fila("r3", T0 + 10, T0 + 40, 1000, validacion="FALLO"), muestras, u, "CPU+GPU+ANE", 0.0, 5, 0.5, [])[0]
+f = calcular(fila("r3", T0 + 10, T0 + 40, 1000, validacion="FALLO"), muestras, "CPU+GPU+ANE", 0.0, 5, 0.5, [])[0]
 comprobar("validación FALLO → N/D", "validación" in f.get("motivo_ND", ""))
-con_hueco = leer_powermetrics(log_sintetico(reposo))
-for s, extra in zip(con_hueco[5:], range(5)):
-    s["cabecera_s"] += 5  # cinco segundos de muestras perdidas en medio
-try:
-    alinear(con_hueco)
-    comprobar("muestras perdidas → error de alineamiento", False)
-except ValueError as e:
-    comprobar("muestras perdidas → error de alineamiento", True, str(e))
+con_hueco = muestras[:12] + muestras[30:]  # se pierden 18 de las 30 muestras de la carga
+f = calcular(medidas, con_hueco, "CPU+GPU+ANE", 0.0, 5, 0.5, [])[0]
+comprobar("muestras perdidas → N/D sin cobertura", "sin cobertura" in f.get("motivo_ND", ""), f.get("motivo_ND"))
+# La cabecera puede marcar el inicio o el fin: en ambos casos solo entran muestras de la carga.
+for s in muestras:
+    s["cabecera_s"] -= 1
+acotar(muestras)
+f = calcular(medidas, muestras, "CPU+GPU+ANE", 0.0, 5, 0.5, [])[0]
+comprobar("cabecera al inicio de la muestra → misma potencia", abs(f["P_media_W"] - 2.0) < 1e-12, f"{f['n_muestras']} muestras")
 dup = leer_powermetrics(log_sintetico([(1.0, potencias(1000, 200))], duplicar_gpu=300))
 comprobar("GPU duplicada con valores distintos → aviso", dup[0]["avisos"], dup[0]["avisos"][:1])
 
 # 4. Log real del piloto de Emilio.
 real = leer_powermetrics((RAIZ / "env" / "powermetrics_piloto.txt").read_text(encoding="utf-8"))
-u_real = alinear(real)
 comprobar("log real: 5 muestras, 126/48/49/86/69 mW combinados",
           [round(s["potencias"]["Combined"] * 1000) for s in real] == [126, 48, 49, 86, 69],
-          f"alineamiento ±{u_real:.3f} s")
+          f"{len(real)} muestras")
 
 print(f"{sum(resultados)}/{len(resultados)} pruebas correctas")
 sys.exit(0 if all(resultados) else 1)

@@ -1,0 +1,122 @@
+configure: detected Linux kernel version 7.0.0-30-generic.
+configure: python interpreter search list is: python python3 python2.
+configure: found 'python3'.
+configure: using 'python3' as python interpreter.
+configure: found python version 3.14.4 (maj: 3, min: 14, rev: 4).
+configure: python 3.14.4 appears to be supported.
+configure: C compiler search list is: gcc clang cc.
+configure: found 'gcc'.
+configure: using 'gcc' as C compiler.
+configure: found gcc version 15.2.0 (maj: 15, min: 2, rev: 0).
+configure: checking for blacklisted configurations due to gcc 15.2.0.
+configure: warning: gcc 15.2.0 does not support 'knl'; adding to blacklist.
+configure: checking gcc 15.2.0 against known consequential version ranges.
+configure: found assembler ('as') version 2.46 (maj: 2, min: 46, rev: ).
+configure: checking for blacklisted configurations due to as 2.46.
+configure: configuration blacklist:
+configure:   knl
+configure: C++ compiler search list is: g++ clang++ c++.
+configure: found 'g++'.
+configure: using 'g++' as C++ compiler.
+configure: Fortran compiler search list is: gfortran ifort ifx nvfortran.
+configure: found 'gfortran'.
+configure: using 'gfortran' as Fortran compiler.
+configure: library archiver search list is: ar.
+configure: found 'ar'.
+configure: using 'ar' as library archiver.
+configure: archive indexer search list is: ranlib.
+configure: found 'ranlib'.
+configure: using 'ranlib' as archive indexer.
+configure: reading configuration registry...done.
+configure: determining default version string.
+configure: found '.git' directory; assuming git clone.
+configure: executing: git describe --tags --exact-match.
+configure: using string from unmodified version file.
+configure: truncating to 3.0.
+configure: starting configuration of BLIS 3.0.
+configure: configuring with official version string.
+configure: found shared library .so version '4.0.0'.
+configure:   .so major version: 4
+configure:   .so minor.build version: 0.0
+configure: automatic configuration requested.
+configure: hardware detection driver returned 'haswell'.
+configure: checking configuration against contents of 'config_registry'.
+configure: configuration 'haswell' is registered.
+configure: 'haswell' is defined as having the following sub-configurations:
+configure:    haswell
+configure: which collectively require the following kernels:
+configure:    haswell zen
+configure: checking sub-configurations:
+configure:   'haswell' is registered...and exists.
+configure: checking sub-configurations' requisite kernels:
+configure:   'haswell' kernels...exist.
+configure:   'zen' kernels...exist.
+configure: no install prefix option given; defaulting to '/usr/local'.
+configure: no install exec_prefix option given; defaulting to PREFIX.
+configure: no install libdir option given; defaulting to EXECPREFIX/lib.
+configure: no install includedir option given; defaulting to PREFIX/include.
+configure: no install sharedir option given; defaulting to PREFIX/share.
+configure: final installation directories:
+configure:   prefix:      /usr/local
+configure:   exec_prefix: /usr/local
+configure:   libdir:      /usr/local/lib
+configure:   includedir:  /usr/local/include
+configure:   sharedir:    /usr/local/share
+configure: NOTE: the variables above can be overridden when running make.
+configure: no preset CFLAGS detected.
+configure: no preset CXXFLAGS detected.
+configure: no preset LDFLAGS detected.
+configure: disabling verbose make output. (enable with 'make V=1'.)
+configure: disabling ARG_MAX hack.
+configure: debug symbols disabled.
+configure: AddressSanitizer support disabled.
+configure: building BLIS as both static and shared libraries.
+configure: exporting only public symbols within shared library.
+configure: LAPACK compatibility is disabled.
+configure: ScaLAPACK compatibility is disabled.
+configure: no symbols will be omitted.
+configure: enabling operating system support.
+configure: enabling thread-local storage (TLS) support.
+configure: enabling support for single-threading.
+configure: requesting slab work partitioning in jr and/or ir loops.
+configure: internal memory pools for packing blocks are enabled.
+configure: internal memory pools for small blocks are enabled.
+configure: memory tracing output is disabled.
+configure: double-accumulated single-precision norms (snrm2, scnrm2) are enabled.
+configure: libmemkind not found; disabling.
+configure: compiler appears to support #pragma omp simd.
+configure: the BLAS compatibility layer is enabled.
+configure: the CBLAS compatibility layer is enabled.
+configure: sup (skinny/unpacked) matrix handling is enabled.
+configure: trsm diagonal element pre-inversion is enabled.
+configure: the BLIS API integer size is automatically determined.
+configure: the BLAS/CBLAS API integer size is 32-bit.
+configure: AMD-specific framework files will not be considered.
+configure: configuring with no addons.
+configure: configuring for conventional gemm implementation.
+configure: configuring complex return type as "gnu".
+configure: creating ./config.mk from ./build/config.mk.in
+configure: creating ./bli_config.h from ./build/bli_config.h.in
+configure: creating ./bli_addon.h from ./build/bli_addon.h.in
+configure: creating ./obj/haswell
+configure: creating ./obj/haswell/config/haswell
+configure: creating ./obj/haswell/kernels/haswell
+configure: creating ./obj/haswell/kernels/zen
+configure: creating ./obj/haswell/ref_kernels/haswell
+configure: creating ./obj/haswell/frame
+configure: creating ./obj/haswell/blastest
+configure: creating ./obj/haswell/testsuite
+configure: creating ./lib/haswell
+configure: creating ./include/haswell
+configure: mirroring ./config/haswell to ./obj/haswell/config/haswell
+configure: mirroring ./kernels/haswell to ./obj/haswell/kernels/haswell
+configure: mirroring ./kernels/zen to ./obj/haswell/kernels/zen
+configure: mirroring ./ref_kernels to ./obj/haswell/ref_kernels
+configure: mirroring ./ref_kernels to ./obj/haswell/ref_kernels/haswell
+configure: mirroring ./frame to ./obj/haswell/frame
+configure: creating makefile fragments in ./obj/haswell/config/haswell
+configure: creating makefile fragments in ./obj/haswell/kernels/haswell
+configure: creating makefile fragments in ./obj/haswell/kernels/zen
+configure: creating makefile fragments in ./obj/haswell/ref_kernels
+configure: creating makefile fragments in ./obj/haswell/frame
+configure: configured to build within top-level directory of source distribution.

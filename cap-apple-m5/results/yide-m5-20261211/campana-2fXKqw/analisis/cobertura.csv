@@ -1,0 +1,15 @@
+ruta,dtype,lote,b_fija,n,ejecuciones,validas,pass_acum_fp16,fallos,motivos_fallo,backend_solicitado,backend_observado,nivel_evidencia,enlace_traza,estado
+accelerate_sgemm,fp32,1,0,128,3,3,0,0,,Accelerate,"Accelerate, interno desconocido",llamada_publica,,medido
+accelerate_sgemm,fp32,1,0,256,3,3,0,0,,Accelerate,"Accelerate, interno desconocido",llamada_publica,,medido
+cpu_ikj_1h,fp32,1,0,128,3,3,0,0,,CPU-C++,CPU,codigo_propio,,medido
+cpu_ikj_1h,fp32,1,0,256,3,3,0,0,,CPU-C++,CPU,codigo_propio,,medido
+cpu_omp_10h,fp32,1,0,128,3,3,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_10h,fp32,1,0,256,3,3,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_1h,fp32,1,0,128,3,3,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_1h,fp32,1,0,256,3,3,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_2h,fp32,1,0,128,3,3,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_2h,fp32,1,0,256,3,3,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_4h,fp32,1,0,128,3,3,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_4h,fp32,1,0,256,3,3,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+metal_sgemm,fp32,1,0,128,3,3,0,0,,Metal/MPS,GPU confirmada en A4 para N=256,traza previa A4 N=256; no se perfila esta tanda,,medido
+metal_sgemm,fp32,1,0,256,3,3,0,0,,Metal/MPS,GPU confirmada en A4 para N=256,traza previa A4 N=256; no se perfila esta tanda,,medido

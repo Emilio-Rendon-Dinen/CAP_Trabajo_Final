@@ -1,0 +1,50 @@
+[
+  {
+    "n": 2,
+    "impl": "ijk",
+    "passed": true,
+    "a_sha256": "ad73b9acd6e4a74b2f5bb5386658ce3bb146cd040a1867646ab3b973fb6632b1",
+    "b_sha256": "54bfe97475cf28afafa96643959c1db93e29b5436addb31ef8612549ce20da9c",
+    "diagnostic": "threads_requested=1\nomp_threads=1"
+  },
+  {
+    "n": 2,
+    "impl": "ikj",
+    "passed": true,
+    "a_sha256": "ad73b9acd6e4a74b2f5bb5386658ce3bb146cd040a1867646ab3b973fb6632b1",
+    "b_sha256": "54bfe97475cf28afafa96643959c1db93e29b5436addb31ef8612549ce20da9c",
+    "diagnostic": "threads_requested=1\nomp_threads=1"
+  },
+  {
+    "n": 2,
+    "impl": "omp",
+    "passed": true,
+    "a_sha256": "ad73b9acd6e4a74b2f5bb5386658ce3bb146cd040a1867646ab3b973fb6632b1",
+    "b_sha256": "54bfe97475cf28afafa96643959c1db93e29b5436addb31ef8612549ce20da9c",
+    "diagnostic": "threads_requested=2\nomp_threads=2"
+  },
+  {
+    "n": 17,
+    "impl": "ijk",
+    "passed": true,
+    "a_sha256": "4590a5b1087a8343ce8923ed3e135f9362e5cb4346c7ef26da790e1c1f26c9fe",
+    "b_sha256": "e572d99c42f2ad50d1e9faa071e2983d19114b6a63a3dd118ad79825b19afc96",
+    "diagnostic": "threads_requested=1\nomp_threads=1"
+  },
+  {
+    "n": 17,
+    "impl": "ikj",
+    "passed": true,
+    "a_sha256": "4590a5b1087a8343ce8923ed3e135f9362e5cb4346c7ef26da790e1c1f26c9fe",
+    "b_sha256": "e572d99c42f2ad50d1e9faa071e2983d19114b6a63a3dd118ad79825b19afc96",
+    "diagnostic": "threads_requested=1\nomp_threads=1"
+  },
+  {
+    "n": 17,
+    "impl": "omp",
+    "passed": true,
+    "a_sha256": "4590a5b1087a8343ce8923ed3e135f9362e5cb4346c7ef26da790e1c1f26c9fe",
+    "b_sha256": "e572d99c42f2ad50d1e9faa071e2983d19114b6a63a3dd118ad79825b19afc96",
+    "diagnostic": "threads_requested=2\nomp_threads=2"
+  }
+]

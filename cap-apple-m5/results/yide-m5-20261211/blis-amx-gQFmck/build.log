@@ -1,0 +1,1106 @@
++ git init -q /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src
++ git -C /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src fetch -q --depth=1 https://github.com/xrq-phys/blis_apple.git ac36b825a0c8c599761ff21af768d82a85698ede
++ git -C /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src checkout -q --detach FETCH_HEAD
++ cd /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src
++ git rev-parse HEAD
+ac36b825a0c8c599761ff21af768d82a85698ede
+++ xcrun --find clang
++ CC=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
++ ./configure --prefix=/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado --disable-shared --enable-static --enable-debug=opt --enable-cblas --enable-threading=pthreads aaplmx
+configure: detected Darwin kernel version 27.0.0.
+configure: python interpeter search list is: python python3 python2.
+configure: using 'python3' python interpreter.
+configure: found python version 3.14.7 (maj: 3, min: 14, rev: 7).
+configure: python 3.14.7 appears to be supported.
+configure: C compiler search list is: gcc clang cc.
+configure: using '/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang' C compiler.
+configure: C++ compiler search list is: g++ clang++ c++.
+configure: using 'g++' C++ compiler (for sandbox only).
+configure: found clang version 21.0.0 (maj: 21, min: 0, rev: 0).
+configure: checking for blacklisted configurations due to /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang 21.0.0.
+configure: checking /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang 21.0.0 against known consequential version ranges.
+configure: found assembler ('as') version 21.0.0 (maj: 21, min: 0, rev: 0).
+configure: checking for blacklisted configurations due to as 21.0.0.
+configure: warning: assembler ('as' 21.0.0) does not support 'bulldozer'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'sandybridge'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'haswell'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'piledriver'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'steamroller'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'excavator'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'skx'; adding to blacklist.
+configure: warning: assembler ('as' 21.0.0) does not support 'knl'; adding to blacklist.
+configure: configuration blacklist:
+configure:   bulldozer sandybridge haswell piledriver steamroller excavator skx knl
+configure: reading configuration registry...done.
+configure: determining default version string.
+configure: found '.git' directory; assuming git clone.
+configure: executing: git describe --tags.
+configure: git returned an error: 'fatal: No names found, cannot describe anything.'.
+configure: using string from unmodified version file.
+configure: starting configuration of BLIS 0.8.1.
+configure: configuring with official version string.
+configure: found shared library .so version '4.0.0'.
+configure:   .so major version: 4
+configure:   .so minor.build version: 0.0
+configure: manual configuration requested; configuring with 'aaplmx'.
+configure: checking configuration against contents of 'config_registry'.
+configure: configuration 'aaplmx' is registered.
+configure: 'aaplmx' is defined as having the following sub-configurations:
+configure:    aaplmx
+configure: which collectively require the following kernels:
+configure:    armv8a aaplmx
+configure: checking sub-configurations:
+configure:   'aaplmx' is registered...and exists.
+configure: checking sub-configurations' requisite kernels:
+configure:   'armv8a' kernels...exist.
+configure:   'aaplmx' kernels...exist.
+configure: detected --prefix='/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado'.
+configure: no install exec_prefix option given; defaulting to PREFIX.
+configure: no install libdir option given; defaulting to EXECPREFIX/lib.
+configure: no install includedir option given; defaulting to PREFIX/include.
+configure: no install sharedir option given; defaulting to PREFIX/share.
+configure: final installation directories:
+configure:   prefix:      /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado
+configure:   exec_prefix: ${prefix}
+configure:   libdir:      ${exec_prefix}/lib
+configure:   includedir:  ${prefix}/include
+configure:   sharedir:    ${prefix}/share
+configure: NOTE: the variables above can be overridden when running make.
+configure: detected preset CFLAGS; prepending:
+configure:   -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk
+configure: detected preset LDFLAGS; prepending:
+configure:   -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk
+configure: enabling debug symbols with optimizations.
+configure: disabling verbose make output. (enable with 'make V=1'.)
+configure: disabling ARG_MAX hack.
+configure: building BLIS as a static library (shared library disabled).
+configure: enabling operating system support.
+configure: using POSIX threads for threading.
+configure: requesting slab threading in jr and ir loops.
+configure: internal memory pools for packing blocks are enabled.
+configure: internal memory pools for small blocks are enabled.
+configure: memory tracing output is disabled.
+configure: libmemkind not found; disabling.
+configure: compiler appears to support #pragma omp simd.
+configure: the BLAS compatibility layer is enabled.
+configure: the CBLAS compatibility layer is enabled.
+configure: mixed datatype support is enabled.
+configure: mixed datatype optimizations requiring extra memory are enabled.
+configure: small matrix handling is enabled.
+configure: trsm diagonal element pre-inversion is enabled.
+configure: the BLIS API integer size is automatically determined.
+configure: the BLAS/CBLAS API integer size is 32-bit.
+configure: configuring for conventional gemm implementation.
+configure: configuring complex return type as "gnu".
+configure: creating ./config.mk from ./build/config.mk.in
+configure: creating ./bli_config.h from ./build/bli_config.h.in
+configure: creating ./obj/aaplmx
+configure: creating ./obj/aaplmx/config/aaplmx
+configure: creating ./obj/aaplmx/kernels/armv8a
+configure: creating ./obj/aaplmx/kernels/aaplmx
+configure: creating ./obj/aaplmx/ref_kernels/aaplmx
+configure: creating ./obj/aaplmx/frame
+configure: creating ./obj/aaplmx/blastest
+configure: creating ./obj/aaplmx/testsuite
+configure: creating ./lib/aaplmx
+configure: creating ./include/aaplmx
+configure: mirroring ./config/aaplmx to ./obj/aaplmx/config/aaplmx
+configure: mirroring ./kernels/armv8a to ./obj/aaplmx/kernels/armv8a
+configure: mirroring ./kernels/aaplmx to ./obj/aaplmx/kernels/aaplmx
+configure: mirroring ./ref_kernels to ./obj/aaplmx/ref_kernels
+configure: mirroring ./ref_kernels to ./obj/aaplmx/ref_kernels/aaplmx
+configure: mirroring ./frame to ./obj/aaplmx/frame
+configure: creating makefile fragments in ./obj/aaplmx/config/aaplmx
+configure: creating makefile fragments in ./obj/aaplmx/kernels/armv8a
+configure: creating makefile fragments in ./obj/aaplmx/kernels/aaplmx
+configure: creating makefile fragments in ./obj/aaplmx/ref_kernels
+configure: creating makefile fragments in ./obj/aaplmx/frame
+configure: configured to build within top-level directory of source distribution.
++ make -j4
+Generating monolithic blis.h/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src/./build/flatten-headers.py:113: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  return re.sub( '\s+', ' ', s ).strip()
+/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src/./build/flatten-headers.py:169: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
+  is_h = re.search( "\.h", item )
+/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src/./build/flatten-headers.py:201: SyntaxWarning: "\*" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\*"? A raw string is also an option.
+  return re.sub( "/\*.*?\*/", "", string, flags=re.S )
+/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src/./build/flatten-headers.py:509: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  regex = re.compile( '^[\s]*#include (["<])([\w\.\-/]*)([">])' )
+...............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+Generated include/aaplmx/blis.h
+Compiling obj/aaplmx/config/aaplmx/bli_cntx_init_aaplmx.o ('aaplmx' CFLAGS for config code)
+Compiling obj/aaplmx/kernels/armv8a/3/bli_gemm_armv8a_asm_d6x8.o ('aaplmx' CFLAGS for kernels)
+Compiling obj/aaplmx/kernels/aaplmx/1m/bli_packm_aaplmx_mac_d16xk.o ('aaplmx' CFLAGS for kernels)
+Compiling obj/aaplmx/kernels/aaplmx/1m/bli_packm_aaplmx_mac_d32xk.o ('aaplmx' CFLAGS for kernels)
+Compiling obj/aaplmx/kernels/aaplmx/1m/bli_packm_aaplmx_mac_s32xk.o ('aaplmx' CFLAGS for kernels)
+Compiling obj/aaplmx/kernels/aaplmx/3/bli_gemm_aaplmx_mac_d16x16.o ('aaplmx' CFLAGS for kernels)
+Compiling obj/aaplmx/kernels/aaplmx/3/bli_gemm_aaplmx_mac_d32x16.o ('aaplmx' CFLAGS for kernels)
+Compiling obj/aaplmx/kernels/aaplmx/3/bli_gemm_aaplmx_mac_s_sh32x32.o ('aaplmx' CFLAGS for kernels)
+Compiling obj/aaplmx/kernels/aaplmx/3/bli_gemm_aaplmx_mac_sh64x32.o ('aaplmx' CFLAGS for kernels)
+Compiling obj/aaplmx/kernels/aaplmx/3/sup/bli_gemmsup_aaplmx_ref.o ('aaplmx' CFLAGS for kernels)
+Compiling obj/aaplmx/kernels/aaplmx/3/sup/bli_gemmsup_rv_aaplmx_mac_d32x16mn.o ('aaplmx' CFLAGS for kernels)
+Compiling obj/aaplmx/kernels/aaplmx/3/sup/bli_gemmsup_rv_aaplmx_mac_s32x32mn.o ('aaplmx' CFLAGS for kernels)
+kernels/aaplmx/3/sup/bli_gemmsup_rv_aaplmx_mac_d32x16mn.c:33:2: warning: "GEMMSUP is allowed to perform excess read (not write)." [-W#warnings]
+   33 | #warning "GEMMSUP is allowed to perform excess read (not write)."
+      |  ^
+Compiling obj/aaplmx/ref_kernels/aaplmx/bli_cntx_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernel init)
+kernels/aaplmx/3/sup/bli_gemmsup_rv_aaplmx_mac_s32x32mn.c:85:2: warning: "GEMMSUP is allowed to perform excess read (not write)." [-W#warnings]
+   85 | #warning "GEMMSUP is allowed to perform excess read (not write)."
+      |  ^
+1 warning generated.
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_addv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+1 warning generated.
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_amaxv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_axpbyv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_axpyv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_copyv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_dotv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_dotxv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_invertv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_scal2v_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_scalv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_setv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_subv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_swapv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1/bli_xpbyv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1f/bli_axpy2v_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1f/bli_axpyf_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1f/bli_dotaxpyv_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1f/bli_dotxaxpyf_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1f/bli_dotxf_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1m/bli_packm_cxk_1er_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1m/bli_packm_cxk_3mis_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1m/bli_packm_cxk_4mi_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1m/bli_packm_cxk_bb_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1m/bli_packm_cxk_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1m/bli_packm_cxk_rih_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/1m/bli_unpackm_cxk_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/3/bli_gemm_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/3/bli_gemmsup_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/3/bli_gemmtrsm_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/3/bli_trsm_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/3/bb/bli_gemmbb_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/3/bb/bli_gemmtrsmbb_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/3/bb/bli_trsmbb_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_gemm1m_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_gemm3m1_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_gemm3mh_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_gemm4m1_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_gemm4mb_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_gemm4mh_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_gemmtrsm1m_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_gemmtrsm3m1_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_gemmtrsm4m1_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_trsm1m_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_trsm3m1_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/ref_kernels/aaplmx/ind/bli_trsm4m1_aaplmx_ref.o ('aaplmx' CFLAGS for ref. kernels)
+Compiling obj/aaplmx/frame/0/bli_l0_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/0/bli_l0_fpa.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/0/bli_l0_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/0/bli_l0_tapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/0/copysc/bli_copysc.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1/bli_l1v_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1/bli_l1v_fpa.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1/bli_l1v_oapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1/bli_l1v_oapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1/bli_l1v_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1/bli_l1v_tapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1/bli_l1v_tapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1/bli_l1v_tapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1d/bli_l1d_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1d/bli_l1d_fpa.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1d/bli_l1d_oapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1d/bli_l1d_oapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1d/bli_l1d_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1d/bli_l1d_tapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1d/bli_l1d_tapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1d/bli_l1d_tapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1f/bli_l1f_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1f/bli_l1f_fpa.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1f/bli_l1f_oapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1f/bli_l1f_oapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1f/bli_l1f_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1f/bli_l1f_tapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1f/bli_l1f_tapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1f/bli_l1f_tapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/bli_l1m_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/bli_l1m_fpa.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/bli_l1m_oapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/bli_l1m_oapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/bli_l1m_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/bli_l1m_tapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/bli_l1m_tapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/bli_l1m_tapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/bli_l1m_unb_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_blk_var1_md.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_blk_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_cntl.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_cxk_1er.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_cxk_3mis.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_cxk_4mi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_cxk_rih.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_cxk.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_init.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_int.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_part.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_struc_cxk_1er.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_struc_cxk_3mis.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_struc_cxk_4mi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_struc_cxk_md.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_struc_cxk_rih.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_struc_cxk.o ('aaplmx' CFLAGS for framework code)
+frame/1m/packm/bli_packm_struc_cxk_md.c:435:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+  435 | INSERT_GENTFUNC2_BASIC0( packm_cxk_1r_md )
+      | ^
+include/aaplmx/blis.h:2975:46: note: expanded from macro 'INSERT_GENTFUNC2_BASIC0'
+ 2975 | #define INSERT_GENTFUNC2_BASIC0( tfuncname ) \
+      |                                              ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:435:1: warning: variable 'pi1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:2975:46: note: expanded from macro 'INSERT_GENTFUNC2_BASIC0'
+ 2975 | #define INSERT_GENTFUNC2_BASIC0( tfuncname ) \
+      |                                              ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:335:33: note: expanded from macro '\
+\
+GENTFUNC2'
+  335 |         PASTEMAC(chp,ctyper)* restrict pi1_i    = ( PASTEMAC(chp,ctyper)* )p + ldp; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:435:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:2977:50: note: expanded from macro 'INSERT_GENTFUNC2_BASIC0'
+ 2977 | GENTFUNC2( float,    float,    s, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:435:1: warning: variable 'pi1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:2977:50: note: expanded from macro 'INSERT_GENTFUNC2_BASIC0'
+ 2977 | GENTFUNC2( float,    float,    s, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:335:33: note: expanded from macro '\
+GENTFUNC2'
+  335 |         PASTEMAC(chp,ctyper)* restrict pi1_i    = ( PASTEMAC(chp,ctyper)* )p + ldp; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+  436 | INSERT_GENTFUNC2_MIXDP0( packm_cxk_1r_md )
+      | ^
+include/aaplmx/blis.h:3057:46: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3057 | #define INSERT_GENTFUNC2_MIXDP0( tfuncname ) \
+      |                                              ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'pi1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3057:46: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3057 | #define INSERT_GENTFUNC2_MIXDP0( tfuncname ) \
+      |                                              ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:335:33: note: expanded from macro '\
+\
+GENTFUNC2'
+  335 |         PASTEMAC(chp,ctyper)* restrict pi1_i    = ( PASTEMAC(chp,ctyper)* )p + ldp; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3059:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3059 | GENTFUNC2( float,    double,   s, d, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3060:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3060 | GENTFUNC2( float,    scomplex, s, c, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3061:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3061 | GENTFUNC2( float,    dcomplex, s, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'pi1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3061:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3061 | GENTFUNC2( float,    dcomplex, s, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:335:33: note: expanded from macro '\
+\
+GENTFUNC2'
+  335 |         PASTEMAC(chp,ctyper)* restrict pi1_i    = ( PASTEMAC(chp,ctyper)* )p + ldp; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3063:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3063 | GENTFUNC2( double,   float,    d, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3064:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3064 | GENTFUNC2( double,   scomplex, d, c, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3065:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3065 | GENTFUNC2( double,   dcomplex, d, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'pi1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3065:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3065 | GENTFUNC2( double,   dcomplex, d, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:335:33: note: expanded from macro '\
+\
+GENTFUNC2'
+  335 |         PASTEMAC(chp,ctyper)* restrict pi1_i    = ( PASTEMAC(chp,ctyper)* )p + ldp; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3067:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3067 | GENTFUNC2( scomplex, float,    c, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'pi1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3067:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3067 | GENTFUNC2( scomplex, float,    c, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:335:33: note: expanded from macro '\
+GENTFUNC2'
+  335 |         PASTEMAC(chp,ctyper)* restrict pi1_i    = ( PASTEMAC(chp,ctyper)* )p + ldp; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3069:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3069 | GENTFUNC2( scomplex, dcomplex, c, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'pi1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3069:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3069 | GENTFUNC2( scomplex, dcomplex, c, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:335:33: note: expanded from macro '\
+\
+GENTFUNC2'
+  335 |         PASTEMAC(chp,ctyper)* restrict pi1_i    = ( PASTEMAC(chp,ctyper)* )p + ldp; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'alpha1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3071:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3071 | GENTFUNC2( dcomplex, float,    z, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:333:33: note: expanded from macro '\
+GENTFUNC2'
+  333 |         PASTEMAC(cha,ctyper)* restrict alpha1_i = ( PASTEMAC(cha,ctyper)* )a + 1; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:436:1: warning: variable 'pi1_i' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3071:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3071 | GENTFUNC2( dcomplex, float,    z, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:335:33: note: expanded from macro '\
+GENTFUNC2'
+  335 |         PASTEMAC(chp,ctyper)* restrict pi1_i    = ( PASTEMAC(chp,ctyper)* )p + ldp; \
+      |                                        ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:549:1: warning: variable 'alpha1_ri' set but not used [-Wunused-but-set-variable]
+  549 | INSERT_GENTFUNC2_BASIC0( packm_cxk_1e_md )
+      | ^
+include/aaplmx/blis.h:2975:46: note: expanded from macro 'INSERT_GENTFUNC2_BASIC0'
+ 2975 | #define INSERT_GENTFUNC2_BASIC0( tfuncname ) \
+      |                                              ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:457:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  457 |         ctype_a* restrict alpha1_ri = ( ctype_a* )a; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:549:1: warning: variable 'pi1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:2975:46: note: expanded from macro 'INSERT_GENTFUNC2_BASIC0'
+ 2975 | #define INSERT_GENTFUNC2_BASIC0( tfuncname ) \
+      |                                              ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:458:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  458 |         ctype_p* restrict pi1_ri    = ( ctype_p* )p; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:549:1: warning: variable 'pi1_ir' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:2975:46: note: expanded from macro 'INSERT_GENTFUNC2_BASIC0'
+ 2975 | #define INSERT_GENTFUNC2_BASIC0( tfuncname ) \
+      |                                              ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:459:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  459 |         ctype_p* restrict pi1_ir    = ( ctype_p* )p + ldp1/2; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:549:1: warning: variable 'alpha1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:2977:50: note: expanded from macro 'INSERT_GENTFUNC2_BASIC0'
+ 2977 | GENTFUNC2( float,    float,    s, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:457:20: note: expanded from macro '\
+GENTFUNC2'
+  457 |         ctype_a* restrict alpha1_ri = ( ctype_a* )a; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:549:1: warning: variable 'pi1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:2977:50: note: expanded from macro 'INSERT_GENTFUNC2_BASIC0'
+ 2977 | GENTFUNC2( float,    float,    s, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:458:20: note: expanded from macro '\
+GENTFUNC2'
+  458 |         ctype_p* restrict pi1_ri    = ( ctype_p* )p; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:549:1: warning: variable 'pi1_ir' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:2977:50: note: expanded from macro 'INSERT_GENTFUNC2_BASIC0'
+ 2977 | GENTFUNC2( float,    float,    s, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:459:20: note: expanded from macro '\
+GENTFUNC2'
+  459 |         ctype_p* restrict pi1_ir    = ( ctype_p* )p + ldp1/2; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'alpha1_ri' set but not used [-Wunused-but-set-variable]
+  550 | INSERT_GENTFUNC2_MIXDP0( packm_cxk_1e_md )
+      | ^
+include/aaplmx/blis.h:3057:46: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3057 | #define INSERT_GENTFUNC2_MIXDP0( tfuncname ) \
+      |                                              ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:457:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  457 |         ctype_a* restrict alpha1_ri = ( ctype_a* )a; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3057:46: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3057 | #define INSERT_GENTFUNC2_MIXDP0( tfuncname ) \
+      |                                              ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:458:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  458 |         ctype_p* restrict pi1_ri    = ( ctype_p* )p; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ir' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3057:46: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3057 | #define INSERT_GENTFUNC2_MIXDP0( tfuncname ) \
+      |                                              ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:459:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  459 |         ctype_p* restrict pi1_ir    = ( ctype_p* )p + ldp1/2; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'alpha1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3061:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3061 | GENTFUNC2( float,    dcomplex, s, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:457:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  457 |         ctype_a* restrict alpha1_ri = ( ctype_a* )a; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3061:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3061 | GENTFUNC2( float,    dcomplex, s, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:458:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  458 |         ctype_p* restrict pi1_ri    = ( ctype_p* )p; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ir' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3061:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3061 | GENTFUNC2( float,    dcomplex, s, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:459:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  459 |         ctype_p* restrict pi1_ir    = ( ctype_p* )p + ldp1/2; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'alpha1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3065:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3065 | GENTFUNC2( double,   dcomplex, d, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:457:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  457 |         ctype_a* restrict alpha1_ri = ( ctype_a* )a; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3065:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3065 | GENTFUNC2( double,   dcomplex, d, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:458:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  458 |         ctype_p* restrict pi1_ri    = ( ctype_p* )p; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ir' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3065:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3065 | GENTFUNC2( double,   dcomplex, d, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:459:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  459 |         ctype_p* restrict pi1_ir    = ( ctype_p* )p + ldp1/2; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'alpha1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3067:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3067 | GENTFUNC2( scomplex, float,    c, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:457:20: note: expanded from macro '\
+GENTFUNC2'
+  457 |         ctype_a* restrict alpha1_ri = ( ctype_a* )a; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3067:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3067 | GENTFUNC2( scomplex, float,    c, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:458:20: note: expanded from macro '\
+GENTFUNC2'
+  458 |         ctype_p* restrict pi1_ri    = ( ctype_p* )p; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ir' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3067:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3067 | GENTFUNC2( scomplex, float,    c, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:459:20: note: expanded from macro '\
+GENTFUNC2'
+  459 |         ctype_p* restrict pi1_ir    = ( ctype_p* )p + ldp1/2; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'alpha1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3069:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3069 | GENTFUNC2( scomplex, dcomplex, c, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:457:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  457 |         ctype_a* restrict alpha1_ri = ( ctype_a* )a; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3069:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3069 | GENTFUNC2( scomplex, dcomplex, c, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:458:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  458 |         ctype_p* restrict pi1_ri    = ( ctype_p* )p; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ir' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3069:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3069 | GENTFUNC2( scomplex, dcomplex, c, z, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:459:20: note: expanded from macro '\
+\
+GENTFUNC2'
+  459 |         ctype_p* restrict pi1_ir    = ( ctype_p* )p + ldp1/2; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'alpha1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3071:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3071 | GENTFUNC2( dcomplex, float,    z, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:457:20: note: expanded from macro '\
+GENTFUNC2'
+  457 |         ctype_a* restrict alpha1_ri = ( ctype_a* )a; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ri' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3071:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3071 | GENTFUNC2( dcomplex, float,    z, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:458:20: note: expanded from macro '\
+GENTFUNC2'
+  458 |         ctype_p* restrict pi1_ri    = ( ctype_p* )p; \
+      |                           ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:550:1: warning: variable 'pi1_ir' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:3071:50: note: expanded from macro 'INSERT_GENTFUNC2_MIXDP0'
+ 3071 | GENTFUNC2( dcomplex, float,    z, s, tfuncname ) \
+      |                                                  ^
+frame/1m/packm/bli_packm_struc_cxk_md.c:459:20: note: expanded from macro '\
+GENTFUNC2'
+  459 |         ctype_p* restrict pi1_ir    = ( ctype_p* )p + ldp1/2; \
+      |                           ^
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_thrinfo.o ('aaplmx' CFLAGS for framework code)
+frame/1m/packm/bli_packm_struc_cxk.c:530:1: warning: variable 'pi11' set but not used [-Wunused-but-set-variable]
+  530 | INSERT_GENTFUNC_BASIC( packm_herm_cxk, packm_cxk )
+      | ^
+include/aaplmx/blis.h:2773:53: note: expanded from macro 'INSERT_GENTFUNC_BASIC'
+ 2773 | #define INSERT_GENTFUNC_BASIC( tfuncname, varname ) \
+      |                                                     ^
+frame/1m/packm/bli_packm_struc_cxk.c:500:21: note: expanded from macro '\
+\
+GENTFUNC'
+  500 |                                 ctype* restrict pi11 = p11; \
+      |                                                 ^
+frame/1m/packm/bli_packm_struc_cxk.c:530:1: warning: variable 'pi11' set but not used [-Wunused-but-set-variable]
+include/aaplmx/blis.h:2775:45: note: expanded from macro 'INSERT_GENTFUNC_BASIC'
+ 2775 | GENTFUNC( float,    s, tfuncname, varname ) \
+      |                                             ^
+frame/1m/packm/bli_packm_struc_cxk.c:500:21: note: expanded from macro '\
+GENTFUNC'
+  500 |                                 ctype* restrict pi11 = p11; \
+      |                                                 ^
+2 warnings generated.
+Compiling obj/aaplmx/frame/1m/packm/bli_packm_unb_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/unpackm/bli_unpackm_blk_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/unpackm/bli_unpackm_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/unpackm/bli_unpackm_cntl.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/unpackm/bli_unpackm_cxk.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/unpackm/bli_unpackm_int.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/1m/unpackm/bli_unpackm_unb_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/bli_l2_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/bli_l2_fpa.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/bli_l2_oapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/bli_l2_oapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/bli_l2_oapi.o ('aaplmx' CFLAGS for framework code)
+44 warnings generated.
+Compiling obj/aaplmx/frame/2/bli_l2_tapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/bli_l2_tapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/bli_l2_tapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/gemv/bli_gemv_unb_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/gemv/bli_gemv_unb_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/gemv/bli_gemv_unf_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/gemv/bli_gemv_unf_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/gemv/bli_gemv_var_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/ger/bli_ger_unb_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/ger/bli_ger_unb_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/ger/bli_ger_var_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/hemv/bli_hemv_unb_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/hemv/bli_hemv_unb_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/hemv/bli_hemv_unb_var3.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/hemv/bli_hemv_unb_var4.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/hemv/bli_hemv_unf_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/hemv/bli_hemv_unf_var1a.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/hemv/bli_hemv_unf_var3.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/hemv/bli_hemv_unf_var3a.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/hemv/bli_hemv_var_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/her/bli_her_unb_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/her/bli_her_unb_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/her/bli_her_var_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/her2/bli_her2_unb_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/her2/bli_her2_unb_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/her2/bli_her2_unb_var3.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/her2/bli_her2_unb_var4.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/her2/bli_her2_unf_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/her2/bli_her2_unf_var4.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/her2/bli_her2_var_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/trmv/bli_trmv_unb_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/trmv/bli_trmv_unb_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/trmv/bli_trmv_unf_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/trmv/bli_trmv_unf_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/trmv/bli_trmv_var_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/trsv/bli_trsv_unb_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/trsv/bli_trsv_unb_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/trsv/bli_trsv_unf_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/trsv/bli_trsv_unf_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/2/trsv/bli_trsv_var_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_blocksize.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_cntl.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_direct.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_oapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_oapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_packm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_prune.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_sup_int.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_sup_packm_a.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_sup_packm_b.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_sup_packm_var.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_sup_ref.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_sup_var12.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_sup_var1n2m.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_sup.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_tapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_tapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_tapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_thrinfo.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_ukr_fpa.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_ukr_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/bli_l3_ukr_tapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_blk_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_blk_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_blk_var3.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_cntl.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_front.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_int.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_ker_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_ker_var2_md.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_md_c2r_ref.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_md.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/bli_gemm_packab.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemm/ind/bli_gemm4mb_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/gemmt/bli_gemmt_front.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/hemm/bli_hemm_front.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/her2k/bli_her2k_front.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/herk/bli_herk_front.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/herk/bli_herk_l_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/herk/bli_herk_u_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/herk/bli_herk_x_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/symm/bli_symm_front.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/syr2k/bli_syr2k_front.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/syrk/bli_syrk_front.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trmm/bli_trmm_front.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trmm/bli_trmm_ll_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trmm/bli_trmm_lu_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trmm/bli_trmm_rl_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trmm/bli_trmm_ru_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trmm/bli_trmm_xx_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trmm3/bli_trmm3_front.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_blk_var1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_blk_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_blk_var3.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_cntl.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_front.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_int.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_ll_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_lu_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_packab.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_rl_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_ru_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/3/trsm/bli_trsm_xx_ker_var2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_apool.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_arch.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_array.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_blksz.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_clock.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_cntl.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_cntx.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_const.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_cpuid.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_env.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_error.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_func.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_getopt.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_gks.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_info.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_init.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_machval.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_malloc.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_mbool.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_memsys.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_obj_scalar.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_obj.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_pack.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_param_map.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_part.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_pba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_pool.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_prune.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_query.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_rntm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_sba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_setgetijm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_setgetijv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_setri.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_string.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/bli_winsys.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/cast/bli_castm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/cast/bli_castnzm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/cast/bli_castv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/check/bli_obj_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/check/bli_part_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/noopt/bli_dlamch.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/noopt/bli_lsame.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/noopt/bli_slamch.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/proj/bli_projm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/base/proj/bli_projv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_amax.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_asum.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_axpy.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_copy.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_dot.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_gemm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_gemmt.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_gemv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_ger.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_hemm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_hemv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_her.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_her2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_her2k.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_herk.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_nrm2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_scal.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_swap.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_symm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_symv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_syr.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_syr2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_syr2k.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_syrk.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_trmm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_trmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_trsm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/bla_trsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/blis/thread/b77_thread.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/f77_sub/f77_amax_sub.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/f77_sub/f77_asum_sub.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/f77_sub/f77_dot_sub.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/f77_sub/f77_nrm2_sub.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_caxpy.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ccopy.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cdotc_sub.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cdotu_sub.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cgbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cgemm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cgemmt.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cgemv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cgerc.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cgeru.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_chbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_chemm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_chemv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cher.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cher2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cher2k.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cherk.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_chpmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_chpr.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_chpr2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cscal.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_csscal.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_cswap.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_csymm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_csyr2k.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_csyrk.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ctbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ctbsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ctpmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ctpsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ctrmm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ctrmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ctrsm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ctrsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dasum.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_daxpy.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dcopy.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ddot.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dgbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dgemm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dgemmt.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dgemv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dger.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dnrm2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_drot.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_drotg.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_drotm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_drotmg.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dsbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dscal.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dsdot.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dspmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dspr.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dspr2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dswap.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dsymm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dsymv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dsyr.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dsyr2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dsyr2k.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dsyrk.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dtbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dtbsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dtpmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dtpsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dtrmm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dtrmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dtrsm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dtrsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dzasum.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_dznrm2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_globals.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_icamax.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_idamax.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_isamax.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_izamax.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sasum.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_saxpy.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_scasum.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_scnrm2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_scopy.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sdot.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sdsdot.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sgbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sgemm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sgemmt.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sgemv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sger.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_snrm2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_srot.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_srotg.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_srotm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_srotmg.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ssbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sscal.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sspmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sspr.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sspr2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_sswap.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ssymm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ssymv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ssyr.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ssyr2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ssyr2k.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ssyrk.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_stbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_stbsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_stpmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_stpsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_strmm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_strmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_strsm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_strsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_xerbla.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zaxpy.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zcopy.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zdotc_sub.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zdotu_sub.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zdscal.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zgbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zgemm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zgemmt.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zgemv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zgerc.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zgeru.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zhbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zhemm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zhemv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zher.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zher2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zher2k.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zherk.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zhpmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zhpr.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zhpr2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zscal.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zswap.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zsymm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zsyr2k.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_zsyrk.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ztbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ztbsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ztpmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ztpsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ztrmm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ztrmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ztrsm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/cblas/src/cblas_ztrsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_cabs1.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_gbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_hbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_hpmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_hpr.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_hpr2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_lsame.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_rot.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_rotg.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_rotm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_rotmg.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_sbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_spmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_spr.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_spr2.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_tbmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_tbsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_tpmv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_tpsv.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_xerbla_array.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/bla_xerbla.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_c_abs.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_c_div.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_d_abs.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_d_cnjg.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_d_imag.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_d_sign.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_f__cabs.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_r_abs.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_r_cnjg.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_r_imag.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_r_sign.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_z_abs.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/compat/f2c/util/bla_z_div.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/ind/bli_ind.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/ind/bli_l3_ind.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/ind/cntx/bli_cntx_ind_stage.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/ind/oapi/bli_l3_3m4m1m_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/ind/oapi/bli_l3_ind_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/ind/oapi/bli_l3_nat_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/ind/tapi/bli_l3_ind_tapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_l3_decor_openmp.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_l3_decor_pthreads.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_l3_decor_single.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_l3_sup_decor_openmp.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_l3_sup_decor_pthreads.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_l3_sup_decor_single.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_pthread.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_thrcomm_openmp.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_thrcomm_pthreads.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_thrcomm_single.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_thrcomm.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_thread.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_thrinfo_sup.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/thread/bli_thrinfo.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/util/bli_util_check.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/util/bli_util_fpa.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/util/bli_util_oapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/util/bli_util_oapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/util/bli_util_oapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/util/bli_util_tapi_ba.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/util/bli_util_tapi_ex.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/util/bli_util_tapi.o ('aaplmx' CFLAGS for framework code)
+Compiling obj/aaplmx/frame/util/bli_util_unb_var1.o ('aaplmx' CFLAGS for framework code)
+Archiving lib/aaplmx/libblis.a
++ make install
+Installing libblis.a into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/lib/
+Generating monolithic cblas.h/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src/./build/flatten-headers.py:113: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  return re.sub( '\s+', ' ', s ).strip()
+/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src/./build/flatten-headers.py:169: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
+  is_h = re.search( "\.h", item )
+/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src/./build/flatten-headers.py:201: SyntaxWarning: "\*" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\*"? A raw string is also an option.
+  return re.sub( "/\*.*?\*/", "", string, flags=re.S )
+/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/src/./build/flatten-headers.py:509: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  regex = re.compile( '^[\s]*#include (["<])([\w\.\-/]*)([">])' )
+........
+Generated include/aaplmx/cblas.h
+Installing blis.h cblas.h into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/include/blis/
+Installing config.mk common.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/share/blis/
+Installing config/aaplmx/make_defs.mk into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/share/blis/config/aaplmx
+mkdir -p /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/share/pkgconfig
+Installing blis.pc into /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/share/pkgconfig/
+install -c -m 0644 blis.pc /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/share/pkgconfig
+++ find /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/include -name blis.h -print
+++ head -1
++ cab=/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/include/blis/blis.h
+++ find /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado -name libblis.a -print
+++ head -1
++ lib=/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/lib/libblis.a
++ test -n /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/include/blis/blis.h
++ test -n /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/lib/libblis.a
+++ dirname /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/include/blis/blis.h
++ xcrun clang++ -O3 -g -std=c++17 -I/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/include/blis -I/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/include /Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/src/cpu/blis_bench.cpp /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/lib/libblis.a -lpthread -o /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/blis_bench
++ file /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/blis_bench
+/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/blis_bench: Mach-O 64-bit executable arm64
++ otool -L /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/blis_bench
+/Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/blis_bench:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.32.0)
++ shasum -a 256 /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/lib/libblis.a /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/blis_bench
+43101ff5d572b90ea85252fa4319e2b7749a9027d2383399c6bb0f777447fadd  /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/instalado/lib/libblis.a
+7d4534b2145feefbf18c8672b24d4dcb6969471a1838ae63ad24d18657d47c25  /Users/emiliorendon/Documents/CAP-M5-hhjOvS/compilar-amx-Awozz3/blis_bench

@@ -1,0 +1,15 @@
+entrada,politica_solicitada,veredicto,error_abs_max,error_rel_frobenius,dtype_c,sha256_c,plan_matmul,hardware_observado,evidencia_xcode,evidencia_traza,notas
+ANE/par_ane_1/n128/fp16/lote1,CPU_ONLY,PASS,0.0,0.0,fp32,cb4eed8ead93014210b89977e3cd5651645e4dd526ec0e796f0479b1e653caaf,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/par_ane_2/n128/fp16/lote1,CPU_ONLY,PASS,0.0,0.0,fp32,049cecaf35629ab99dc3196828592fee68cf53c8932e26f3b75a46309d06e332,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/identidad/n128/fp16/lote1,CPU_ONLY,PASS,0.0,0.0,fp32,98c24159c678ccd330e5f79db96fc7509ba628062d65561b4e4318f486c4235f,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/permutacion/n128/fp16/lote1,CPU_ONLY,PASS,0.0,0.0,fp32,2d1ef88791e68c7c927bf1b7ed2db1370adc5b6325304254a93d3c385a25b1aa,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/cero/n128/fp16/lote1,CPU_ONLY,PASS,0.0,0.0,fp32,de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/ent_signo/n128/fp16/lote1,CPU_ONLY,PASS,0.0,0.0,fp32,ceb08b82ac7c487d900bba9983df1d1c2b05ccbb67e49185e2c63aa4551dad98,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/aleatorio/n128/fp16/lote1,CPU_ONLY,PASS_ACUM_FP16,0.004388614441268146,0.00163149706533611,fp32,c1ca5eee129c0b1f469661cebb46eab8c556adacd3c382ae2703f96a8f42ef4a,ios16.matmul:MLCPUComputeDevice,,,,incumple la cota FP32 pero cumple la de acumulación FP16
+ANE/par_ane_1/n128/fp16/lote1,CPU_AND_NE,PASS,0.0,0.0,fp32,cb4eed8ead93014210b89977e3cd5651645e4dd526ec0e796f0479b1e653caaf,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/par_ane_2/n128/fp16/lote1,CPU_AND_NE,PASS,0.0,0.0,fp32,049cecaf35629ab99dc3196828592fee68cf53c8932e26f3b75a46309d06e332,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/identidad/n128/fp16/lote1,CPU_AND_NE,PASS,0.0,0.0,fp32,98c24159c678ccd330e5f79db96fc7509ba628062d65561b4e4318f486c4235f,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/permutacion/n128/fp16/lote1,CPU_AND_NE,PASS,0.0,0.0,fp32,2d1ef88791e68c7c927bf1b7ed2db1370adc5b6325304254a93d3c385a25b1aa,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/cero/n128/fp16/lote1,CPU_AND_NE,PASS,0.0,0.0,fp32,de2f256064a0af797747c2b97505dc0b9f3df0de4f489eac731c23ae9ca9cc31,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/ent_signo/n128/fp16/lote1,CPU_AND_NE,PASS,0.0,0.0,fp32,ceb08b82ac7c487d900bba9983df1d1c2b05ccbb67e49185e2c63aa4551dad98,ios16.matmul:MLCPUComputeDevice,,,,
+ANE/aleatorio/n128/fp16/lote1,CPU_AND_NE,PASS_ACUM_FP16,0.004388614441268146,0.00163149706533611,fp32,c1ca5eee129c0b1f469661cebb46eab8c556adacd3c382ae2703f96a8f42ef4a,ios16.matmul:MLCPUComputeDevice,,,,incumple la cota FP32 pero cumple la de acumulación FP16

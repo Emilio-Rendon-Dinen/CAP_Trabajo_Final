@@ -1,0 +1,103 @@
+{
+  "nombre": "piloto-reunion-fp32",
+  "maquina": "Mac17,2-M5",
+  "serie": "E1",
+  "caso": "aleatorio",
+  "tamanos": [
+    128,
+    256
+  ],
+  "bloques": 3,
+  "warmups": 2,
+  "reps": 3,
+  "semilla_orden": 20261211,
+  "rutas": [
+    {
+      "nombre": "cpu_omp_1h",
+      "ejecutable": [
+        "build-m5/cpu_bench"
+      ],
+      "impl": "omp",
+      "hilos": 1,
+      "dtype": "fp32",
+      "acumulador": "fp32",
+      "backend_solicitado": "CPU-OpenMP",
+      "backend_observado": "CPU",
+      "nivel_evidencia": "codigo_propio"
+    },
+    {
+      "nombre": "cpu_omp_2h",
+      "ejecutable": [
+        "build-m5/cpu_bench"
+      ],
+      "impl": "omp",
+      "hilos": 2,
+      "dtype": "fp32",
+      "acumulador": "fp32",
+      "backend_solicitado": "CPU-OpenMP",
+      "backend_observado": "CPU",
+      "nivel_evidencia": "codigo_propio"
+    },
+    {
+      "nombre": "cpu_omp_4h",
+      "ejecutable": [
+        "build-m5/cpu_bench"
+      ],
+      "impl": "omp",
+      "hilos": 4,
+      "dtype": "fp32",
+      "acumulador": "fp32",
+      "backend_solicitado": "CPU-OpenMP",
+      "backend_observado": "CPU",
+      "nivel_evidencia": "codigo_propio"
+    },
+    {
+      "nombre": "cpu_omp_10h",
+      "ejecutable": [
+        "build-m5/cpu_bench"
+      ],
+      "impl": "omp",
+      "hilos": 10,
+      "dtype": "fp32",
+      "acumulador": "fp32",
+      "backend_solicitado": "CPU-OpenMP",
+      "backend_observado": "CPU",
+      "nivel_evidencia": "codigo_propio"
+    },
+    {
+      "nombre": "cpu_ikj_1h",
+      "ejecutable": [
+        "build-m5/cpu_bench"
+      ],
+      "impl": "ikj",
+      "hilos": 1,
+      "dtype": "fp32",
+      "acumulador": "fp32",
+      "backend_solicitado": "CPU-C++",
+      "backend_observado": "CPU",
+      "nivel_evidencia": "codigo_propio"
+    },
+    {
+      "nombre": "metal_sgemm",
+      "ejecutable": [
+        "build-m5/apple_mps"
+      ],
+      "impl": "metal_sgemm",
+      "dtype": "fp32",
+      "backend_solicitado": "Metal/MPS",
+      "backend_observado": "GPU confirmada en A4 para N=256",
+      "nivel_evidencia": "traza previa A4 N=256; no se perfila esta tanda"
+    },
+    {
+      "nombre": "accelerate_sgemm",
+      "ejecutable": [
+        "build-m5/apple_blas"
+      ],
+      "impl": "accelerate_sgemm",
+      "dtype": "fp32",
+      "backend_solicitado": "Accelerate",
+      "backend_observado": "Accelerate, interno desconocido",
+      "nivel_evidencia": "llamada_publica"
+    }
+  ]
+}

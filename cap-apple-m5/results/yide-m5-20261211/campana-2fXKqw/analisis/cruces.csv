@@ -1,0 +1,2 @@
+referencia,candidata,dtype,tamanos,ganador_por_tamano,dictamen
+cpu_ikj_1h,metal_sgemm,fp32,128 256,128:cpu_ikj_1h 256:metal_sgemm,sin ganador sostenido dos tamaños: sin cruce estable

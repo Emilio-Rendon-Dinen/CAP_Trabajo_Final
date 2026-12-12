@@ -1,0 +1,1 @@
+{"id": "E1/aleatorio/n1536/fp32/lote1", "dtype_entrada": "fp32", "dtype_c": "fp32", "acumulador": "fp32", "exacto": false, "motivos": [], "no_finitos": 0, "elementos_comprobados": 4100, "muestreo": true, "error_abs_max": 1.594641849678169e-06, "error_rel_frobenius": 7.04998449175115e-07, "cota": {"fp32": {"gamma_K": 9.156111704562795e-05, "violaciones": 0}}, "veredicto": "PASS"}

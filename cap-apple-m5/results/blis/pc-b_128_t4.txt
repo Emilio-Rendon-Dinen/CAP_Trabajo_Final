@@ -1,0 +1,7 @@
+blis_threads_env=4
+kernel_contract=BLIS_CPU_CONVENTIONAL_NO_ACCELERATE
+1,197607,
+2,196100,
+3,205368,
+4,196239,
+5,197885,

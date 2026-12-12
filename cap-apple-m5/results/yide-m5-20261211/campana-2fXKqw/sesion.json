@@ -1,0 +1,222 @@
+{
+ "esquema": "c4-v1",
+ "sesion": "20261211-173054",
+ "es_fixture": false,
+ "maquina": "Mac17,2-M5",
+ "commit": "725c3130a469d30340fc7999f37fa8b28ff1390e",
+ "arbol_con_cambios": false,
+ "python": "3.14.7",
+ "sistema": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+ "procesador": "arm64",
+ "inicio": "2026-12-11T17:30:55.068055",
+ "config": {
+  "nombre": "piloto-reunion-fp32",
+  "maquina": "Mac17,2-M5",
+  "serie": "E1",
+  "caso": "aleatorio",
+  "tamanos": [
+   128,
+   256
+  ],
+  "bloques": 3,
+  "warmups": 2,
+  "reps": 3,
+  "semilla_orden": 20261211,
+  "rutas": [
+   {
+    "nombre": "cpu_omp_1h",
+    "ejecutable": [
+     "build-m5/cpu_bench"
+    ],
+    "impl": "omp",
+    "hilos": 1,
+    "dtype": "fp32",
+    "acumulador": "fp32",
+    "backend_solicitado": "CPU-OpenMP",
+    "backend_observado": "CPU",
+    "nivel_evidencia": "codigo_propio"
+   },
+   {
+    "nombre": "cpu_omp_2h",
+    "ejecutable": [
+     "build-m5/cpu_bench"
+    ],
+    "impl": "omp",
+    "hilos": 2,
+    "dtype": "fp32",
+    "acumulador": "fp32",
+    "backend_solicitado": "CPU-OpenMP",
+    "backend_observado": "CPU",
+    "nivel_evidencia": "codigo_propio"
+   },
+   {
+    "nombre": "cpu_omp_4h",
+    "ejecutable": [
+     "build-m5/cpu_bench"
+    ],
+    "impl": "omp",
+    "hilos": 4,
+    "dtype": "fp32",
+    "acumulador": "fp32",
+    "backend_solicitado": "CPU-OpenMP",
+    "backend_observado": "CPU",
+    "nivel_evidencia": "codigo_propio"
+   },
+   {
+    "nombre": "cpu_omp_10h",
+    "ejecutable": [
+     "build-m5/cpu_bench"
+    ],
+    "impl": "omp",
+    "hilos": 10,
+    "dtype": "fp32",
+    "acumulador": "fp32",
+    "backend_solicitado": "CPU-OpenMP",
+    "backend_observado": "CPU",
+    "nivel_evidencia": "codigo_propio"
+   },
+   {
+    "nombre": "cpu_ikj_1h",
+    "ejecutable": [
+     "build-m5/cpu_bench"
+    ],
+    "impl": "ikj",
+    "hilos": 1,
+    "dtype": "fp32",
+    "acumulador": "fp32",
+    "backend_solicitado": "CPU-C++",
+    "backend_observado": "CPU",
+    "nivel_evidencia": "codigo_propio"
+   },
+   {
+    "nombre": "metal_sgemm",
+    "ejecutable": [
+     "build-m5/apple_mps"
+    ],
+    "impl": "metal_sgemm",
+    "dtype": "fp32",
+    "backend_solicitado": "Metal/MPS",
+    "backend_observado": "GPU confirmada en A4 para N=256",
+    "nivel_evidencia": "traza previa A4 N=256; no se perfila esta tanda"
+   },
+   {
+    "nombre": "accelerate_sgemm",
+    "ejecutable": [
+     "build-m5/apple_blas"
+    ],
+    "impl": "accelerate_sgemm",
+    "dtype": "fp32",
+    "backend_solicitado": "Accelerate",
+    "backend_observado": "Accelerate, interno desconocido",
+    "nivel_evidencia": "llamada_publica"
+   }
+  ]
+ },
+ "config_sha256": "d974e0750ec5283481cba4dad2d74aff742bd2fe2af811915ea7551c0431c3e1",
+ "manifiesto": "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/datos/comunes/manifiesto_E1.json",
+ "manifiesto_sha256": "72115e79d93acce7d9cf8aa906a39fbdc0e0e05617c013ccd46c02cabadb560d",
+ "ejecutables": {
+  "cpu_omp_1h": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/build-m5/cpu_bench",
+   "sha256": "8257ce51b07552f2a97a9030f386474ad6afc35e3c928fb0632ed81b7e3b9093"
+  },
+  "cpu_omp_2h": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/build-m5/cpu_bench",
+   "sha256": "8257ce51b07552f2a97a9030f386474ad6afc35e3c928fb0632ed81b7e3b9093"
+  },
+  "cpu_omp_4h": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/build-m5/cpu_bench",
+   "sha256": "8257ce51b07552f2a97a9030f386474ad6afc35e3c928fb0632ed81b7e3b9093"
+  },
+  "cpu_omp_10h": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/build-m5/cpu_bench",
+   "sha256": "8257ce51b07552f2a97a9030f386474ad6afc35e3c928fb0632ed81b7e3b9093"
+  },
+  "cpu_ikj_1h": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/build-m5/cpu_bench",
+   "sha256": "8257ce51b07552f2a97a9030f386474ad6afc35e3c928fb0632ed81b7e3b9093"
+  },
+  "metal_sgemm": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/build-m5/apple_mps",
+   "sha256": "3fc34795dcf3795d3a0cc6bc668f22606fdac04d5402dc47fa9dfbad0f44f301"
+  },
+  "accelerate_sgemm": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-M5-hhjOvS/repo/cap-apple-m5/build-m5/apple_blas",
+   "sha256": "2a11e2198c290d82048b07d25e87e8baa08a7abadf480e4f354b0b6d45708bb3"
+  }
+ },
+ "comando": "tools/ejecutor.py --config /Users/emiliorendon/Documents/CAP-M5-hhjOvS/kit/campana_piloto.json --datos /Users/emiliorendon/Documents/CAP-M5-hhjOvS/datos/comunes --salida /Users/emiliorendon/Documents/CAP-M5-hhjOvS/entrega/campana-2fXKqw",
+ "fin": "2026-12-11T17:31:03.121195",
+ "validacion_por_ruta_y_n": {
+  "metal_sgemm n=128": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_ikj_1h n=128": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_omp_10h n=128": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_omp_1h n=128": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "accelerate_sgemm n=128": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_omp_4h n=128": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_omp_2h n=128": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_omp_1h n=256": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_omp_2h n=256": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_omp_4h n=256": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_omp_10h n=256": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_ikj_1h n=256": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "metal_sgemm n=256": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "accelerate_sgemm n=256": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ]
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "contrato": "c1-v1",
+ "semilla_base": 20261210,
+ "generador": "tools/gen_entradas.py (SplitMix64, semilla = sha256(base:caso:n:matriz:indice)[:8] LE)",
+ "formato": "little-endian, por filas (row-major), sin relleno; lote = matrices consecutivas",
+ "operacion": "C = A·B, alpha=1, beta=0, sin transponer; C_ref en fp64 redondeado una vez",
+ "unidad_redondeo": {
+  "fp16": 0.00048828125,
+  "fp32": 5.960464477539063e-08,
+  "fp64": 1.1102230246251565e-16
+ },
+ "entradas": [
+  {
+   "serie": "E1",
+   "caso": "aleatorio",
+   "m": 17,
+   "n": 17,
+   "k": 17,
+   "dtype": "fp32",
+   "lote": 1,
+   "b_fija": false,
+   "exacto": false,
+   "A": {
+    "ruta": "E1/aleatorio/n17/fp32/lote1/A.bin",
+    "dtype": "fp32",
+    "bytes": 1156,
+    "sha256": "a7cbeb2b29f28a7f38754035a8d6525cc531818fc04cc4c8e542ef3cfaa76860"
+   },
+   "B": {
+    "ruta": "E1/aleatorio/n17/fp32/lote1/B.bin",
+    "dtype": "fp32",
+    "bytes": 1156,
+    "sha256": "76b9a26db72eda8869acfdde59547ba11ba56c9a2c8758614f3f4a83cf3e975c"
+   },
+   "C_ref": {
+    "ruta": "E1/aleatorio/n17/fp32/lote1/C_ref.bin",
+    "dtype": "fp64",
+    "bytes": 2312,
+    "sha256": "f9b7f3e0afe35e4b36cd1f1a5a742911b42eb4303639db176858184048ce548c"
+   }
+  },
+  {
+   "serie": "E1",
+   "caso": "aleatorio",
+   "m": 17,
+   "n": 17,
+   "k": 17,
+   "dtype": "fp64",
+   "lote": 1,
+   "b_fija": false,
+   "exacto": false,
+   "A": {
+    "ruta": "E1/aleatorio/n17/fp64/lote1/A.bin",
+    "dtype": "fp64",
+    "bytes": 2312,
+    "sha256": "b8ab48f8c662a46f9c976604f77892708c03a270bb72214edf92ef5a442df104"
+   },
+   "B": {
+    "ruta": "E1/aleatorio/n17/fp64/lote1/B.bin",
+    "dtype": "fp64",
+    "bytes": 2312,
+    "sha256": "cb950985bc122fc4cb5c636e03cddc373684289267e6b780b63be809f25623db"
+   },
+   "C_ref": {
+    "ruta": "E1/aleatorio/n17/fp64/lote1/C_ref.bin",
+    "dtype": "fp64",
+    "bytes": 2312,
+    "sha256": "b991c81c65ea525686a0859217de46438b32dea8d4dce7ddfe87e4a525d21661"
+   }
+  },
+  {
+   "serie": "E1",
+   "caso": "aleatorio",
+   "m": 128,
+   "n": 128,
+   "k": 128,
+   "dtype": "fp32",
+   "lote": 1,
+   "b_fija": false,
+   "exacto": false,
+   "A": {
+    "ruta": "E1/aleatorio/n128/fp32/lote1/A.bin",
+    "dtype": "fp32",
+    "bytes": 65536,
+    "sha256": "b2173e925474f7c5af34ba924cb3cf6fa4113f62f249dda7913bb738b6349f6f"
+   },
+   "B": {
+    "ruta": "E1/aleatorio/n128/fp32/lote1/B.bin",
+    "dtype": "fp32",
+    "bytes": 65536,
+    "sha256": "9b9bb6b8076d393cfdbec5a15e10090f95cde46e53e1610a15e7f091359a4f49"
+   },
+   "C_ref": {
+    "ruta": "E1/aleatorio/n128/fp32/lote1/C_ref.bin",
+    "dtype": "fp64",
+    "bytes": 131072,
+    "sha256": "1616a161cb0902503e3041d85c278665fb6659e48f9dc0c2546cb2fee176159b"
+   }
+  },
+  {
+   "serie": "E1",
+   "caso": "aleatorio",
+   "m": 128,
+   "n": 128,
+   "k": 128,
+   "dtype": "fp64",
+   "lote": 1,
+   "b_fija": false,
+   "exacto": false,
+   "A": {
+    "ruta": "E1/aleatorio/n128/fp64/lote1/A.bin",
+    "dtype": "fp64",
+    "bytes": 131072,
+    "sha256": "b93683ef54ee1fad301fd7c38c7be7da130b029f7610ac447958a6b2d9feeee1"
+   },
+   "B": {
+    "ruta": "E1/aleatorio/n128/fp64/lote1/B.bin",
+    "dtype": "fp64",
+    "bytes": 131072,
+    "sha256": "6526d1db8f98871f72326f62432901c4c6d9d2089c9f9aac5182469e52ac79df"
+   },
+   "C_ref": {
+    "ruta": "E1/aleatorio/n128/fp64/lote1/C_ref.bin",
+    "dtype": "fp64",
+    "bytes": 131072,
+    "sha256": "801071260531fdcfe144920a4a29ea27754b9365c7b5c0b0267893591be8aad1"
+   }
+  },
+  {
+   "serie": "E1",
+   "caso": "aleatorio",
+   "m": 1536,
+   "n": 1536,
+   "k": 1536,
+   "dtype": "fp32",
+   "lote": 1,
+   "b_fija": false,
+   "exacto": false,
+   "A": {
+    "ruta": "E1/aleatorio/n1536/fp32/lote1/A.bin",
+    "dtype": "fp32",
+    "bytes": 9437184,
+    "sha256": "c4bbaadcf78084852e80c4d7239089616eb3b38f3b52da6afe10edc1d4e6dfcc"
+   },
+   "B": {
+    "ruta": "E1/aleatorio/n1536/fp32/lote1/B.bin",
+    "dtype": "fp32",
+    "bytes": 9437184,
+    "sha256": "d07127cf48db253958721319a89117592499c1302ae7631490249291f4599e92"
+   }
+  },
+  {
+   "serie": "E1",
+   "caso": "aleatorio",
+   "m": 1536,
+   "n": 1536,
+   "k": 1536,
+   "dtype": "fp64",
+   "lote": 1,
+   "b_fija": false,
+   "exacto": false,
+   "A": {
+    "ruta": "E1/aleatorio/n1536/fp64/lote1/A.bin",
+    "dtype": "fp64",
+    "bytes": 18874368,
+    "sha256": "301305218008f01571ab5a52b4ae14023be676c917207194ce50f9065ee86c63"
+   },
+   "B": {
+    "ruta": "E1/aleatorio/n1536/fp64/lote1/B.bin",
+    "dtype": "fp64",
+    "bytes": 18874368,
+    "sha256": "e9d6103dcd29d4b1f8efd8c0aac673faf9829eb44d608ee811641d879e33a14a"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"id": "E1/aleatorio/n17/fp64/lote1", "dtype_entrada": "fp64", "dtype_c": "fp64", "acumulador": "fp64", "exacto": false, "motivos": [], "no_finitos": 0, "elementos_comprobados": 289, "muestreo": false, "error_abs_max": 2.220446049250313e-16, "error_rel_frobenius": 1.6061232660860193e-16, "cota": {"fp64": {"gamma_K": 1.8873791418627697e-15, "violaciones": 0}}, "veredicto": "PASS"}

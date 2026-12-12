@@ -27,7 +27,8 @@ extern "C" {
 using Clock = std::chrono::steady_clock;
 
 static volatile double g_sink = 0.0;
-static void consume(const double* p, std::size_t count) {
+template <typename T>
+static void consume(const T* p, std::size_t count) {
     if (count) g_sink = p[0] + p[count - 1];
 }
 
