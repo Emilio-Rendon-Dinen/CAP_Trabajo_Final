@@ -1,0 +1,27 @@
+{
+ "nombre": "fixture",
+ "fixture": true,
+ "maquina": "fixture-sin-M5",
+ "serie": "E1",
+ "caso": "aleatorio",
+ "tamanos": [17, 32],
+ "bloques": 3,
+ "warmups": 1,
+ "reps": 3,
+ "reps_por_n": {"32": 4},
+ "semilla_orden": 20261210,
+ "rutas": [
+  {"nombre": "falso_fp32", "ejecutable": ["{python}", "tests/fixtures/gemm_falso.py"], "impl": "bueno_fp32",
+   "dtype": "fp32", "acumulador": "fp64", "backend_solicitado": "fixture"},
+  {"nombre": "falso_fp32_2h", "ejecutable": ["{python}", "tests/fixtures/gemm_falso.py"], "impl": "bueno_fp32",
+   "hilos": 2, "dtype": "fp32", "acumulador": "fp64", "backend_solicitado": "fixture"},
+  {"nombre": "falso_fp64", "ejecutable": ["{python}", "tests/fixtures/gemm_falso.py"], "impl": "bueno_fp64",
+   "dtype": "fp64", "acumulador": "fp64", "backend_solicitado": "fixture"},
+  {"nombre": "falso_transpuesto", "ejecutable": ["{python}", "tests/fixtures/gemm_falso.py"], "impl": "transpuesto_fp32",
+   "dtype": "fp32", "backend_solicitado": "fixture"},
+  {"nombre": "falso_falla", "ejecutable": ["{python}", "tests/fixtures/gemm_falso.py"], "impl": "falla",
+   "dtype": "fp32", "backend_solicitado": "fixture"},
+  {"nombre": "falso_formato", "ejecutable": ["{python}", "tests/fixtures/gemm_falso.py"], "impl": "formato",
+   "dtype": "fp32", "backend_solicitado": "fixture"}
+ ]
+}

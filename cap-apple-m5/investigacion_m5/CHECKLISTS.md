@@ -41,15 +41,17 @@ Revisión del 11 de diciembre de 2026 tras los PR #5 y #6, sobre `main` en `077b
 - [x] **C3. Encargarse del piloto ANE.** Leer el modelo y las dos políticas de LEEME. Preparar las parejas de entradas y la tabla CPU_ONLY/CPU_AND_NE; para modelos adicionales Yide puede exportarlos en Linux. Durante la sesión del M5, Beatriz dirige las pruebas y verifica que cambiar el segundo operando cambia el resultado. Vincular informe de Xcode y traza del intervalo con la entrada correspondiente. Decidir con el equipo si procede serie con B fija. Entregar tabla donde se distinga política solicitada de hardware observado. [Piloto M5 documentado; atribución por traza sin confirmar](../results/ane/20261211-164407/CIERRE.md).
   - [x] Sesión M5 con B variable: corrección, cambio de B e intervalos de ambas políticas. Atribución por traza sin confirmar.
   - [x] El equipo aplaza la serie de B fija como experimento independiente.
-- [ ] **C4. Ejecutor y base experimental.** Escribir un ejecutor Python portable que valide procesos, alterne orden por bloque y guarde commit, parámetros, tiempos y evidencia. Los desarrollos del parser pueden utilizar CSV sintéticos marcados como fixtures; mantenerlos fuera de los resultados M5.
+  - [x] Comprobación posterior en Windows: las 14 salidas C guardadas dan los mismos hashes, errores y veredictos, y el hash del modelo coincide con el del Mac.
+- [x] **C4. Ejecutor y base experimental.** Escribir un ejecutor Python portable que valide procesos, alterne orden por bloque y guarde commit, parámetros, tiempos y evidencia. Los desarrollos del parser pueden utilizar CSV sintéticos marcados como fixtures; mantenerlos fuera de los resultados M5.
   - [x] Ejecutor implementado en la rama de campaña y utilizado con datos reales del M5. Se conservan el orden por bloques, los tiempos, los registros crudos y las huellas de código y ejecutables. [Versión utilizada][herramientas] · [Campaña piloto][camp].
-  - [ ] Integrar el ejecutor y sus dependencias de la rama de campaña en `main`. Al interpretar datos de BLIS, registrar `BLIS_NUM_THREADS` como petición. El campo de hilos observados requiere una observación independiente.
-- [ ] **C5. Energía.** A partir de logs del Mac emparejar ventanas y trabajo, convertir unidades, calcular julios y GFLOP/s/W. Probar el script con un ejemplo exacto de 2 W durante 10 s = 20 J. Rechazar dominios distintos o bloques sin cobertura. Entregar script y una tabla rastreable o motivo de N/D.
-  - [x] La versión de la rama pasa 14 controles del script de energía, incluido 2 W durante 10 s = 20 J. [Pruebas de energía][test-energia].
-  - [ ] Integrar el script y publicar una tabla por carga con potencia y tiempos alineados, o N/D con el motivo. El muestreo preliminar del Mac permite comprobar la lectura de potencia. [Muestras del piloto][potencia].
+  - [x] Ejecutor integrado. En BLIS, `BLIS_NUM_THREADS` se registra solo como petición y los hilos observados quedan vacíos. [Ejecutor](../tools/ejecutor.py) · [8 pruebas](../tests/test_ejecutor.py) · [Configuración de la campaña final](../tools/campana_m5.json) · [Cómo se lanza](CAMPANA.md).
+- [x] **C5. Energía.** A partir de logs del Mac emparejar ventanas y trabajo, convertir unidades, calcular julios y GFLOP/s/W. Probar el script con un ejemplo exacto de 2 W durante 10 s = 20 J. Rechazar dominios distintos o bloques sin cobertura. Entregar script y una tabla rastreable o motivo de N/D.
+  - [x] El script de energía pasa 15 controles, incluido 2 W durante 10 s = 20 J. [Pruebas de energía][test-energia].
+  - [x] Script integrado y tabla del piloto publicada: las 42 ejecuciones salen N/D porque ningún registro de `powermetrics` publicado cubre esa sesión. Para tener julios hace falta la captura de A6 con [energia_m5.json](../tools/energia_m5.json). [Tabla](../results/analisis/piloto-2fXKqw/energia.csv). El muestreo preliminar del Mac permite comprobar la lectura de potencia. [Muestras del piloto][potencia].
 - [ ] **C6. Gráficas y cruces.** Regenerar las gráficas y los intervalos de cruce desde un clon limpio; contrastar una fila con Yide. Entregar tabla de cobertura y evidencia, tiempos, GFLOP/s, energía y cruces o ausencia de ellos, separados por precisión, lote y política de pesos.
   - [x] Hay figuras, tabla de cobertura y cocientes del piloto. Para CPU `ikj` de un hilo frente a Metal en FP32 no se identificó un cruce estable con N=128 y 256. [Análisis piloto][analisis].
-  - [ ] Integrar el analizador, regenerar las figuras desde un clon limpio con la campaña final y contrastar una fila con Yide. Indicar la cobertura de energía y de atribución al publicar las comparaciones.
+  - [x] Analizador integrado. Figuras del piloto regeneradas desde una copia limpia, con cobertura de energía y de atribución. Las cifras de Yide coinciden al recalcularlas. [Análisis](../results/analisis/piloto-2fXKqw/LEEME.md) · [Contraste](../results/analisis/piloto-2fXKqw/CONTRASTE.md).
+  - [ ] Repetir figuras y cruces con la campaña final de A6. Con solo dos tamaños no se puede dictaminar ningún cruce.
 
 ## Reuniones y cierre de GitHub
 
@@ -72,5 +74,5 @@ Revisión del 11 de diciembre de 2026 tras los PR #5 y #6, sobre `main` en `077b
 [camp]: ../results/yide-m5-20261211/campana-2fXKqw/
 [analisis]: ../results/yide-m5-20261211/campana-2fXKqw/analisis/LEEME.md
 [herramientas]: https://github.com/Emilio-Rendon-Dinen/CAP_Trabajo_Final/tree/1e93f5de456ac3f21ef6209cdb79045286ed2136/cap-apple-m5/tools
-[test-energia]: https://github.com/Emilio-Rendon-Dinen/CAP_Trabajo_Final/blob/1e93f5de456ac3f21ef6209cdb79045286ed2136/cap-apple-m5/tests/test_energia.py
+[test-energia]: ../tests/test_energia.py
 [potencia]: ../env/powermetrics_piloto.txt

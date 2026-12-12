@@ -1,0 +1,7 @@
+referencia,candidata,dtype,tamanos,ganador_por_tamano,dictamen
+cpu_ikj_1h,cpu_omp_2h,fp32,128 256,128:cpu_omp_2h 256:cpu_omp_2h,solo 2 tamaños medidos (hacen falta al menos 4): no se puede establecer ni descartar un cruce
+cpu_ikj_1h,cpu_omp_4h,fp32,128 256,128:cpu_omp_4h 256:cpu_omp_4h,solo 2 tamaños medidos (hacen falta al menos 4): no se puede establecer ni descartar un cruce
+cpu_ikj_1h,cpu_omp_10h,fp32,128 256,128:cpu_omp_10h 256:cpu_omp_10h,solo 2 tamaños medidos (hacen falta al menos 4): no se puede establecer ni descartar un cruce
+cpu_ikj_1h,accelerate_sgemm,fp32,128 256,128:accelerate_sgemm 256:accelerate_sgemm,solo 2 tamaños medidos (hacen falta al menos 4): no se puede establecer ni descartar un cruce
+cpu_ikj_1h,metal_sgemm,fp32,128 256,128:cpu_ikj_1h 256:metal_sgemm,solo 2 tamaños medidos (hacen falta al menos 4): no se puede establecer ni descartar un cruce
+accelerate_sgemm,metal_sgemm,fp32,128 256,128:accelerate_sgemm 256:accelerate_sgemm,solo 2 tamaños medidos (hacen falta al menos 4): no se puede establecer ni descartar un cruce
