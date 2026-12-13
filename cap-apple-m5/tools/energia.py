@@ -10,12 +10,13 @@ Si el dominio no está, la cobertura es insuficiente o la validación falló, la
 
 Uso:
   python tools/energia.py --mediciones results/campana/<sesión>/mediciones.csv \\
-      --powermetrics results/campana/<sesión>/powermetrics.txt --dominio CPU+GPU+ANE
+      --powermetrics results/campana/<sesión>/powermetrics.txt[.gz] --dominio CPU+GPU+ANE
 Comando de captura recomendado (en el Mac, en otra terminal, antes de lanzar el ejecutor):
   sudo powermetrics -i 100 -s cpu_power,gpu_power,ane_power -o powermetrics.txt
 """
 import argparse
 import csv
+import gzip
 import math
 import json
 import re
@@ -132,7 +133,7 @@ def calcular(mediciones, muestras, dominio_usuario, margen_s, min_muestras, min_
         gflops = flops / t_op / 1e9
         fila.update({
             "P_media_W": p_media, "E_ventana_J": e_ventana, "t_medio_op_s": t_op,
-            "J_por_op": p_media * t_op, "GFLOPs": gflops, "GFLOPs_por_W": gflops / p_media,
+            "J_por_op": p_media * t_op, "GFLOPs": gflops, "GFLOPs_por_W": gflops / p_media if p_media else "NA",
             "fraccion_tiempo_medido": math.fsum(tiempos) * int(f0.get("reps_agregadas") or 1) / 1e9 / (fin - inicio),
         })
         if reposo:
@@ -159,7 +160,9 @@ def main():
     p.add_argument("--salida", type=Path, help="CSV de salida (por defecto energia_<dominio>.csv junto a mediciones)")
     args = p.parse_args()
 
-    muestras = leer_powermetrics(args.powermetrics.read_text(encoding="utf-8", errors="replace"))
+    abrir = gzip.open if args.powermetrics.suffix == ".gz" else open
+    with abrir(args.powermetrics, "rt", encoding="utf-8", errors="replace") as f:
+        muestras = leer_powermetrics(f.read())
     if not muestras:
         sys.exit("No hay muestras de powermetrics en el log")
     avisos = [a for s in muestras for a in s["avisos"]]
@@ -186,8 +189,8 @@ def main():
     nd = sum("motivo_ND" in f for f in filas)
     print(f"{len(muestras)} muestras · {len(reposo)} muestras de reposo · "
           f"{len(filas)} ejecuciones, {nd} N/D")
-    for a in avisos[:5]:
-        print("AVISO:", a)
+    if avisos:
+        print(f"AVISO: {len(avisos)} lecturas repetidas con otro valor; se usa la primera. Ejemplo: {avisos[0]}")
     print(f"Tabla: {salida}")
 
 

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 444" width="1220" height="444" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect width="1220" height="444" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#191919">Cociente de tiempos (&gt;1: la candidata es más rápida)</text>
+<text x="16" y="42" fill="#666666">Mediana por bloques; barra = IC 95 % bootstrap por bloques</text>
+<text x="70" y="68" font-weight="600" fill="#191919">T(accelerate_dgemm) / T(…) · fp64</text>
+<line x1="70" x2="490" y1="117.2" y2="117.2" stroke="#e6e6e6"/>
+<text x="64" y="121.2" text-anchor="end" fill="#666666">1</text>
+<text x="70.0" y="374" text-anchor="middle" fill="#666666">32</text>
+<text x="140.0" y="374" text-anchor="middle" fill="#666666">64</text>
+<text x="210.0" y="374" text-anchor="middle" fill="#666666">128</text>
+<text x="280.0" y="374" text-anchor="middle" fill="#666666">256</text>
+<text x="350.0" y="374" text-anchor="middle" fill="#666666">512</text>
+<text x="420.0" y="374" text-anchor="middle" fill="#666666">1024</text>
+<text x="490.0" y="374" text-anchor="middle" fill="#666666">2048</text>
+<line x1="70" x2="490" y1="356" y2="356" stroke="#666666"/>
+<text x="280.0" y="394" text-anchor="middle" fill="#666666">N (escala log₂)</text>
+<text transform="translate(18,216.0) rotate(-90)" text-anchor="middle" fill="#666666">T_ref / T_cand (log)</text>
+<line x1="70" x2="490" y1="117.2" y2="117.2" stroke="#666666" stroke-dasharray="4 3"/>
+<path d="M70.0,298.2 L140.0,198.2 L210.0,137.6 L280.0,119.2 L350.0,91.3 L420.0,141.4 L490.0,141.1" fill="none" stroke="#f47230" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="341.0" y2="271.8" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=32: 0.456 [0.379, 0.512] → accelerate_dgemm</title><circle cx="70.0" cy="298.2" r="8" fill="transparent"/><circle cx="70.0" cy="298.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="140.0" x2="140.0" y1="214.4" y2="179.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=64: 0.704 [0.656, 0.764] → accelerate_dgemm</title><circle cx="140.0" cy="198.2" r="8" fill="transparent"/><circle cx="140.0" cy="198.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="210.0" x2="210.0" y1="139.5" y2="136.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=128: 0.915 [0.908, 0.922] → accelerate_dgemm</title><circle cx="210.0" cy="137.6" r="8" fill="transparent"/><circle cx="210.0" cy="137.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="280.0" x2="280.0" y1="120.7" y2="112.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=256: 0.991 [0.985, 1.02] → indeterminado</title><circle cx="280.0" cy="119.2" r="8" fill="transparent"/><circle cx="280.0" cy="119.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="350.0" x2="350.0" y1="92.4" y2="91.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=512: 1.12 [1.11, 1.12] → blis_aaplmx_dgemm</title><circle cx="350.0" cy="91.3" r="8" fill="transparent"/><circle cx="350.0" cy="91.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="420.0" x2="420.0" y1="143.4" y2="139.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=1024: 0.9 [0.893, 0.908] → accelerate_dgemm</title><circle cx="420.0" cy="141.4" r="8" fill="transparent"/><circle cx="420.0" cy="141.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="141.8" y2="140.9" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=2048: 0.902 [0.899, 0.902] → accelerate_dgemm</title><circle cx="490.0" cy="141.1" r="8" fill="transparent"/><circle cx="490.0" cy="141.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<text x="500.0" y="145.1" fill="#191919">blis_aaplmx_dgemm</text>
+<text x="680" y="68" font-weight="600" fill="#191919">T(blis_cpu_dgemm) / T(…) · fp64</text>
+<line x1="680" x2="1100" y1="341.0" y2="341.0" stroke="#e6e6e6"/>
+<text x="674" y="345.0" text-anchor="end" fill="#666666">1</text>
+<text x="680.0" y="374" text-anchor="middle" fill="#666666">32</text>
+<text x="750.0" y="374" text-anchor="middle" fill="#666666">64</text>
+<text x="820.0" y="374" text-anchor="middle" fill="#666666">128</text>
+<text x="890.0" y="374" text-anchor="middle" fill="#666666">256</text>
+<text x="960.0" y="374" text-anchor="middle" fill="#666666">512</text>
+<text x="1030.0" y="374" text-anchor="middle" fill="#666666">1024</text>
+<text x="1100.0" y="374" text-anchor="middle" fill="#666666">2048</text>
+<line x1="680" x2="1100" y1="356" y2="356" stroke="#666666"/>
+<text x="890.0" y="394" text-anchor="middle" fill="#666666">N (escala log₂)</text>
+<text transform="translate(628,216.0) rotate(-90)" text-anchor="middle" fill="#666666">T_ref / T_cand (log)</text>
+<line x1="680" x2="1100" y1="341.0" y2="341.0" stroke="#666666" stroke-dasharray="4 3"/>
+<path d="M680.0,282.1 L750.0,179.2 L820.0,136.4 L890.0,108.6 L960.0,93.3 L1030.0,103.8 L1100.0,105.5" fill="none" stroke="#f47230" stroke-width="2"/>
+<line x1="680.0" x2="680.0" y1="312.5" y2="263.7" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=32: 1.63 [1.27, 1.9] → blis_aaplmx_dgemm</title><circle cx="680.0" cy="282.1" r="8" fill="transparent"/><circle cx="680.0" cy="282.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="750.0" x2="750.0" y1="181.4" y2="164.4" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=64: 3.84 [3.77, 4.35] → blis_aaplmx_dgemm</title><circle cx="750.0" cy="179.2" r="8" fill="transparent"/><circle cx="750.0" cy="179.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="820.0" x2="820.0" y1="137.0" y2="135.9" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=128: 5.48 [5.46, 5.51] → blis_aaplmx_dgemm</title><circle cx="820.0" cy="136.4" r="8" fill="transparent"/><circle cx="820.0" cy="136.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="890.0" x2="890.0" y1="109.8" y2="103.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=256: 6.91 [6.84, 7.21] → blis_aaplmx_dgemm</title><circle cx="890.0" cy="108.6" r="8" fill="transparent"/><circle cx="890.0" cy="108.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="960.0" x2="960.0" y1="93.6" y2="93.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=512: 7.85 [7.83, 7.87] → blis_aaplmx_dgemm</title><circle cx="960.0" cy="93.3" r="8" fill="transparent"/><circle cx="960.0" cy="93.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1030.0" x2="1030.0" y1="105.0" y2="103.4" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=1024: 7.19 [7.12, 7.22] → blis_aaplmx_dgemm</title><circle cx="1030.0" cy="103.8" r="8" fill="transparent"/><circle cx="1030.0" cy="103.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1100.0" x2="1100.0" y1="105.8" y2="105.3" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_dgemm N=2048: 7.1 [7.07, 7.11] → blis_aaplmx_dgemm</title><circle cx="1100.0" cy="105.5" r="8" fill="transparent"/><circle cx="1100.0" cy="105.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M680.0,183.3 L750.0,133.0 L820.0,126.0 L890.0,108.0 L960.0,106.6 L1030.0,91.2 L1100.0,93.0" fill="none" stroke="#257de0" stroke-width="2"/>
+<line x1="680.0" x2="680.0" y1="191.9" y2="180.6" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_dgemm N=32: 3.71 [3.46, 3.8] → accelerate_dgemm</title><circle cx="680.0" cy="183.3" r="8" fill="transparent"/><circle cx="680.0" cy="183.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="750.0" x2="750.0" y1="134.2" y2="126.2" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_dgemm N=64: 5.64 [5.59, 5.97] → accelerate_dgemm</title><circle cx="750.0" cy="133.0" r="8" fill="transparent"/><circle cx="750.0" cy="133.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="820.0" x2="820.0" y1="126.5" y2="125.5" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_dgemm N=128: 5.98 [5.96, 6] → accelerate_dgemm</title><circle cx="820.0" cy="126.0" r="8" fill="transparent"/><circle cx="820.0" cy="126.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="890.0" x2="890.0" y1="109.1" y2="106.6" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_dgemm N=256: 6.95 [6.88, 7.03] → accelerate_dgemm</title><circle cx="890.0" cy="108.0" r="8" fill="transparent"/><circle cx="890.0" cy="108.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="960.0" x2="960.0" y1="106.9" y2="106.3" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_dgemm N=512: 7.03 [7.01, 7.05] → accelerate_dgemm</title><circle cx="960.0" cy="106.6" r="8" fill="transparent"/><circle cx="960.0" cy="106.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1030.0" x2="1030.0" y1="91.6" y2="91.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_dgemm N=1024: 7.99 [7.96, 8] → accelerate_dgemm</title><circle cx="1030.0" cy="91.2" r="8" fill="transparent"/><circle cx="1030.0" cy="91.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1100.0" x2="1100.0" y1="93.1" y2="92.8" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_dgemm N=2048: 7.87 [7.86, 7.88] → accelerate_dgemm</title><circle cx="1100.0" cy="93.0" r="8" fill="transparent"/><circle cx="1100.0" cy="93.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="1110.0" y="97.0" fill="#191919">accelerate_dgemm</text>
+<text x="1110.0" y="111.0" fill="#191919">blis_aaplmx_dgemm</text>
+<line x1="16" x2="34" y1="410" y2="410" stroke="#257de0" stroke-width="2"/><circle cx="25" cy="410" r="4" fill="#257de0"/><text x="40" y="414" fill="#191919">accelerate_dgemm</text>
+<line x1="216" x2="234" y1="410" y2="410" stroke="#f47230" stroke-width="2"/><circle cx="225" cy="410" r="4" fill="#f47230"/><text x="240" y="414" fill="#191919">blis_aaplmx_dgemm</text>
+</svg>

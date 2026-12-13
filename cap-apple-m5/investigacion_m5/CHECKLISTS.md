@@ -46,12 +46,13 @@ Revisión del 11 de diciembre de 2026 tras los PR #5 y #6, sobre `main` en `077b
   - [x] Ejecutor implementado en la rama de campaña y utilizado con datos reales del M5. Se conservan el orden por bloques, los tiempos, los registros crudos y las huellas de código y ejecutables. [Versión utilizada][herramientas] · [Campaña piloto][camp].
   - [x] Ejecutor integrado. En BLIS, `BLIS_NUM_THREADS` se registra solo como petición y los hilos observados quedan vacíos. [Ejecutor](../tools/ejecutor.py) · [8 pruebas](../tests/test_ejecutor.py) · [Configuración de la campaña final](../tools/campana_m5.json) · [Cómo se lanza](CAMPANA.md).
 - [x] **C5. Energía.** A partir de logs del Mac emparejar ventanas y trabajo, convertir unidades, calcular julios y GFLOP/s/W. Probar el script con un ejemplo exacto de 2 W durante 10 s = 20 J. Rechazar dominios distintos o bloques sin cobertura. Entregar script y una tabla rastreable o motivo de N/D.
-  - [x] El script de energía pasa 15 controles, incluido 2 W durante 10 s = 20 J. [Pruebas de energía][test-energia].
-  - [x] Script integrado y tabla del piloto publicada: las 42 ejecuciones salen N/D porque ningún registro de `powermetrics` publicado cubre esa sesión. Para tener julios hace falta la captura de A6 con [energia_m5.json](../tools/energia_m5.json). [Tabla](../results/analisis/piloto-2fXKqw/energia.csv). El muestreo preliminar del Mac permite comprobar la lectura de potencia. [Muestras del piloto][potencia].
-- [ ] **C6. Gráficas y cruces.** Regenerar las gráficas y los intervalos de cruce desde un clon limpio; contrastar una fila con Yide. Entregar tabla de cobertura y evidencia, tiempos, GFLOP/s, energía y cruces o ausencia de ellos, separados por precisión, lote y política de pesos.
+  - [x] El script de energía pasa 16 controles, incluido 2 W durante 10 s = 20 J. [Pruebas de energía][test-energia].
+  - [x] Script integrado y tabla del piloto publicada: las 42 ejecuciones salen N/D porque ningún registro de `powermetrics` publicado cubre esa sesión. [Tabla del piloto](../results/analisis/piloto-2fXKqw/energia.csv).
+  - [x] Energía de la campaña final: 30 ejecuciones con potencia y tiempo alineados, ninguna N/D. [Tabla final](../results/analisis/final/energia/energia.csv). El muestreo preliminar del Mac permite comprobar la lectura de potencia. [Muestras del piloto][potencia].
+- [x] **C6. Gráficas y cruces.** Regenerar las gráficas y los intervalos de cruce desde un clon limpio; contrastar una fila con Yide. Entregar tabla de cobertura y evidencia, tiempos, GFLOP/s, energía y cruces o ausencia de ellos, separados por precisión, lote y política de pesos.
   - [x] Hay figuras, tabla de cobertura y cocientes del piloto. Para CPU `ikj` de un hilo frente a Metal en FP32 no se identificó un cruce estable con N=128 y 256. [Análisis piloto][analisis].
   - [x] Analizador integrado. Figuras del piloto regeneradas desde una copia limpia, con cobertura de energía y de atribución. Las cifras de Yide coinciden al recalcularlas. [Análisis](../results/analisis/piloto-2fXKqw/LEEME.md) · [Contraste](../results/analisis/piloto-2fXKqw/CONTRASTE.md).
-  - [ ] Repetir figuras y cruces con la campaña final de A6. Con solo dos tamaños no se puede dictaminar ningún cruce.
+  - [x] Figuras, cruces y energía con la campaña final, separados por precisión, y contraste con las cifras de Yide. Incluye la evidencia de cada ruta y los límites de la medida. [Resultados finales](../results/analisis/final/RESULTADOS.md).
 
 ## Reuniones y cierre de GitHub
 

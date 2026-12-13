@@ -1,3 +1,4 @@
 # El hash del modelo se calcula sobre sus bytes: sin conversión LF/CRLF en Windows.
 investigacion_m5/gemm128.mlpackage/** -text
 *.bin binary
+*.sh text eol=lf

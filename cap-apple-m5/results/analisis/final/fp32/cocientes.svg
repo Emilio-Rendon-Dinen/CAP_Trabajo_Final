@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 826" width="1220" height="826" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">
+<rect width="1220" height="826" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#191919">Cociente de tiempos (&gt;1: la candidata es más rápida)</text>
+<text x="16" y="42" fill="#666666">Mediana por bloques; barra = IC 95 % bootstrap por bloques</text>
+<text x="70" y="68" font-weight="600" fill="#191919">T(accelerate_sgemm) / T(…) · fp32</text>
+<line x1="70" x2="490" y1="318.0" y2="318.0" stroke="#e6e6e6"/>
+<text x="64" y="322.0" text-anchor="end" fill="#666666">0.001</text>
+<line x1="70" x2="490" y1="247.7" y2="247.7" stroke="#e6e6e6"/>
+<text x="64" y="251.7" text-anchor="end" fill="#666666">0.01</text>
+<line x1="70" x2="490" y1="177.3" y2="177.3" stroke="#e6e6e6"/>
+<text x="64" y="181.3" text-anchor="end" fill="#666666">0.1</text>
+<line x1="70" x2="490" y1="107.0" y2="107.0" stroke="#e6e6e6"/>
+<text x="64" y="111.0" text-anchor="end" fill="#666666">1</text>
+<text x="70.0" y="374" text-anchor="middle" fill="#666666">32</text>
+<text x="140.0" y="374" text-anchor="middle" fill="#666666">64</text>
+<text x="210.0" y="374" text-anchor="middle" fill="#666666">128</text>
+<text x="280.0" y="374" text-anchor="middle" fill="#666666">256</text>
+<text x="350.0" y="374" text-anchor="middle" fill="#666666">512</text>
+<text x="420.0" y="374" text-anchor="middle" fill="#666666">1024</text>
+<text x="490.0" y="374" text-anchor="middle" fill="#666666">2048</text>
+<line x1="70" x2="490" y1="356" y2="356" stroke="#666666"/>
+<text x="280.0" y="394" text-anchor="middle" fill="#666666">N (escala log₂)</text>
+<text transform="translate(18,216.0) rotate(-90)" text-anchor="middle" fill="#666666">T_ref / T_cand (log)</text>
+<line x1="70" x2="490" y1="107.0" y2="107.0" stroke="#666666" stroke-dasharray="4 3"/>
+<path d="M70.0,146.4 L140.0,129.0 L210.0,118.1 L280.0,114.8 L350.0,108.0 L420.0,113.2 L490.0,115.8" fill="none" stroke="#f47230" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="150.0" y2="140.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=32: 0.275 [0.245, 0.34] → accelerate_sgemm</title><circle cx="70.0" cy="146.4" r="8" fill="transparent"/><circle cx="70.0" cy="146.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="140.0" x2="140.0" y1="132.9" y2="123.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=64: 0.488 [0.429, 0.593] → accelerate_sgemm</title><circle cx="140.0" cy="129.0" r="8" fill="transparent"/><circle cx="140.0" cy="129.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="210.0" x2="210.0" y1="118.5" y2="117.6" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=128: 0.696 [0.687, 0.707] → accelerate_sgemm</title><circle cx="210.0" cy="118.1" r="8" fill="transparent"/><circle cx="210.0" cy="118.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="280.0" x2="280.0" y1="115.1" y2="112.2" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=256: 0.776 [0.768, 0.845] → accelerate_sgemm</title><circle cx="280.0" cy="114.8" r="8" fill="transparent"/><circle cx="280.0" cy="114.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="350.0" x2="350.0" y1="108.3" y2="107.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=512: 0.97 [0.959, 0.984] → indeterminado</title><circle cx="350.0" cy="108.0" r="8" fill="transparent"/><circle cx="350.0" cy="108.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="420.0" x2="420.0" y1="113.4" y2="112.8" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=1024: 0.817 [0.812, 0.827] → accelerate_sgemm</title><circle cx="420.0" cy="113.2" r="8" fill="transparent"/><circle cx="420.0" cy="113.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="116.1" y2="115.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=2048: 0.75 [0.744, 0.758] → accelerate_sgemm</title><circle cx="490.0" cy="115.8" r="8" fill="transparent"/><circle cx="490.0" cy="115.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,336.7 L140.0,308.9 L210.0,262.2 L280.0,195.7 L350.0,149.7 L420.0,121.2 L490.0,91.1" fill="none" stroke="#ec4647" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="341.0" y2="327.9" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=32: 0.000542 [0.00047, 0.000723] → accelerate_sgemm</title><circle cx="70.0" cy="336.7" r="8" fill="transparent"/><circle cx="70.0" cy="336.7" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="140.0" x2="140.0" y1="311.5" y2="302.6" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=64: 0.00135 [0.00124, 0.00165] → accelerate_sgemm</title><circle cx="140.0" cy="308.9" r="8" fill="transparent"/><circle cx="140.0" cy="308.9" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="210.0" x2="210.0" y1="262.7" y2="261.3" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=128: 0.00621 [0.00611, 0.00639] → accelerate_sgemm</title><circle cx="210.0" cy="262.2" r="8" fill="transparent"/><circle cx="210.0" cy="262.2" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="280.0" x2="280.0" y1="196.6" y2="192.9" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=256: 0.0548 [0.0532, 0.0601] → accelerate_sgemm</title><circle cx="280.0" cy="195.7" r="8" fill="transparent"/><circle cx="280.0" cy="195.7" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="350.0" x2="350.0" y1="150.4" y2="147.0" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=512: 0.247 [0.242, 0.27] → accelerate_sgemm</title><circle cx="350.0" cy="149.7" r="8" fill="transparent"/><circle cx="350.0" cy="149.7" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="420.0" x2="420.0" y1="125.2" y2="102.0" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=1024: 0.628 [0.552, 1.18] → indeterminado</title><circle cx="420.0" cy="121.2" r="8" fill="transparent"/><circle cx="420.0" cy="121.2" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="91.2" y2="91.0" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=2048: 1.68 [1.68, 1.69] → metal_sgemm</title><circle cx="490.0" cy="91.1" r="8" fill="transparent"/><circle cx="490.0" cy="91.1" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<text x="500.0" y="95.1" fill="#191919">metal_sgemm</text>
+<text x="500.0" y="119.8" fill="#191919">blis_aaplmx_sgemm</text>
+<text x="680" y="68" font-weight="600" fill="#191919">T(blis_cpu_sgemm) / T(…) · fp32</text>
+<line x1="680" x2="1100" y1="309.6" y2="309.6" stroke="#e6e6e6"/>
+<text x="674" y="313.6" text-anchor="end" fill="#666666">0.01</text>
+<line x1="680" x2="1100" y1="246.0" y2="246.0" stroke="#e6e6e6"/>
+<text x="674" y="250.0" text-anchor="end" fill="#666666">0.1</text>
+<line x1="680" x2="1100" y1="182.3" y2="182.3" stroke="#e6e6e6"/>
+<text x="674" y="186.3" text-anchor="end" fill="#666666">1</text>
+<line x1="680" x2="1100" y1="118.6" y2="118.6" stroke="#e6e6e6"/>
+<text x="674" y="122.6" text-anchor="end" fill="#666666">10</text>
+<text x="680.0" y="374" text-anchor="middle" fill="#666666">32</text>
+<text x="750.0" y="374" text-anchor="middle" fill="#666666">64</text>
+<text x="820.0" y="374" text-anchor="middle" fill="#666666">128</text>
+<text x="890.0" y="374" text-anchor="middle" fill="#666666">256</text>
+<text x="960.0" y="374" text-anchor="middle" fill="#666666">512</text>
+<text x="1030.0" y="374" text-anchor="middle" fill="#666666">1024</text>
+<text x="1100.0" y="374" text-anchor="middle" fill="#666666">2048</text>
+<line x1="680" x2="1100" y1="356" y2="356" stroke="#666666"/>
+<text x="890.0" y="394" text-anchor="middle" fill="#666666">N (escala log₂)</text>
+<text transform="translate(628,216.0) rotate(-90)" text-anchor="middle" fill="#666666">T_ref / T_cand (log)</text>
+<line x1="680" x2="1100" y1="182.3" y2="182.3" stroke="#666666" stroke-dasharray="4 3"/>
+<path d="M680.0,262.4 L750.0,231.6 L820.0,196.9 L890.0,177.2 L960.0,174.2 L1030.0,175.6 L1100.0,175.9" fill="none" stroke="#ee7fac" stroke-width="2"/>
+<line x1="680.0" x2="680.0" y1="264.9" y2="257.9" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=32: 0.0553 [0.0505, 0.0649] → blis_cpu_sgemm</title><circle cx="680.0" cy="262.4" r="8" fill="transparent"/><circle cx="680.0" cy="262.4" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="750.0" x2="750.0" y1="233.9" y2="230.1" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=64: 0.168 [0.155, 0.178] → blis_cpu_sgemm</title><circle cx="750.0" cy="231.6" r="8" fill="transparent"/><circle cx="750.0" cy="231.6" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="820.0" x2="820.0" y1="197.7" y2="195.2" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=128: 0.59 [0.573, 0.627] → blis_cpu_sgemm</title><circle cx="820.0" cy="196.9" r="8" fill="transparent"/><circle cx="820.0" cy="196.9" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="890.0" x2="890.0" y1="177.6" y2="176.8" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=256: 1.2 [1.18, 1.22] → cpu_omp_10h</title><circle cx="890.0" cy="177.2" r="8" fill="transparent"/><circle cx="890.0" cy="177.2" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="960.0" x2="960.0" y1="174.3" y2="174.1" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=512: 1.34 [1.33, 1.34] → cpu_omp_10h</title><circle cx="960.0" cy="174.2" r="8" fill="transparent"/><circle cx="960.0" cy="174.2" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1030.0" x2="1030.0" y1="175.9" y2="175.4" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=1024: 1.27 [1.26, 1.28] → cpu_omp_10h</title><circle cx="1030.0" cy="175.6" r="8" fill="transparent"/><circle cx="1030.0" cy="175.6" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1100.0" x2="1100.0" y1="176.4" y2="175.8" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=2048: 1.26 [1.24, 1.27] → cpu_omp_10h</title><circle cx="1100.0" cy="175.9" r="8" fill="transparent"/><circle cx="1100.0" cy="175.9" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M680.0,167.6 L750.0,138.9 L820.0,126.6 L890.0,117.5 L960.0,113.7 L1030.0,112.1 L1100.0,113.6" fill="none" stroke="#f47230" stroke-width="2"/>
+<line x1="680.0" x2="680.0" y1="168.8" y2="159.9" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=32: 1.7 [1.63, 2.25] → blis_aaplmx_sgemm</title><circle cx="680.0" cy="167.6" r="8" fill="transparent"/><circle cx="680.0" cy="167.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="750.0" x2="750.0" y1="143.6" y2="135.2" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=64: 4.8 [4.06, 5.49] → blis_aaplmx_sgemm</title><circle cx="750.0" cy="138.9" r="8" fill="transparent"/><circle cx="750.0" cy="138.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="820.0" x2="820.0" y1="126.8" y2="126.3" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=128: 7.49 [7.43, 7.56] → blis_aaplmx_sgemm</title><circle cx="820.0" cy="126.6" r="8" fill="transparent"/><circle cx="820.0" cy="126.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="890.0" x2="890.0" y1="117.6" y2="116.4" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=256: 10.4 [10.4, 10.8] → blis_aaplmx_sgemm</title><circle cx="890.0" cy="117.5" r="8" fill="transparent"/><circle cx="890.0" cy="117.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="960.0" x2="960.0" y1="114.2" y2="113.6" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=512: 11.9 [11.8, 12] → blis_aaplmx_sgemm</title><circle cx="960.0" cy="113.7" r="8" fill="transparent"/><circle cx="960.0" cy="113.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1030.0" x2="1030.0" y1="112.3" y2="111.7" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=1024: 12.7 [12.6, 12.8] → blis_aaplmx_sgemm</title><circle cx="1030.0" cy="112.1" r="8" fill="transparent"/><circle cx="1030.0" cy="112.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1100.0" x2="1100.0" y1="113.7" y2="113.2" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=2048: 12 [11.9, 12.2] → blis_aaplmx_sgemm</title><circle cx="1100.0" cy="113.6" r="8" fill="transparent"/><circle cx="1100.0" cy="113.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M680.0,339.9 L750.0,304.0 L820.0,257.2 L890.0,191.0 L960.0,151.9 L1030.0,120.6 L1100.0,91.1" fill="none" stroke="#ec4647" stroke-width="2"/>
+<line x1="680.0" x2="680.0" y1="341.0" y2="329.8" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=32: 0.00334 [0.00322, 0.00482] → blis_cpu_sgemm</title><circle cx="680.0" cy="339.9" r="8" fill="transparent"/><circle cx="680.0" cy="339.9" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="750.0" x2="750.0" y1="305.2" y2="294.7" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=64: 0.0123 [0.0117, 0.0172] → blis_cpu_sgemm</title><circle cx="750.0" cy="304.0" r="8" fill="transparent"/><circle cx="750.0" cy="304.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="820.0" x2="820.0" y1="257.5" y2="256.4" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=128: 0.0667 [0.0658, 0.0685] → blis_cpu_sgemm</title><circle cx="820.0" cy="257.2" r="8" fill="transparent"/><circle cx="820.0" cy="257.2" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="890.0" x2="890.0" y1="191.6" y2="189.5" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=256: 0.729 [0.715, 0.771] → blis_cpu_sgemm</title><circle cx="890.0" cy="191.0" r="8" fill="transparent"/><circle cx="890.0" cy="191.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="960.0" x2="960.0" y1="152.2" y2="149.5" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=512: 3.01 [2.97, 3.28] → metal_sgemm</title><circle cx="960.0" cy="151.9" r="8" fill="transparent"/><circle cx="960.0" cy="151.9" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1030.0" x2="1030.0" y1="124.1" y2="102.1" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=1024: 9.3 [8.19, 18.2] → metal_sgemm</title><circle cx="1030.0" cy="120.6" r="8" fill="transparent"/><circle cx="1030.0" cy="120.6" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1100.0" x2="1100.0" y1="91.1" y2="91.0" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=2048: 27.1 [27.1, 27.2] → metal_sgemm</title><circle cx="1100.0" cy="91.1" r="8" fill="transparent"/><circle cx="1100.0" cy="91.1" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<text x="1110.0" y="95.1" fill="#191919">metal_sgemm</text>
+<text x="1110.0" y="117.6" fill="#191919">blis_aaplmx_sgemm</text>
+<text x="1110.0" y="179.9" fill="#191919">cpu_omp_10h</text>
+<text x="70" y="432" font-weight="600" fill="#191919">T(cpu_ikj_1h) / T(…) · fp32</text>
+<line x1="70" x2="490" y1="692.4" y2="692.4" stroke="#e6e6e6"/>
+<text x="64" y="696.4" text-anchor="end" fill="#666666">0.01</text>
+<line x1="70" x2="490" y1="633.1" y2="633.1" stroke="#e6e6e6"/>
+<text x="64" y="637.1" text-anchor="end" fill="#666666">0.1</text>
+<line x1="70" x2="490" y1="573.8" y2="573.8" stroke="#e6e6e6"/>
+<text x="64" y="577.8" text-anchor="end" fill="#666666">1</text>
+<line x1="70" x2="490" y1="514.4" y2="514.4" stroke="#e6e6e6"/>
+<text x="64" y="518.4" text-anchor="end" fill="#666666">10</text>
+<line x1="70" x2="490" y1="455.1" y2="455.1" stroke="#e6e6e6"/>
+<text x="64" y="459.1" text-anchor="end" fill="#666666">100</text>
+<text x="70.0" y="738" text-anchor="middle" fill="#666666">32</text>
+<text x="140.0" y="738" text-anchor="middle" fill="#666666">64</text>
+<text x="210.0" y="738" text-anchor="middle" fill="#666666">128</text>
+<text x="280.0" y="738" text-anchor="middle" fill="#666666">256</text>
+<text x="350.0" y="738" text-anchor="middle" fill="#666666">512</text>
+<text x="420.0" y="738" text-anchor="middle" fill="#666666">1024</text>
+<text x="490.0" y="738" text-anchor="middle" fill="#666666">2048</text>
+<line x1="70" x2="490" y1="720" y2="720" stroke="#666666"/>
+<text x="280.0" y="758" text-anchor="middle" fill="#666666">N (escala log₂)</text>
+<text transform="translate(18,580.0) rotate(-90)" text-anchor="middle" fill="#666666">T_ref / T_cand (log)</text>
+<line x1="70" x2="490" y1="573.8" y2="573.8" stroke="#666666" stroke-dasharray="4 3"/>
+<path d="M70.0,598.6 L140.0,574.3 L210.0,560.7 L280.0,556.6 L350.0,556.4 L420.0,556.3 L490.0,556.3" fill="none" stroke="#008a17" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="599.7" y2="597.1" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_2h N=32: 0.381 [0.365, 0.404] → cpu_ikj_1h</title><circle cx="70.0" cy="598.6" r="8" fill="transparent"/><circle cx="70.0" cy="598.6" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="140.0" x2="140.0" y1="576.7" y2="573.2" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_2h N=64: 0.978 [0.89, 1.02] → indeterminado</title><circle cx="140.0" cy="574.3" r="8" fill="transparent"/><circle cx="140.0" cy="574.3" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="210.0" x2="210.0" y1="563.8" y2="560.3" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_2h N=128: 1.66 [1.47, 1.68] → cpu_omp_2h</title><circle cx="210.0" cy="560.7" r="8" fill="transparent"/><circle cx="210.0" cy="560.7" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="280.0" x2="280.0" y1="556.7" y2="556.3" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_2h N=256: 1.95 [1.94, 1.97] → cpu_omp_2h</title><circle cx="280.0" cy="556.6" r="8" fill="transparent"/><circle cx="280.0" cy="556.6" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="350.0" x2="350.0" y1="556.4" y2="556.4" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_2h N=512: 1.96 [1.96, 1.96] → cpu_omp_2h</title><circle cx="350.0" cy="556.4" r="8" fill="transparent"/><circle cx="350.0" cy="556.4" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="420.0" x2="420.0" y1="556.4" y2="556.3" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_2h N=1024: 1.97 [1.96, 1.97] → cpu_omp_2h</title><circle cx="420.0" cy="556.3" r="8" fill="transparent"/><circle cx="420.0" cy="556.3" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="556.3" y2="556.3" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_2h N=2048: 1.97 [1.97, 1.97] → cpu_omp_2h</title><circle cx="490.0" cy="556.3" r="8" fill="transparent"/><circle cx="490.0" cy="556.3" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,604.0 L140.0,569.8 L210.0,549.1 L280.0,540.0 L350.0,538.9 L420.0,541.2 L490.0,542.3" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="605.2" y2="602.2" stroke="#6a4ce2" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_4h N=32: 0.309 [0.295, 0.331] → cpu_ikj_1h</title><circle cx="70.0" cy="604.0" r="8" fill="transparent"/><circle cx="70.0" cy="604.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="140.0" x2="140.0" y1="575.8" y2="567.3" stroke="#6a4ce2" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_4h N=64: 1.17 [0.925, 1.28] → indeterminado</title><circle cx="140.0" cy="569.8" r="8" fill="transparent"/><circle cx="140.0" cy="569.8" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="210.0" x2="210.0" y1="549.3" y2="548.9" stroke="#6a4ce2" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_4h N=128: 2.61 [2.58, 2.63] → cpu_omp_4h</title><circle cx="210.0" cy="549.1" r="8" fill="transparent"/><circle cx="210.0" cy="549.1" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="280.0" x2="280.0" y1="540.1" y2="539.7" stroke="#6a4ce2" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_4h N=256: 3.7 [3.7, 3.75] → cpu_omp_4h</title><circle cx="280.0" cy="540.0" r="8" fill="transparent"/><circle cx="280.0" cy="540.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="350.0" x2="350.0" y1="538.9" y2="538.8" stroke="#6a4ce2" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_4h N=512: 3.87 [3.86, 3.88] → cpu_omp_4h</title><circle cx="350.0" cy="538.9" r="8" fill="transparent"/><circle cx="350.0" cy="538.9" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="420.0" x2="420.0" y1="541.8" y2="541.1" stroke="#6a4ce2" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_4h N=1024: 3.54 [3.46, 3.55] → cpu_omp_4h</title><circle cx="420.0" cy="541.2" r="8" fill="transparent"/><circle cx="420.0" cy="541.2" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="542.3" y2="542.2" stroke="#6a4ce2" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_4h N=2048: 3.39 [3.39, 3.4] → cpu_omp_4h</title><circle cx="490.0" cy="542.3" r="8" fill="transparent"/><circle cx="490.0" cy="542.3" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,632.4 L140.0,589.6 L210.0,561.6 L280.0,537.1 L350.0,533.2 L420.0,533.9 L490.0,534.1" fill="none" stroke="#ee7fac" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="634.2" y2="628.2" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=32: 0.103 [0.0958, 0.121] → cpu_ikj_1h</title><circle cx="70.0" cy="632.4" r="8" fill="transparent"/><circle cx="70.0" cy="632.4" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="140.0" x2="140.0" y1="592.6" y2="588.3" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=64: 0.541 [0.482, 0.569] → cpu_ikj_1h</title><circle cx="140.0" cy="589.6" r="8" fill="transparent"/><circle cx="140.0" cy="589.6" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="210.0" x2="210.0" y1="562.4" y2="560.6" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=128: 1.6 [1.55, 1.67] → cpu_omp_10h</title><circle cx="210.0" cy="561.6" r="8" fill="transparent"/><circle cx="210.0" cy="561.6" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="280.0" x2="280.0" y1="537.7" y2="536.7" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=256: 4.14 [4.06, 4.21] → cpu_omp_10h</title><circle cx="280.0" cy="537.1" r="8" fill="transparent"/><circle cx="280.0" cy="537.1" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="350.0" x2="350.0" y1="533.3" y2="533.1" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=512: 4.83 [4.8, 4.85] → cpu_omp_10h</title><circle cx="350.0" cy="533.2" r="8" fill="transparent"/><circle cx="350.0" cy="533.2" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="420.0" x2="420.0" y1="534.1" y2="533.7" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=1024: 4.7 [4.66, 4.73] → cpu_omp_10h</title><circle cx="420.0" cy="533.9" r="8" fill="transparent"/><circle cx="420.0" cy="533.9" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="534.6" y2="534.0" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h N=2048: 4.65 [4.57, 4.68] → cpu_omp_10h</title><circle cx="490.0" cy="534.1" r="8" fill="transparent"/><circle cx="490.0" cy="534.1" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,557.2 L140.0,544.7 L210.0,548.1 L280.0,541.7 L350.0,540.7 L420.0,540.2 L490.0,540.1" fill="none" stroke="#00b894" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="558.0" y2="556.2" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_cpu_sgemm N=32: 1.9 [1.84, 1.98] → blis_cpu_sgemm</title><circle cx="70.0" cy="557.2" r="8" fill="transparent"/><circle cx="70.0" cy="557.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="140.0" x2="140.0" y1="545.4" y2="543.2" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_cpu_sgemm N=64: 3.09 [3, 3.28] → blis_cpu_sgemm</title><circle cx="140.0" cy="544.7" r="8" fill="transparent"/><circle cx="140.0" cy="544.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="210.0" x2="210.0" y1="548.4" y2="547.8" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_cpu_sgemm N=128: 2.71 [2.68, 2.74] → blis_cpu_sgemm</title><circle cx="210.0" cy="548.1" r="8" fill="transparent"/><circle cx="210.0" cy="548.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="280.0" x2="280.0" y1="542.0" y2="541.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_cpu_sgemm N=256: 3.47 [3.43, 3.57] → blis_cpu_sgemm</title><circle cx="280.0" cy="541.7" r="8" fill="transparent"/><circle cx="280.0" cy="541.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="350.0" x2="350.0" y1="540.7" y2="540.7" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_cpu_sgemm N=512: 3.61 [3.6, 3.61] → blis_cpu_sgemm</title><circle cx="350.0" cy="540.7" r="8" fill="transparent"/><circle cx="350.0" cy="540.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="420.0" x2="420.0" y1="540.2" y2="540.1" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_cpu_sgemm N=1024: 3.68 [3.67, 3.69] → blis_cpu_sgemm</title><circle cx="420.0" cy="540.2" r="8" fill="transparent"/><circle cx="420.0" cy="540.2" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="540.1" y2="540.1" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_cpu_sgemm N=2048: 3.69 [3.69, 3.7] → blis_cpu_sgemm</title><circle cx="490.0" cy="540.1" r="8" fill="transparent"/><circle cx="490.0" cy="540.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,543.5 L140.0,503.4 L210.0,496.2 L280.0,481.2 L350.0,476.8 L420.0,474.7 L490.0,476.0" fill="none" stroke="#f47230" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="544.7" y2="536.7" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=32: 3.24 [3.09, 4.21] → blis_aaplmx_sgemm</title><circle cx="70.0" cy="543.5" r="8" fill="transparent"/><circle cx="70.0" cy="543.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="140.0" x2="140.0" y1="508.6" y2="501.5" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=64: 15.3 [12.5, 16.5] → blis_aaplmx_sgemm</title><circle cx="140.0" cy="503.4" r="8" fill="transparent"/><circle cx="140.0" cy="503.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="210.0" x2="210.0" y1="496.5" y2="496.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=128: 20.3 [20.1, 20.5] → blis_aaplmx_sgemm</title><circle cx="210.0" cy="496.2" r="8" fill="transparent"/><circle cx="210.0" cy="496.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="280.0" x2="280.0" y1="481.3" y2="480.6" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=256: 36.2 [36.1, 37.2] → blis_aaplmx_sgemm</title><circle cx="280.0" cy="481.2" r="8" fill="transparent"/><circle cx="280.0" cy="481.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="350.0" x2="350.0" y1="477.3" y2="476.7" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=512: 43.1 [42.3, 43.2] → blis_aaplmx_sgemm</title><circle cx="350.0" cy="476.8" r="8" fill="transparent"/><circle cx="350.0" cy="476.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="420.0" x2="420.0" y1="474.9" y2="474.4" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=1024: 46.7 [46.3, 47.2] → blis_aaplmx_sgemm</title><circle cx="420.0" cy="474.7" r="8" fill="transparent"/><circle cx="420.0" cy="474.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="476.2" y2="475.6" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>blis_aaplmx_sgemm N=2048: 44.4 [44.1, 45.1] → blis_aaplmx_sgemm</title><circle cx="490.0" cy="476.0" r="8" fill="transparent"/><circle cx="490.0" cy="476.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,509.0 L140.0,487.0 L210.0,486.9 L280.0,474.7 L350.0,476.3 L420.0,469.6 L490.0,468.5" fill="none" stroke="#257de0" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="511.3" y2="507.3" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_sgemm N=32: 12.3 [11.3, 13.2] → accelerate_sgemm</title><circle cx="70.0" cy="509.0" r="8" fill="transparent"/><circle cx="70.0" cy="509.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="140.0" x2="140.0" y1="488.3" y2="484.9" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_sgemm N=64: 29 [27.5, 31.4] → accelerate_sgemm</title><circle cx="140.0" cy="487.0" r="8" fill="transparent"/><circle cx="140.0" cy="487.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="210.0" x2="210.0" y1="487.1" y2="486.5" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_sgemm N=128: 29.1 [28.8, 29.5] → accelerate_sgemm</title><circle cx="210.0" cy="486.9" r="8" fill="transparent"/><circle cx="210.0" cy="486.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="280.0" x2="280.0" y1="476.4" y2="474.5" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_sgemm N=256: 46.7 [43.7, 47] → accelerate_sgemm</title><circle cx="280.0" cy="474.7" r="8" fill="transparent"/><circle cx="280.0" cy="474.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="350.0" x2="350.0" y1="476.4" y2="475.9" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_sgemm N=512: 43.9 [43.6, 44.5] → accelerate_sgemm</title><circle cx="350.0" cy="476.3" r="8" fill="transparent"/><circle cx="350.0" cy="476.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="420.0" x2="420.0" y1="469.6" y2="469.4" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_sgemm N=1024: 57 [56.9, 57.4] → accelerate_sgemm</title><circle cx="420.0" cy="469.6" r="8" fill="transparent"/><circle cx="420.0" cy="469.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="468.5" y2="468.4" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<g><title>accelerate_sgemm N=2048: 59.5 [59.4, 59.6] → accelerate_sgemm</title><circle cx="490.0" cy="468.5" r="8" fill="transparent"/><circle cx="490.0" cy="468.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,704.4 L140.0,657.4 L210.0,617.7 L280.0,549.6 L350.0,512.4 L420.0,482.7 L490.0,455.0" fill="none" stroke="#ec4647" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="705.0" y2="695.4" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=32: 0.00629 [0.00614, 0.00891] → cpu_ikj_1h</title><circle cx="70.0" cy="704.4" r="8" fill="transparent"/><circle cx="70.0" cy="704.4" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="140.0" x2="140.0" y1="660.1" y2="649.2" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=64: 0.039 [0.035, 0.0535] → cpu_ikj_1h</title><circle cx="140.0" cy="657.4" r="8" fill="transparent"/><circle cx="140.0" cy="657.4" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="210.0" x2="210.0" y1="617.9" y2="617.6" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=128: 0.181 [0.18, 0.182] → cpu_ikj_1h</title><circle cx="210.0" cy="617.7" r="8" fill="transparent"/><circle cx="210.0" cy="617.7" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="280.0" x2="280.0" y1="550.2" y2="549.0" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=256: 2.55 [2.5, 2.61] → metal_sgemm</title><circle cx="280.0" cy="549.6" r="8" fill="transparent"/><circle cx="280.0" cy="549.6" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="350.0" x2="350.0" y1="512.6" y2="510.1" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=512: 10.8 [10.7, 11.8] → metal_sgemm</title><circle cx="350.0" cy="512.4" r="8" fill="transparent"/><circle cx="350.0" cy="512.4" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="420.0" x2="420.0" y1="486.3" y2="465.4" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=1024: 34.2 [29.8, 67.1] → metal_sgemm</title><circle cx="420.0" cy="482.7" r="8" fill="transparent"/><circle cx="420.0" cy="482.7" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="455.1" y2="455.0" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=2048: 100 [100, 100] → metal_sgemm</title><circle cx="490.0" cy="455.0" r="8" fill="transparent"/><circle cx="490.0" cy="455.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<text x="680" y="432" font-weight="600" fill="#191919">T(cpu_omp_10h) / T(…) · fp32</text>
+<line x1="680" x2="1100" y1="677.3" y2="677.3" stroke="#e6e6e6"/>
+<text x="674" y="681.3" text-anchor="end" fill="#666666">0.1</text>
+<line x1="680" x2="1100" y1="582.4" y2="582.4" stroke="#e6e6e6"/>
+<text x="674" y="586.4" text-anchor="end" fill="#666666">1</text>
+<line x1="680" x2="1100" y1="487.5" y2="487.5" stroke="#e6e6e6"/>
+<text x="674" y="491.5" text-anchor="end" fill="#666666">10</text>
+<text x="680.0" y="738" text-anchor="middle" fill="#666666">32</text>
+<text x="750.0" y="738" text-anchor="middle" fill="#666666">64</text>
+<text x="820.0" y="738" text-anchor="middle" fill="#666666">128</text>
+<text x="890.0" y="738" text-anchor="middle" fill="#666666">256</text>
+<text x="960.0" y="738" text-anchor="middle" fill="#666666">512</text>
+<text x="1030.0" y="738" text-anchor="middle" fill="#666666">1024</text>
+<text x="1100.0" y="738" text-anchor="middle" fill="#666666">2048</text>
+<line x1="680" x2="1100" y1="720" y2="720" stroke="#666666"/>
+<text x="890.0" y="758" text-anchor="middle" fill="#666666">N (escala log₂)</text>
+<text transform="translate(628,580.0) rotate(-90)" text-anchor="middle" fill="#666666">T_ref / T_cand (log)</text>
+<line x1="680" x2="1100" y1="582.4" y2="582.4" stroke="#666666" stroke-dasharray="4 3"/>
+<path d="M680.0,697.6 L750.0,688.3 L820.0,673.1 L890.0,602.7 L960.0,549.0 L1030.0,500.1 L1100.0,455.9" fill="none" stroke="#ec4647" stroke-width="2"/>
+<line x1="680.0" x2="680.0" y1="705.0" y2="680.1" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=32: 0.061 [0.051, 0.0934] → cpu_omp_10h</title><circle cx="680.0" cy="697.6" r="8" fill="transparent"/><circle cx="680.0" cy="697.6" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="750.0" x2="750.0" y1="690.8" y2="677.8" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=64: 0.0766 [0.0719, 0.0987] → cpu_omp_10h</title><circle cx="750.0" cy="688.3" r="8" fill="transparent"/><circle cx="750.0" cy="688.3" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="820.0" x2="820.0" y1="674.0" y2="670.4" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=128: 0.111 [0.108, 0.118] → cpu_omp_10h</title><circle cx="820.0" cy="673.1" r="8" fill="transparent"/><circle cx="820.0" cy="673.1" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="890.0" x2="890.0" y1="603.5" y2="600.3" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=256: 0.611 [0.599, 0.647] → cpu_omp_10h</title><circle cx="890.0" cy="602.7" r="8" fill="transparent"/><circle cx="890.0" cy="602.7" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="960.0" x2="960.0" y1="549.6" y2="545.8" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=512: 2.24 [2.21, 2.43] → metal_sgemm</title><circle cx="960.0" cy="549.0" r="8" fill="transparent"/><circle cx="960.0" cy="549.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1030.0" x2="1030.0" y1="504.5" y2="472.8" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=1024: 7.36 [6.61, 14.3] → metal_sgemm</title><circle cx="1030.0" cy="500.1" r="8" fill="transparent"/><circle cx="1030.0" cy="500.1" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="1100.0" x2="1100.0" y1="456.1" y2="455.0" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm N=2048: 21.5 [21.4, 22] → metal_sgemm</title><circle cx="1100.0" cy="455.9" r="8" fill="transparent"/><circle cx="1100.0" cy="455.9" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<text x="1110.0" y="459.9" fill="#191919">metal_sgemm</text>
+<line x1="16" x2="34" y1="774" y2="774" stroke="#257de0" stroke-width="2"/><circle cx="25" cy="774" r="4" fill="#257de0"/><text x="40" y="778" fill="#191919">accelerate_sgemm</text>
+<line x1="216" x2="234" y1="774" y2="774" stroke="#f47230" stroke-width="2"/><circle cx="225" cy="774" r="4" fill="#f47230"/><text x="240" y="778" fill="#191919">blis_aaplmx_sgemm</text>
+<line x1="416" x2="434" y1="774" y2="774" stroke="#00b894" stroke-width="2"/><circle cx="425" cy="774" r="4" fill="#00b894"/><text x="440" y="778" fill="#191919">blis_cpu_sgemm</text>
+<line x1="616" x2="634" y1="774" y2="774" stroke="#ee7fac" stroke-width="2"/><circle cx="625" cy="774" r="4" fill="#ee7fac"/><text x="640" y="778" fill="#191919">cpu_omp_10h</text>
+<line x1="816" x2="834" y1="774" y2="774" stroke="#008a17" stroke-width="2"/><circle cx="825" cy="774" r="4" fill="#008a17"/><text x="840" y="778" fill="#191919">cpu_omp_2h</text>
+<line x1="1016" x2="1034" y1="774" y2="774" stroke="#6a4ce2" stroke-width="2"/><circle cx="1025" cy="774" r="4" fill="#6a4ce2"/><text x="1040" y="778" fill="#191919">cpu_omp_4h</text>
+<line x1="16" x2="34" y1="792" y2="792" stroke="#ec4647" stroke-width="2"/><circle cx="25" cy="792" r="4" fill="#ec4647"/><text x="40" y="796" fill="#191919">metal_sgemm</text>
+</svg>

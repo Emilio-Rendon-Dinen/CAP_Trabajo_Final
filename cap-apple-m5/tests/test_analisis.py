@@ -17,6 +17,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "tools"))
+from analisis import dictamen_cruce  # noqa: E402
 from ejecutor import COLUMNAS  # noqa: E402
 
 TAMANOS = [32, 64, 128, 256, 512, 1024]
@@ -74,6 +75,11 @@ with tempfile.TemporaryDirectory() as tmp:
     rapida = cruces.get(("cpu_sintetica", "doble_rapida"))
     comprobar("ruta que gana siempre → sin cruce, censura inferior", rapida and "censura inferior" in rapida["dictamen"],
               rapida and rapida["dictamen"])
+    def dictar(*ganan):
+        return dictamen_cruce([{"n": 32 * 2 ** i, "gana": g, "dtype": "fp32"} for i, g in enumerate(ganan)], "a", "b")["dictamen"]
+    texto = dictar("a", "a", "a", "indeterminado", "b")
+    comprobar("victoria solo en el último tamaño → sin cruce, pero se dice", "sin cruce estable" in texto
+              and "N=512 gana b" in texto and "último medido" in texto, texto)
     resumen = {(f["ruta"], f["n"]): f for f in csv.DictReader(open(tmp / "a1" / "resumen.csv", encoding="utf-8"))}
     f = resumen[("cpu_sintetica", "1024")]
     esperado = 2 * 1024 ** 3 / (1e3 + 1024 ** 3 / 10)

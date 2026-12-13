@@ -1,0 +1,8 @@
+ruta,dtype,lote,b_fija,n,ejecuciones,validas,pass_acum_fp16,fallos,motivos_fallo,backend_solicitado,backend_observado,nivel_evidencia,enlace_traza,estado
+metal_gemm_fp16,fp16,1,0,32,10,10,0,0,,Metal/MPS,sin_verificar,llamada_publica,,medido
+metal_gemm_fp16,fp16,1,0,64,10,10,0,0,,Metal/MPS,sin_verificar,llamada_publica,,medido
+metal_gemm_fp16,fp16,1,0,128,10,10,0,0,,Metal/MPS,sin_verificar,llamada_publica,,medido
+metal_gemm_fp16,fp16,1,0,256,10,10,0,0,,Metal/MPS,sin_verificar,llamada_publica,,medido
+metal_gemm_fp16,fp16,1,0,512,10,10,0,0,,Metal/MPS,sin_verificar,llamada_publica,,medido
+metal_gemm_fp16,fp16,1,0,1024,10,10,0,0,,Metal/MPS,sin_verificar,llamada_publica,,medido
+metal_gemm_fp16,fp16,1,0,2048,10,10,0,0,,Metal/MPS,sin_verificar,llamada_publica,,medido

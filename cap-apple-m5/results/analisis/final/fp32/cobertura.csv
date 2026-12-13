@@ -1,0 +1,57 @@
+ruta,dtype,lote,b_fija,n,ejecuciones,validas,pass_acum_fp16,fallos,motivos_fallo,backend_solicitado,backend_observado,nivel_evidencia,enlace_traza,estado
+accelerate_sgemm,fp32,1,0,32,10,10,0,0,,Accelerate,"Accelerate, interno desconocido",llamada_publica,,medido
+accelerate_sgemm,fp32,1,0,64,10,10,0,0,,Accelerate,"Accelerate, interno desconocido",llamada_publica,,medido
+accelerate_sgemm,fp32,1,0,128,10,10,0,0,,Accelerate,"Accelerate, interno desconocido",llamada_publica,,medido
+accelerate_sgemm,fp32,1,0,256,10,10,0,0,,Accelerate,"Accelerate, interno desconocido",llamada_publica,,medido
+accelerate_sgemm,fp32,1,0,512,10,10,0,0,,Accelerate,"Accelerate, interno desconocido",llamada_publica,,medido
+accelerate_sgemm,fp32,1,0,1024,10,10,0,0,,Accelerate,"Accelerate, interno desconocido",llamada_publica,,medido
+accelerate_sgemm,fp32,1,0,2048,10,10,0,0,,Accelerate,"Accelerate, interno desconocido",llamada_publica,,medido
+blis_aaplmx_sgemm,fp32,1,0,32,10,10,0,0,,BLIS-aaplmx,kernel aaplmx,"LLDB en N=17, 128 y 1536; AMX_FMA64 vista solo en FP64 N=1536",results/yide-m5-20261211/blis-amx-gQFmck/resumen_lldb_amx.txt,medido
+blis_aaplmx_sgemm,fp32,1,0,64,10,10,0,0,,BLIS-aaplmx,kernel aaplmx,"LLDB en N=17, 128 y 1536; AMX_FMA64 vista solo en FP64 N=1536",results/yide-m5-20261211/blis-amx-gQFmck/resumen_lldb_amx.txt,medido
+blis_aaplmx_sgemm,fp32,1,0,128,10,10,0,0,,BLIS-aaplmx,kernel aaplmx,"LLDB en N=17, 128 y 1536; AMX_FMA64 vista solo en FP64 N=1536",results/yide-m5-20261211/blis-amx-gQFmck/resumen_lldb_amx.txt,medido
+blis_aaplmx_sgemm,fp32,1,0,256,10,10,0,0,,BLIS-aaplmx,kernel aaplmx,"LLDB en N=17, 128 y 1536; AMX_FMA64 vista solo en FP64 N=1536",results/yide-m5-20261211/blis-amx-gQFmck/resumen_lldb_amx.txt,medido
+blis_aaplmx_sgemm,fp32,1,0,512,10,10,0,0,,BLIS-aaplmx,kernel aaplmx,"LLDB en N=17, 128 y 1536; AMX_FMA64 vista solo en FP64 N=1536",results/yide-m5-20261211/blis-amx-gQFmck/resumen_lldb_amx.txt,medido
+blis_aaplmx_sgemm,fp32,1,0,1024,10,10,0,0,,BLIS-aaplmx,kernel aaplmx,"LLDB en N=17, 128 y 1536; AMX_FMA64 vista solo en FP64 N=1536",results/yide-m5-20261211/blis-amx-gQFmck/resumen_lldb_amx.txt,medido
+blis_aaplmx_sgemm,fp32,1,0,2048,10,10,0,0,,BLIS-aaplmx,kernel aaplmx,"LLDB en N=17, 128 y 1536; AMX_FMA64 vista solo en FP64 N=1536",results/yide-m5-20261211/blis-amx-gQFmck/resumen_lldb_amx.txt,medido
+blis_cpu_sgemm,fp32,1,0,32,10,10,0,0,,BLIS-firestorm,"CPU, kernel armv8a","LLDB en N=17, 128 y 1536",results/yide-m5-20261211/blis-cpu-QdRtIb/resumen_lldb_cpu.txt,medido
+blis_cpu_sgemm,fp32,1,0,64,10,10,0,0,,BLIS-firestorm,"CPU, kernel armv8a","LLDB en N=17, 128 y 1536",results/yide-m5-20261211/blis-cpu-QdRtIb/resumen_lldb_cpu.txt,medido
+blis_cpu_sgemm,fp32,1,0,128,10,10,0,0,,BLIS-firestorm,"CPU, kernel armv8a","LLDB en N=17, 128 y 1536",results/yide-m5-20261211/blis-cpu-QdRtIb/resumen_lldb_cpu.txt,medido
+blis_cpu_sgemm,fp32,1,0,256,10,10,0,0,,BLIS-firestorm,"CPU, kernel armv8a","LLDB en N=17, 128 y 1536",results/yide-m5-20261211/blis-cpu-QdRtIb/resumen_lldb_cpu.txt,medido
+blis_cpu_sgemm,fp32,1,0,512,10,10,0,0,,BLIS-firestorm,"CPU, kernel armv8a","LLDB en N=17, 128 y 1536",results/yide-m5-20261211/blis-cpu-QdRtIb/resumen_lldb_cpu.txt,medido
+blis_cpu_sgemm,fp32,1,0,1024,10,10,0,0,,BLIS-firestorm,"CPU, kernel armv8a","LLDB en N=17, 128 y 1536",results/yide-m5-20261211/blis-cpu-QdRtIb/resumen_lldb_cpu.txt,medido
+blis_cpu_sgemm,fp32,1,0,2048,10,10,0,0,,BLIS-firestorm,"CPU, kernel armv8a","LLDB en N=17, 128 y 1536",results/yide-m5-20261211/blis-cpu-QdRtIb/resumen_lldb_cpu.txt,medido
+cpu_ikj_1h,fp32,1,0,32,10,10,0,0,,CPU-C++,CPU,codigo_propio,,medido
+cpu_ikj_1h,fp32,1,0,64,10,10,0,0,,CPU-C++,CPU,codigo_propio,,medido
+cpu_ikj_1h,fp32,1,0,128,10,10,0,0,,CPU-C++,CPU,codigo_propio,,medido
+cpu_ikj_1h,fp32,1,0,256,10,10,0,0,,CPU-C++,CPU,codigo_propio,,medido
+cpu_ikj_1h,fp32,1,0,512,10,10,0,0,,CPU-C++,CPU,codigo_propio,,medido
+cpu_ikj_1h,fp32,1,0,1024,10,10,0,0,,CPU-C++,CPU,codigo_propio,,medido
+cpu_ikj_1h,fp32,1,0,2048,10,10,0,0,,CPU-C++,CPU,codigo_propio,,medido
+cpu_omp_10h,fp32,1,0,32,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_10h,fp32,1,0,64,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_10h,fp32,1,0,128,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_10h,fp32,1,0,256,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_10h,fp32,1,0,512,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_10h,fp32,1,0,1024,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_10h,fp32,1,0,2048,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_2h,fp32,1,0,32,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_2h,fp32,1,0,64,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_2h,fp32,1,0,128,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_2h,fp32,1,0,256,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_2h,fp32,1,0,512,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_2h,fp32,1,0,1024,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_2h,fp32,1,0,2048,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_4h,fp32,1,0,32,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_4h,fp32,1,0,64,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_4h,fp32,1,0,128,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_4h,fp32,1,0,256,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_4h,fp32,1,0,512,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_4h,fp32,1,0,1024,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+cpu_omp_4h,fp32,1,0,2048,10,10,0,0,,CPU-OpenMP,CPU,codigo_propio,,medido
+metal_sgemm,fp32,1,0,32,10,10,0,0,,Metal/MPS,GPU,"traza previa de A4 en N=256, no de esta tanda",,medido
+metal_sgemm,fp32,1,0,64,10,10,0,0,,Metal/MPS,GPU,"traza previa de A4 en N=256, no de esta tanda",,medido
+metal_sgemm,fp32,1,0,128,10,10,0,0,,Metal/MPS,GPU,"traza previa de A4 en N=256, no de esta tanda",,medido
+metal_sgemm,fp32,1,0,256,10,10,0,0,,Metal/MPS,GPU,"traza previa de A4 en N=256, no de esta tanda",,medido
+metal_sgemm,fp32,1,0,512,10,10,0,0,,Metal/MPS,GPU,"traza previa de A4 en N=256, no de esta tanda",,medido
+metal_sgemm,fp32,1,0,1024,10,10,0,0,,Metal/MPS,GPU,"traza previa de A4 en N=256, no de esta tanda",,medido
+metal_sgemm,fp32,1,0,2048,10,10,0,0,,Metal/MPS,GPU,"traza previa de A4 en N=256, no de esta tanda",,medido

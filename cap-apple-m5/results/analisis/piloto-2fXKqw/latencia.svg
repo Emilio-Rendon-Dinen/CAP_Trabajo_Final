@@ -19,41 +19,41 @@
 <g><title>accelerate_sgemm · fp32 · N=128: 0.004 ms (3 bloques)</title><circle cx="70.0" cy="337.1" r="8" fill="transparent"/><circle cx="70.0" cy="337.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
 <line x1="490.0" x2="490.0" y1="264.1" y2="264.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
 <g><title>accelerate_sgemm · fp32 · N=256: 0.02021 ms (3 bloques)</title><circle cx="490.0" cy="264.0" r="8" fill="transparent"/><circle cx="490.0" cy="264.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
-<path d="M70.0,194.0 L490.0,91.4" fill="none" stroke="#f47230" stroke-width="2"/>
-<line x1="70.0" x2="70.0" y1="194.0" y2="193.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
-<g><title>cpu_ikj_1h · fp32 · N=128: 0.0955 ms (3 bloques)</title><circle cx="70.0" cy="194.0" r="8" fill="transparent"/><circle cx="70.0" cy="194.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
-<line x1="490.0" x2="490.0" y1="91.7" y2="91.2" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
-<g><title>cpu_ikj_1h · fp32 · N=256: 0.9273 ms (3 bloques)</title><circle cx="490.0" cy="91.4" r="8" fill="transparent"/><circle cx="490.0" cy="91.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
-<path d="M70.0,215.7 L490.0,155.0" fill="none" stroke="#00b894" stroke-width="2"/>
-<line x1="70.0" x2="70.0" y1="218.8" y2="214.3" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
-<g><title>cpu_omp_10h · fp32 · N=128: 0.059 ms (3 bloques)</title><circle cx="70.0" cy="215.7" r="8" fill="transparent"/><circle cx="70.0" cy="215.7" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
-<line x1="490.0" x2="490.0" y1="155.1" y2="154.5" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
-<g><title>cpu_omp_10h · fp32 · N=256: 0.2263 ms (3 bloques)</title><circle cx="490.0" cy="155.0" r="8" fill="transparent"/><circle cx="490.0" cy="155.0" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/></g>
-<path d="M70.0,193.8 L490.0,91.3" fill="none" stroke="#f2a600" stroke-width="2"/>
-<line x1="70.0" x2="70.0" y1="193.9" y2="193.8" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
-<g><title>cpu_omp_1h · fp32 · N=128: 0.09575 ms (3 bloques)</title><circle cx="70.0" cy="193.8" r="8" fill="transparent"/><circle cx="70.0" cy="193.8" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/></g>
-<line x1="490.0" x2="490.0" y1="91.4" y2="91.0" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
-<g><title>cpu_omp_1h · fp32 · N=256: 0.9292 ms (3 bloques)</title><circle cx="490.0" cy="91.3" r="8" fill="transparent"/><circle cx="490.0" cy="91.3" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/></g>
-<path d="M70.0,216.6 L490.0,121.5" fill="none" stroke="#ee7fac" stroke-width="2"/>
-<line x1="70.0" x2="70.0" y1="217.1" y2="216.5" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
-<g><title>cpu_omp_2h · fp32 · N=128: 0.05783 ms (3 bloques)</title><circle cx="70.0" cy="216.6" r="8" fill="transparent"/><circle cx="70.0" cy="216.6" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
-<line x1="490.0" x2="490.0" y1="121.9" y2="121.4" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
-<g><title>cpu_omp_2h · fp32 · N=256: 0.4763 ms (3 bloques)</title><circle cx="490.0" cy="121.5" r="8" fill="transparent"/><circle cx="490.0" cy="121.5" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
-<path d="M70.0,235.0 L490.0,149.6" fill="none" stroke="#008a17" stroke-width="2"/>
-<line x1="70.0" x2="70.0" y1="235.3" y2="221.7" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
-<g><title>cpu_omp_4h · fp32 · N=128: 0.03842 ms (3 bloques)</title><circle cx="70.0" cy="235.0" r="8" fill="transparent"/><circle cx="70.0" cy="235.0" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/></g>
-<line x1="490.0" x2="490.0" y1="149.6" y2="149.6" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
-<g><title>cpu_omp_4h · fp32 · N=256: 0.2552 ms (3 bloques)</title><circle cx="490.0" cy="149.6" r="8" fill="transparent"/><circle cx="490.0" cy="149.6" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/></g>
-<path d="M70.0,143.1 L490.0,132.0" fill="none" stroke="#6a4ce2" stroke-width="2"/>
-<line x1="70.0" x2="70.0" y1="143.3" y2="120.0" stroke="#6a4ce2" stroke-width="2" stroke-linecap="round"/>
-<g><title>metal_sgemm · fp32 · N=128: 0.2952 ms (3 bloques)</title><circle cx="70.0" cy="143.1" r="8" fill="transparent"/><circle cx="70.0" cy="143.1" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/></g>
-<line x1="490.0" x2="490.0" y1="133.1" y2="130.9" stroke="#6a4ce2" stroke-width="2" stroke-linecap="round"/>
-<g><title>metal_sgemm · fp32 · N=256: 0.3775 ms (3 bloques)</title><circle cx="490.0" cy="132.0" r="8" fill="transparent"/><circle cx="490.0" cy="132.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,194.0 L490.0,91.4" fill="none" stroke="#f2a600" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="194.0" y2="193.0" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_ikj_1h · fp32 · N=128: 0.0955 ms (3 bloques)</title><circle cx="70.0" cy="194.0" r="8" fill="transparent"/><circle cx="70.0" cy="194.0" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="91.7" y2="91.2" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_ikj_1h · fp32 · N=256: 0.9273 ms (3 bloques)</title><circle cx="490.0" cy="91.4" r="8" fill="transparent"/><circle cx="490.0" cy="91.4" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,215.7 L490.0,155.0" fill="none" stroke="#ee7fac" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="218.8" y2="214.3" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h · fp32 · N=128: 0.059 ms (3 bloques)</title><circle cx="70.0" cy="215.7" r="8" fill="transparent"/><circle cx="70.0" cy="215.7" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="155.1" y2="154.5" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_10h · fp32 · N=256: 0.2263 ms (3 bloques)</title><circle cx="490.0" cy="155.0" r="8" fill="transparent"/><circle cx="490.0" cy="155.0" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,193.8 L490.0,91.3" fill="none" stroke="#f47230" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="193.9" y2="193.8" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_1h · fp32 · N=128: 0.09575 ms (3 bloques)</title><circle cx="70.0" cy="193.8" r="8" fill="transparent"/><circle cx="70.0" cy="193.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="91.4" y2="91.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_1h · fp32 · N=256: 0.9292 ms (3 bloques)</title><circle cx="490.0" cy="91.3" r="8" fill="transparent"/><circle cx="490.0" cy="91.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,216.6 L490.0,121.5" fill="none" stroke="#008a17" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="217.1" y2="216.5" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_2h · fp32 · N=128: 0.05783 ms (3 bloques)</title><circle cx="70.0" cy="216.6" r="8" fill="transparent"/><circle cx="70.0" cy="216.6" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="121.9" y2="121.4" stroke="#008a17" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_2h · fp32 · N=256: 0.4763 ms (3 bloques)</title><circle cx="490.0" cy="121.5" r="8" fill="transparent"/><circle cx="490.0" cy="121.5" r="4" fill="#008a17" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,235.0 L490.0,149.6" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="235.3" y2="221.7" stroke="#6a4ce2" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_4h · fp32 · N=128: 0.03842 ms (3 bloques)</title><circle cx="70.0" cy="235.0" r="8" fill="transparent"/><circle cx="70.0" cy="235.0" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="149.6" y2="149.6" stroke="#6a4ce2" stroke-width="2" stroke-linecap="round"/>
+<g><title>cpu_omp_4h · fp32 · N=256: 0.2552 ms (3 bloques)</title><circle cx="490.0" cy="149.6" r="8" fill="transparent"/><circle cx="490.0" cy="149.6" r="4" fill="#6a4ce2" stroke="#ffffff" stroke-width="2"/></g>
+<path d="M70.0,143.1 L490.0,132.0" fill="none" stroke="#ec4647" stroke-width="2"/>
+<line x1="70.0" x2="70.0" y1="143.3" y2="120.0" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm · fp32 · N=128: 0.2952 ms (3 bloques)</title><circle cx="70.0" cy="143.1" r="8" fill="transparent"/><circle cx="70.0" cy="143.1" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
+<line x1="490.0" x2="490.0" y1="133.1" y2="130.9" stroke="#ec4647" stroke-width="2" stroke-linecap="round"/>
+<g><title>metal_sgemm · fp32 · N=256: 0.3775 ms (3 bloques)</title><circle cx="490.0" cy="132.0" r="8" fill="transparent"/><circle cx="490.0" cy="132.0" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="2"/></g>
 <line x1="16" x2="34" y1="410" y2="410" stroke="#257de0" stroke-width="2"/><circle cx="25" cy="410" r="4" fill="#257de0"/><text x="40" y="414" fill="#191919">accelerate_sgemm</text>
-<line x1="216" x2="234" y1="410" y2="410" stroke="#f47230" stroke-width="2"/><circle cx="225" cy="410" r="4" fill="#f47230"/><text x="240" y="414" fill="#191919">cpu_ikj_1h</text>
-<line x1="16" x2="34" y1="428" y2="428" stroke="#00b894" stroke-width="2"/><circle cx="25" cy="428" r="4" fill="#00b894"/><text x="40" y="432" fill="#191919">cpu_omp_10h</text>
-<line x1="216" x2="234" y1="428" y2="428" stroke="#f2a600" stroke-width="2"/><circle cx="225" cy="428" r="4" fill="#f2a600"/><text x="240" y="432" fill="#191919">cpu_omp_1h</text>
-<line x1="16" x2="34" y1="446" y2="446" stroke="#ee7fac" stroke-width="2"/><circle cx="25" cy="446" r="4" fill="#ee7fac"/><text x="40" y="450" fill="#191919">cpu_omp_2h</text>
-<line x1="216" x2="234" y1="446" y2="446" stroke="#008a17" stroke-width="2"/><circle cx="225" cy="446" r="4" fill="#008a17"/><text x="240" y="450" fill="#191919">cpu_omp_4h</text>
-<line x1="16" x2="34" y1="464" y2="464" stroke="#6a4ce2" stroke-width="2"/><circle cx="25" cy="464" r="4" fill="#6a4ce2"/><text x="40" y="468" fill="#191919">metal_sgemm</text>
+<line x1="216" x2="234" y1="410" y2="410" stroke="#f2a600" stroke-width="2"/><circle cx="225" cy="410" r="4" fill="#f2a600"/><text x="240" y="414" fill="#191919">cpu_ikj_1h</text>
+<line x1="16" x2="34" y1="428" y2="428" stroke="#ee7fac" stroke-width="2"/><circle cx="25" cy="428" r="4" fill="#ee7fac"/><text x="40" y="432" fill="#191919">cpu_omp_10h</text>
+<line x1="216" x2="234" y1="428" y2="428" stroke="#f47230" stroke-width="2"/><circle cx="225" cy="428" r="4" fill="#f47230"/><text x="240" y="432" fill="#191919">cpu_omp_1h</text>
+<line x1="16" x2="34" y1="446" y2="446" stroke="#008a17" stroke-width="2"/><circle cx="25" cy="446" r="4" fill="#008a17"/><text x="40" y="450" fill="#191919">cpu_omp_2h</text>
+<line x1="216" x2="234" y1="446" y2="446" stroke="#6a4ce2" stroke-width="2"/><circle cx="225" cy="446" r="4" fill="#6a4ce2"/><text x="240" y="450" fill="#191919">cpu_omp_4h</text>
+<line x1="16" x2="34" y1="464" y2="464" stroke="#ec4647" stroke-width="2"/><circle cx="25" cy="464" r="4" fill="#ec4647"/><text x="40" y="468" fill="#191919">metal_sgemm</text>
 </svg>

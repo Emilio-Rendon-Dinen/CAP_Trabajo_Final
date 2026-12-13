@@ -77,6 +77,10 @@ comprobar("el dominio CPU solo es 1,5 W (no se suma al agregado)",
 # 3. Rechazos.
 sin_ane = leer_powermetrics(log_sintetico([(1.0, {"CPU": 2000, "Combined": 2000})] * 40))
 acotar(sin_ane)
+sin_uso = leer_powermetrics(log_sintetico([(1.0, potencias(1500))] * 40))
+acotar(sin_uso)
+f = calcular(medidas, sin_uso, "ANE", 0.0, 5, 0.5, [])[0]
+comprobar("ANE a 0 W → 0 J y sin eficiencia, no un error", f.get("J_por_op") == 0 and f.get("GFLOPs_por_W") == "NA")
 f = calcular(medidas, sin_ane, "ANE", 0.0, 5, 0.5, [])[0]
 comprobar("dominio ausente → N/D", "dominio" in f.get("motivo_ND", ""), f.get("motivo_ND"))
 f = calcular(fila("r2", T0 + 12, T0 + 15, 1000), muestras, "CPU+GPU+ANE", 0.0, 5, 0.5, [])[0]

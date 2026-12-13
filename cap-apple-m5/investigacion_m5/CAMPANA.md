@@ -1,6 +1,6 @@
 # C4–C6 · Cómo se lanza, se mide y se analiza la campaña
 
-El recorrido completo es: **entradas (C1) → ejecutor (C4) → verificador (C2) → energía (C5) → análisis (C6)**. Todo usa solo la biblioteca estándar de Python, así que funciona igual en el Mac, en Linux y en Windows. Las pruebas usan datos *fixture*, que están marcados y no pueden escribirse en `results/`. El recorrido ya se usó con binarios reales en el piloto del M5 del 11 de diciembre; falta la campaña completa.
+El recorrido completo es: **entradas (C1) → ejecutor (C4) → verificador (C2) → energía (C5) → análisis (C6)**. Todo usa solo la biblioteca estándar de Python, así que funciona igual en el Mac, en Linux y en Windows. Las pruebas usan datos *fixture*, que están marcados y no pueden escribirse en `results/`. La campaña completa del M5 es del 13 de diciembre: [resultados finales](../results/analisis/final/RESULTADOS.md).
 
 ## Requisito para cada ruta: la interfaz común
 
@@ -53,7 +53,7 @@ Cómo calcula:
 - **N/D con motivo.** La fila sale N/D si el dominio falta, si la cobertura es menor del 50 % o de 5 muestras, o si la validación falló. Si se pierden muestras, baja la cobertura.
 - **Dominio.** Se elige uno solo (CPU, GPU, ANE o el agregado CPU+GPU+ANE) y nunca se suma el agregado a sus partes.
 
-[`tests/test_energia.py`](../tests/test_energia.py): 15/15 pruebas. Entre ellas están el **ejemplo exacto 2 W × 10 s = 20 J** (con el log en mW y en W), el flujo completo con valores conocidos, los rechazos y la lectura del log real `env/powermetrics_piloto.txt` (126, 48, 49, 86 y 69 mW).
+[`tests/test_energia.py`](../tests/test_energia.py): 16/16 pruebas. Entre ellas están el **ejemplo exacto 2 W × 10 s = 20 J** (con el log en mW y en W), el flujo completo con valores conocidos, los rechazos y la lectura del log real `env/powermetrics_piloto.txt` (126, 48, 49, 86 y 69 mW).
 
 ## C6 · Análisis: [`tools/analisis.py`](../tools/analisis.py)
 
@@ -78,15 +78,15 @@ Reglas que aplica:
 - No mezcla datos fixture con datos reales ni dominios de energía distintos.
 - Es determinista: los mismos CSV dan ficheros idénticos.
 
-[`tests/test_analisis.py`](../tests/test_analisis.py): 11/11 pruebas con una campaña sintética de cruce conocido (n ≈ 130). El análisis da el intervalo **[64, 256]**, deja N = 128 como indeterminado, detecta la censura inferior, excluye el bloque fallido y produce dos veces exactamente los mismos ficheros.
+[`tests/test_analisis.py`](../tests/test_analisis.py): 12/12 pruebas con una campaña sintética de cruce conocido (n ≈ 130). El análisis da el intervalo **[64, 256]**, deja N = 128 como indeterminado, detecta la censura inferior, excluye el bloque fallido y produce dos veces exactamente los mismos ficheros.
 
 ## Pruebas
 
 ```bash
 python tests/controles_verificador.py     # C2: 25/25
 python tests/test_ejecutor.py             # C4: 8/8
-python tests/test_energia.py              # C5: 15/15
-python tests/test_analisis.py             # C6: 11/11
+python tests/test_energia.py              # C5: 16/16
+python tests/test_analisis.py             # C6: 12/12
 python tools/ejecutor.py --config tests/fixtures/campana_fixture.json   # C4 de principio a fin
 ```
 
@@ -94,11 +94,11 @@ python tools/ejecutor.py --config tests/fixtures/campana_fixture.json   # C4 de 
 
 | Parte | Hecho | Falta |
 |---|---|---|
-| C4 | 42 ejecuciones reales del piloto, todas `PASS` | Lanzar `campana_m5.json` completo (7 tamaños × 10 bloques) |
-| C5 | [Tabla del piloto](../results/analisis/piloto-2fXKqw/energia.csv): 42 filas N/D, porque ningún registro de `powermetrics` publicado cubre esa sesión | Una sesión con `energia_m5.json` |
-| C6 | [Análisis del piloto](../results/analisis/piloto-2fXKqw/LEEME.md) y [contraste con Yide](../results/analisis/piloto-2fXKqw/CONTRASTE.md) | Figuras y cruces con la campaña completa |
+| C4 | 840 ejecuciones de tiempos y 30 de energía, todas `PASS` | — |
+| C5 | [Energía de las 30 ejecuciones](../results/analisis/final/energia/energia.csv), ninguna N/D | — |
+| C6 | [Resultados finales](../results/analisis/final/RESULTADOS.md): tablas, figuras y cruces por precisión | — |
 
-Sin probar en el Mac: las opciones añadidas después del piloto (calibración, reposo, BLIS dentro del ejecutor) solo se han probado con el programa falso, y `energia.py` no ha visto todavía un log real con carga sostenida. El análisis de GEMV y SAXPY no está hecho.
+Los resultados finales se regeneran con `bash tools/analisis_final.sh`. GEMV tiene su propio piloto y no pasa por este análisis.
 
 El análisis del piloto se regenera, desde `cap-apple-m5`, con:
 

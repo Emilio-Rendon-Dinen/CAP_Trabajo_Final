@@ -8,7 +8,7 @@ Uso, desde cap-apple-m5:
       [--comparar cpu_omp_10h accelerate_sgemm] --salida results/analisis/<nombre>
 
 Salidas: cobertura.csv, resumen.csv, cocientes.csv, cruces.csv, latencia.svg, gflops.svg,
-cocientes.svg, energia.svg (si hay energía) y LEEME.md con lo que se generó.
+cocientes.svg, energia.svg y eficiencia.svg (si hay energía) y LEEME.md con lo que se generó.
 
 Reglas (PROTOCOLO, fase 4):
 - Solo entran en tiempos y cruces las ejecuciones con validación PASS o PASS_ACUM_FP16;
@@ -37,6 +37,8 @@ MIN_TAMANOS = 4   # un cruce estable necesita dos tamaños a cada lado
 VALIDOS = ("PASS", "PASS_ACUM_FP16")
 # Paleta categórica de referencia (orden fijo; el color sigue a la ruta, no a su posición).
 COLORES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+# Cada familia de rutas conserva su color en todas las figuras; las demás toman los que queden.
+FAMILIAS = ["accelerate", "blis_aaplmx", "blis_cpu", "cpu_ikj", "cpu_omp_10h", "cpu_omp_2h", "cpu_omp_4h", "metal"]
 TEXTO, TEXTO_2, REJILLA, FONDO = "#191919", "#666666", "#e6e6e6", "#ffffff"
 
 
@@ -185,9 +187,15 @@ def dictamen_cruce(filas, ref, cand):
         texto = "sin ganador sostenido dos tamaños: sin cruce estable"
     else:
         g = estables[0][0]
-        texto = f"sin cruce observado: {g} gana de forma sostenida y no cambia"
+        texto = f"sin cruce estable: {g} es el único que gana de forma sostenida"
         if g == cand and filas and estables[0][1][0] == filas[0]["n"]:
             texto += " (censura inferior: la candidata ya gana en el primer tamaño)"
+    sueltos = [(ns[0], g) for g, ns in tramos if g != "indeterminado" and len(ns) == 1
+               and any(g != e for e, _ in estables)]
+    if sueltos:
+        texto += "; además, en un solo tamaño: " + ", ".join(f"N={n} gana {g}" for n, g in sueltos)
+        if sueltos[-1][0] == filas[-1]["n"]:
+            texto += " (último medido: haría falta uno mayor para saber si se mantiene)"
     if len(filas) < MIN_TAMANOS:
         texto = (f"solo {len(filas)} tamaños medidos (hacen falta al menos {MIN_TAMANOS}): "
                  "no se puede establecer ni descartar un cruce")
@@ -201,17 +209,21 @@ def dictamen_cruce(filas, ref, cand):
 def figura(paneles, titulo, eje_y, archivo, colores, log_y=True, linea_1=False, nota=""):
     """paneles: [(título, {serie: [(x, y, y_bajo, y_alto, tooltip)]})]; eje x en log2."""
     ancho_p, alto_p, izq, der, arriba, abajo = 420, 280, 70, 120, 76, 54
-    W = len(paneles) * (ancho_p + izq + der)
+    columnas = min(2, max(1, len(paneles)))  # los paneles van de dos en dos para que quepan en la página
+    filas_p, alto_fila = math.ceil(len(paneles) / columnas) or 1, alto_p + abajo + 30
+    W = columnas * (ancho_p + izq + der)
     por_fila = max(1, (W - 16) // 200)  # entradas de leyenda que caben en el ancho
-    H = arriba + alto_p + abajo + 18 * math.ceil(len(colores) / por_fila) + 16
+    H = arriba + (filas_p - 1) * alto_fila + alto_p + abajo + 18 * math.ceil(len(colores) / por_fila) + 16
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
          f'font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">',
          f'<rect width="{W}" height="{H}" fill="{FONDO}"/>',
          f'<text x="16" y="24" font-size="15" font-weight="600" fill="{TEXTO}">{escape(titulo)}</text>']
     if nota:
         s.append(f'<text x="16" y="42" fill="{TEXTO_2}">{escape(nota)}</text>')
+    primera = arriba
     for p, (titulo_p, series) in enumerate(paneles):
-        x0 = p * (ancho_p + izq + der) + izq
+        x0 = p % columnas * (ancho_p + izq + der) + izq
+        arriba = primera + p // columnas * alto_fila
         puntos = [pt for serie in series.values() for pt in serie]
         if not puntos:
             continue
@@ -272,7 +284,7 @@ def figura(paneles, titulo, eje_y, archivo, colores, log_y=True, linea_1=False, 
     presentes = {nombre for _, series in paneles for nombre in series}
     leyenda = [(nombre, color) for nombre, color in colores.items() if nombre in presentes]
     if len(leyenda) >= 2:
-        ly = arriba + alto_p + abajo + 4
+        ly = primera + (filas_p - 1) * alto_fila + alto_p + abajo + 4
         for i, (nombre, color) in enumerate(leyenda):
             lx = 16 + (i % por_fila) * 200
             yy = ly + 18 * (i // por_fila)
@@ -354,14 +366,18 @@ def main():
         cocientes += filas_c
         if filas_c:
             cruces.append(dictamen)
-    escribir_csv(args.salida / "cocientes.csv", cocientes)
-    escribir_csv(args.salida / "cruces.csv", cruces)
+    if cocientes:
+        escribir_csv(args.salida / "cocientes.csv", cocientes)
+        escribir_csv(args.salida / "cruces.csv", cruces)
 
     rutas = sorted({f["ruta"] for f in tabla_resumen})
     if len(rutas) > len(COLORES):
         print(f"AVISO: {len(rutas)} rutas y solo {len(COLORES)} colores; las figuras usan las primeras "
               f"{len(COLORES)}: separar en varias figuras con --mediciones filtrados.")
-    colores = dict(zip(rutas, COLORES))
+    colores = {r: COLORES[i] for r in rutas for i, familia in enumerate(FAMILIAS) if r.startswith(familia)}
+    libres = [c for c in COLORES if c not in colores.values()]
+    colores.update(zip([r for r in rutas if r not in colores], libres))
+    colores = {r: colores[r] for r in rutas if r in colores}
     visibles = [f for f in tabla_resumen if f["ruta"] in colores]
     nota = "DATOS FIXTURE: no son medidas del M5" if es_fixture else "Mediana por bloques; barra = Q1–Q3"
     figura(paneles_por_dtype([{**f, "t_ms": f["t_mediana_ns"] / 1e6, "q1": f["t_q1_ns"] / 1e6,
@@ -379,15 +395,20 @@ def main():
                     f["candidata"], []).append((f["n"], f["cociente_mediana"], f["ic95_bajo"], f["ic95_alto"],
                                                 f"{f['candidata']} N={f['n']}: {f['cociente_mediana']:.3g} "
                                                 f"[{f['ic95_bajo']:.3g}, {f['ic95_alto']:.3g}] → {f['gana']}"))
-        figura(sorted(paneles.items())[:4], "Cociente de tiempos (>1: la candidata es más rápida)",
+        figura(sorted(paneles.items()), "Cociente de tiempos (>1: la candidata es más rápida)",
                "T_ref / T_cand (log)", args.salida / "cocientes.svg", colores, linea_1=True,
                nota=nota.replace("barra = Q1–Q3", "barra = IC 95 % bootstrap por bloques"))
     hay_energia = energia is not None and any(f.get("J_por_op_mediana") not in (None, "NA") for f in visibles)
+    nota_energia = nota.replace("; barra = Q1–Q3", "")
     if hay_energia:
         figura(paneles_por_dtype(visibles, "J_por_op_mediana", None, None,
                                  lambda f: f"{f['J_por_op_mediana']:.4g} J/producto"),
                f"Energía por producto · dominio {next(iter(dominios))}", "julios por producto (log)",
-               args.salida / "energia.svg", colores, nota=nota)
+               args.salida / "energia.svg", colores, nota=nota_energia)
+        figura(paneles_por_dtype(visibles, "GFLOPs_por_W_mediana", None, None,
+                                 lambda f: f"{float(f['GFLOPs_por_W_mediana']):.4g} GFLOP/s/W"),
+               f"Eficiencia · dominio {next(iter(dominios))}", "GFLOP/s por vatio (log)",
+               args.salida / "eficiencia.svg", colores, nota=nota_energia)
 
     validas = sum(t["validas"] for t in tabla_cobertura)
     total = sum(t["ejecuciones"] for t in tabla_cobertura)
@@ -398,11 +419,13 @@ def main():
               "| Fichero | Contenido |", "|---|---|",
               "| cobertura.csv | qué se midió, qué falló y por qué, y la evidencia de cada ruta |",
               "| resumen.csv | mediana y Q1–Q3 por bloques, GFLOP/s" + (", energía" if energia else "") + " |",
-              "| cocientes.csv | T_ref/T_cand por tamaño con IC 95 % y ganador |",
-              "| cruces.csv | dictamen de cruce por pareja |",
-              "| latencia.svg, gflops.svg, cocientes.svg" + (", energia.svg" if hay_energia else "") + " | figuras |",
+              *(["| cocientes.csv | T_ref/T_cand por tamaño con IC 95 % y ganador |",
+                 "| cruces.csv | dictamen de cruce por pareja |"] if cocientes else []),
+              "| latencia.svg, gflops.svg" + (", cocientes.svg" if cocientes else "") + (", energia.svg, eficiencia.svg" if hay_energia else "") + " | figuras |",
               "", "## Cruces", ""] + [f"- **{c['referencia']} vs {c['candidata']}** ({c['dtype']}): {c['dictamen']}"
                                      for c in cruces]
+    if not cruces:
+        lineas.append("Una sola ruta: no hay pareja que comparar.")
     lineas += ["", "## Evidencia de cada ruta", "", "| Ruta | N | Hardware observado | Evidencia |", "|---|---|---|---|"]
     evidencia = {}
     for t in tabla_cobertura:
