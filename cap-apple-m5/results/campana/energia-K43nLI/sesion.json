@@ -1,0 +1,195 @@
+{
+ "esquema": "c4-v2",
+ "sesion": "20261213-104638",
+ "es_fixture": false,
+ "maquina": "Mac17,2-M5",
+ "commit": "7aabaaa94f4d7d132c272fda11373bd4bd347603",
+ "arbol_con_cambios": false,
+ "python": "3.14.7",
+ "sistema": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+ "procesador": "arm64",
+ "inicio": "2026-12-13T10:46:38.391338",
+ "config": {
+  "nombre": "E1-energia",
+  "maquina": "Mac17,2-M5",
+  "serie": "E1",
+  "caso": "aleatorio",
+  "tamanos": [
+   1024,
+   2048
+  ],
+  "bloques": 3,
+  "warmups": 3,
+  "reps": 5,
+  "segundos_objetivo": 25,
+  "reposo_s": 20,
+  "reps_max": 200000,
+  "semilla_orden": 20261210,
+  "timeout_s": 900,
+  "rutas": [
+   {
+    "nombre": "cpu_omp_10h",
+    "ejecutable": [
+     "build-m5/cpu_bench"
+    ],
+    "impl": "omp",
+    "hilos": 10,
+    "backend_solicitado": "CPU-OpenMP",
+    "dtype": "fp32",
+    "acumulador": "fp32",
+    "backend_observado": "CPU",
+    "nivel_evidencia": "codigo_propio"
+   },
+   {
+    "nombre": "blis_cpu_sgemm",
+    "ejecutable": [
+     "build-m5/blis_bench_cpu"
+    ],
+    "impl": "blis_sgemm",
+    "hilos": 1,
+    "dtype": "fp32",
+    "acumulador": "fp32",
+    "backend_solicitado": "BLIS-firestorm",
+    "backend_observado": "CPU, kernel armv8a",
+    "nivel_evidencia": "LLDB en N=17, 128 y 1536",
+    "enlace_traza": "results/yide-m5-20261211/blis-cpu-QdRtIb/resumen_lldb_cpu.txt"
+   },
+   {
+    "nombre": "blis_aaplmx_sgemm",
+    "ejecutable": [
+     "build-m5/blis_bench_aaplmx"
+    ],
+    "impl": "blis_sgemm",
+    "hilos": 1,
+    "dtype": "fp32",
+    "acumulador": "fp32",
+    "backend_solicitado": "BLIS-aaplmx",
+    "backend_observado": "kernel aaplmx",
+    "nivel_evidencia": "LLDB en N=17, 128 y 1536; AMX_FMA64 vista solo en FP64 N=1536",
+    "enlace_traza": "results/yide-m5-20261211/blis-amx-gQFmck/resumen_lldb_amx.txt"
+   },
+   {
+    "nombre": "accelerate_sgemm",
+    "ejecutable": [
+     "build-m5/apple_blas"
+    ],
+    "impl": "accelerate_sgemm",
+    "dtype": "fp32",
+    "backend_solicitado": "Accelerate",
+    "backend_observado": "Accelerate, interno desconocido",
+    "nivel_evidencia": "llamada_publica"
+   },
+   {
+    "nombre": "metal_sgemm",
+    "ejecutable": [
+     "build-m5/apple_mps"
+    ],
+    "impl": "metal_sgemm",
+    "dtype": "fp32",
+    "backend_solicitado": "Metal/MPS",
+    "backend_observado": "GPU",
+    "nivel_evidencia": "traza previa de A4 en N=256, no de esta tanda"
+   }
+  ],
+  "_notas": [
+   "Sesión de energía: arrancar antes powermetrics (ver CAMPANA.md). Unos 15 minutos.",
+   "Tamaños grandes: con N pequeño harían falta millones de repeticiones por proceso para llegar a 25 s."
+  ]
+ },
+ "rutas_omitidas": [],
+ "config_sha256": "5146ffa431035e4c53dfb884c147d1429519592903507bf5588cc99b6df7e592",
+ "manifiesto": "/Users/emiliorendon/Documents/CAP-emilio-cierre/cap-apple-m5/data/a6-final/manifiesto_E1.json",
+ "manifiesto_sha256": "84a67c229bfd3490a3a3b2601ce7fb6b16fa00841837ab53edc017f8bc595722",
+ "ejecutables": {
+  "cpu_omp_10h": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-emilio-cierre/cap-apple-m5/build-m5/cpu_bench",
+   "sha256": "7dd4625bb5565e8842b6d7a310eac8e102f7caa051106360d1c3c88ab628525d"
+  },
+  "blis_cpu_sgemm": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-emilio-cierre/cap-apple-m5/build-m5/blis_bench_cpu",
+   "sha256": "637a792ae4738606b0293b6af57f8993eea7a21fde65f1416f52a9c51d773aa5"
+  },
+  "blis_aaplmx_sgemm": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-emilio-cierre/cap-apple-m5/build-m5/blis_bench_aaplmx",
+   "sha256": "7d4534b2145feefbf18c8672b24d4dcb6969471a1838ae63ad24d18657d47c25"
+  },
+  "accelerate_sgemm": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-emilio-cierre/cap-apple-m5/build-m5/apple_blas",
+   "sha256": "2a11e2198c290d82048b07d25e87e8baa08a7abadf480e4f354b0b6d45708bb3"
+  },
+  "metal_sgemm": {
+   "ruta": "/Users/emiliorendon/Documents/CAP-emilio-cierre/cap-apple-m5/build-m5/apple_mps",
+   "sha256": "3fc34795dcf3795d3a0cc6bc668f22606fdac04d5402dc47fa9dfbad0f44f301"
+  }
+ },
+ "comando": "tools/ejecutor.py --config tools/energia_m5.json --datos /Users/emiliorendon/Documents/CAP-emilio-cierre/cap-apple-m5/data/a6-final --salida /Users/emiliorendon/Documents/CAP-emilio-cierre/cap-apple-m5/results/campana/energia-K43nLI",
+ "reps_calibradas": {
+  "cpu_omp_10h n=1024": 1995,
+  "blis_cpu_sgemm n=1024": 1560,
+  "blis_aaplmx_sgemm n=1024": 19577,
+  "accelerate_sgemm n=1024": 23535,
+  "metal_sgemm n=1024": 14765,
+  "cpu_omp_10h n=2048": 246,
+  "blis_cpu_sgemm n=2048": 198,
+  "blis_aaplmx_sgemm n=2048": 2324,
+  "accelerate_sgemm n=2048": 3064,
+  "metal_sgemm n=2048": 5269
+ },
+ "reposo_epoch_s": [
+  1797155207.572267,
+  1797155227.577308
+ ],
+ "fin": "2026-12-13T10:59:45.655997",
+ "validacion_por_ruta_y_n": {
+  "metal_sgemm n=1024": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "blis_cpu_sgemm n=1024": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_omp_10h n=1024": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "accelerate_sgemm n=1024": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "blis_aaplmx_sgemm n=1024": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "accelerate_sgemm n=2048": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "blis_aaplmx_sgemm n=2048": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "blis_cpu_sgemm n=2048": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "cpu_omp_10h n=2048": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ],
+  "metal_sgemm n=2048": [
+   "PASS",
+   "PASS",
+   "PASS"
+  ]
+ }
+}
