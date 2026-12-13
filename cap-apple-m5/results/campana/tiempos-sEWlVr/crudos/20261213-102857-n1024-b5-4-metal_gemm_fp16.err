@@ -1,0 +1,1 @@
+backend=Metal/MPS gpu=Apple M5 n=1024 rowBytes=2048 dtype=fp16
