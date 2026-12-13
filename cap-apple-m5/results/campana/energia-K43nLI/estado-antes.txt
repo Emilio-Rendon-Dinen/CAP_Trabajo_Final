@@ -1,0 +1,36 @@
+domingo, 13 de diciembre de 2026, 10:46:38 CET
+Now drawing from 'Battery Power'
+ -InternalBattery-0 (id=35782755)	69%; discharging; 8:11 remaining present: true
+Battery Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ standby              1
+ hibernatemode        3
+ powernap             1
+ hibernatefile        /var/vm/sleepimage
+ ttyskeepawake        1
+ womp                 0
+ displaysleep         2
+ networkoversleep     0
+ sleep                1
+ lessbright           1
+ tcpkeepalive         1
+ disksleep            10
+AC Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ standby              1
+ hibernatemode        3
+ powernap             1
+ hibernatefile        /var/vm/sleepimage
+ ttyskeepawake        1
+ womp                 1
+ displaysleep         10
+ networkoversleep     0
+ sleep                1
+ tcpkeepalive         1
+ disksleep            10
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+vm.swapusage: total = 10240.00M  used = 8621.56M  free = 1618.44M  (encrypted)
