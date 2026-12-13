@@ -1,0 +1,47 @@
+{
+  "commit": "24c94b30524a86cdb0393b78018e3880882d1ca9",
+  "chip": "Apple M5",
+  "semilla": 20261213,
+  "warmups": 2,
+  "reps": 5,
+  "bloques": 1,
+  "operacion": "GEMV FP32, A por filas, alpha=1, beta=0",
+  "sha256_script": "05a5b57759aac4ea2a84fd60b99efb248f39fe727cd7bf6b416ff9036a2b7565",
+  "sha256_ejecutables": {
+    "gemv_mps": "71c97c6d0895b49addad5cfc5d2d63fc58e3632c910d150a74054eeedfa36cc3",
+    "gemv_bench": "c4f58ecc45154f1591dd83172d37113da67157816fffa78dde1c5a8558add07f"
+  },
+  "entradas": {
+    "2": {
+      "A.bin": "16409442133932c17f245ede36e90a8391d1b93df98510eb5bc17eced140bfe4",
+      "x.bin": "ccaf22c573652ee0c66e60ad4ab55ebed9a2da78b46eb696b869ba1cc7dfbfb7",
+      "sha256_referencia": "aa9807c20681da51902356417113f80f0b694bedd1f2ca55987615c87283f3e8"
+    },
+    "17": {
+      "A.bin": "a3a4c282603728a8ecf5e5e18653171a9220a1cb5cbd7bff02a5557df54bc430",
+      "x.bin": "9f970d5e42913a5616680e842ecde08eabb97fac6e476247f8bfa8a68e014c29",
+      "sha256_referencia": "7454851415afc12d8d5f753bc29f9902c2c8d9e140b289a6751e0fce7cc45d3f"
+    },
+    "128": {
+      "A.bin": "22c65fe3e1d0060894eea03b09ee044f982a5ff8ad8aec873cd787c6ceeb6415",
+      "x.bin": "9a74ce070f97dc9b07c5f39ac5122ebacafb10fe44279e3e1d079f8d2e8ac6ad",
+      "sha256_referencia": "223a95f38388dfd08457e0b9b0b6bb3a86e5608df100b9ac9337d6e44b70d2d9"
+    },
+    "512": {
+      "A.bin": "22dc03ab2b8415e9a18941041f947df12e93676a0ebc0db8a616303072cf47de",
+      "x.bin": "d420248f6f5d5afd154fc06543f58cbda59cef5ecda8756b6e4733dac2250092",
+      "sha256_referencia": "1c1b7ef31fb54b863da85c5bcf27a49096e48a0bb9f8568d0829e1c239854a16"
+    },
+    "2048": {
+      "A.bin": "e425c102667c6b76a725039bc277bd8bea5f76f6b8c9f0fb32497bfa2e71fc37",
+      "x.bin": "6533ed35b98c7e565a714a3410bb89ec8d6d59fa2d56ae77696d6e45937a342c",
+      "sha256_referencia": "2e3d919e7d5f0ec8d91a0e4e55446460526fdc9bd158eaae4e3d2be42501b352"
+    },
+    "4096": {
+      "A.bin": "7ce5bc535ab89d12f5b8875b134ced6506ea7fe57c044be0ef108facae00c848",
+      "x.bin": "4809ad3aeef34d2ecc24ca5202d40bd07411260435efbacd271612e26902c0f9",
+      "sha256_referencia": "378f6d0e4192c85e73594458b2d189759dfba2db59e787981ea7b482e432ebcd"
+    }
+  },
+  "fallos": []
+}
